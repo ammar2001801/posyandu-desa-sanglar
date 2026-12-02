@@ -24,15 +24,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 2. Auto Dismiss Flash Alerts after 5 seconds
+    // 2. Convert PHP Flash Alerts into Sleek Floating Glass Toasts (Sonner style)
     const alerts = document.querySelectorAll('.alert-dismissible');
-    alerts.forEach(function (alert) {
-        setTimeout(function () {
-            const bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
-            if (bsAlert) {
-                bsAlert.close();
-            }
-        }, 5000);
+    alerts.forEach(function (alertEl) {
+        if (typeof ModernUI !== 'undefined') {
+            let type = 'info';
+            let title = 'Informasi';
+            if (alertEl.classList.contains('alert-success')) { type = 'success'; title = 'Berhasil'; }
+            else if (alertEl.classList.contains('alert-danger')) { type = 'danger'; title = 'Gagal'; }
+            else if (alertEl.classList.contains('alert-warning')) { type = 'warning'; title = 'Perhatian'; }
+
+            const msgContainer = alertEl.querySelector('.flex-grow-1');
+            const msgHtml = msgContainer ? msgContainer.innerHTML : alertEl.textContent.trim();
+            ModernUI.toast({ type: type, title: title, message: msgHtml, duration: 4200 });
+            alertEl.remove();
+        } else {
+            setTimeout(function () {
+                const bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
+                if (bsAlert) bsAlert.close();
+            }, 5000);
+        }
     });
 
     // 3. Initialize Bootstrap Tooltips
@@ -49,62 +60,42 @@ document.addEventListener('DOMContentLoaded', function () {
             const rows = document.querySelectorAll('#dataTable tbody tr');
             rows.forEach(function (row) {
                 const text = row.textContent.toLowerCase();
-                if (text.indexOf(filter) > -1) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+                row.style.display = text.indexOf(filter) > -1 ? '' : 'none';
             });
         });
     }
 
-    // 5. Modern Delete Confirmation Helper (SweetAlert2)
+    // 5. Ultra-Modern 2026 Delete Confirmation Dialog (Shadcn / Apple Glass Style)
     window.confirmDelete = function (url, name) {
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
+        if (typeof ModernUI !== 'undefined') {
+            ModernUI.confirm({
+                type: 'danger',
                 title: 'Hapus Data Ini?',
-                html: `Data <strong>${name}</strong> akan dihapus permanen dan tidak dapat dikembalikan.`,
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonText: '<i class="bi bi-trash3 me-1"></i> Ya, Hapus',
-                cancelButtonText: 'Batal',
-                reverseButtons: true,
-                customClass: {
-                    confirmButton: 'swal-btn-danger',
-                    cancelButton: 'swal-btn-cancel'
-                },
-                buttonsStyling: false
-            }).then(function (result) {
-                if (result.isConfirmed) {
-                    window.location.href = url;
-                }
+                message: `Data <strong>${name}</strong> akan dihapus permanen dari sistem dan tidak dapat dikembalikan.`,
+                confirmText: '<i class="bi bi-trash3"></i> Ya, Hapus',
+                cancelText: 'Batal',
+                confirmKind: 'danger'
+            }).then(function (ok) {
+                if (ok) window.location.href = url;
             });
-        } else if (confirm(`Apakah Anda yakin ingin menghapus data "${name}"? Data yang dihapus tidak dapat dikembalikan.`)) {
+        } else if (confirm(`Apakah Anda yakin ingin menghapus data "${name}"?`)) {
             window.location.href = url;
         }
     };
 
-    // 6. Modern Logout Confirmation Helper (SweetAlert2)
+    // 6. Ultra-Modern 2026 Logout Confirmation Dialog
     window.confirmLogout = function (event, url) {
         if (event) event.preventDefault();
-        if (typeof Swal !== 'undefined') {
-            Swal.fire({
-                title: 'Keluar dari Sistem?',
-                text: 'Sesi Anda saat ini akan diakhiri dan Anda akan diarahkan ke halaman login.',
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonText: '<i class="bi bi-box-arrow-right me-1"></i> Ya, Keluar',
-                cancelButtonText: 'Batal',
-                reverseButtons: true,
-                customClass: {
-                    confirmButton: 'swal-btn-danger',
-                    cancelButton: 'swal-btn-cancel'
-                },
-                buttonsStyling: false
-            }).then(function (result) {
-                if (result.isConfirmed) {
-                    window.location.href = url;
-                }
+        if (typeof ModernUI !== 'undefined') {
+            ModernUI.confirm({
+                type: 'logout',
+                title: 'Keluar dari Posyandu?',
+                message: 'Sesi login Anda saat ini akan diakhiri dan Anda akan diarahkan kembali ke halaman login.',
+                confirmText: '<i class="bi bi-box-arrow-right"></i> Ya, Keluar',
+                cancelText: 'Tetap Masuk',
+                confirmKind: 'danger'
+            }).then(function (ok) {
+                if (ok) window.location.href = url;
             });
         } else if (confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
             window.location.href = url;

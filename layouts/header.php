@@ -37,8 +37,8 @@ $pageTitle = $pageTitle ?? 'Sistem Informasi Posyandu Digital';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
-    <link rel="stylesheet" href="<?= base_url('assets/css/print.css') ?>" media="print">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=3.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/print.css?v=3.0') ?>" media="print">
 </head>
 <body>
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>

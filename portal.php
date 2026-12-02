@@ -41,8 +41,10 @@ if (empty($kegiatanList)) {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- AOS Animate On Scroll -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=3.0') ?>">
 
     <style>
         .portal-nav {
@@ -534,39 +536,62 @@ if (empty($kegiatanList)) {
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- SweetAlert2 Modern Alert Plugin -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- AOS Animate On Scroll -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <!-- Ultra-Modern 2026 Glass Toast & Dialog Plugin -->
+    <script src="<?= base_url('assets/js/modern-ui.js?v=3.0') ?>"></script>
 
     <!-- Script Kalkulator Cek Stunting Mandiri -->
     <script>
+        if (typeof AOS !== 'undefined') {
+            AOS.init({ duration: 650, once: true, easing: 'ease-out-cubic' });
+        }
+
+        // Hapus highlight error saat user mulai mengetik
+        ['calc_usia', 'calc_bb', 'calc_tb'].forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('input', function () {
+                    this.classList.remove('input-invalid-glow');
+                });
+            }
+        });
+
         function hitungKalkulatorPublik() {
             const jk = document.getElementById('calc_jk').value;
-            const usiaRaw = document.getElementById('calc_usia').value.trim();
-            const bbRaw = document.getElementById('calc_bb').value.trim();
-            const tbRaw = document.getElementById('calc_tb').value.trim();
+            const usiaEl = document.getElementById('calc_usia');
+            const bbEl = document.getElementById('calc_bb');
+            const tbEl = document.getElementById('calc_tb');
+
+            const usiaRaw = usiaEl.value.trim();
+            const bbRaw = bbEl.value.trim();
+            const tbRaw = tbEl.value.trim();
             const usia = parseFloat(usiaRaw);
             const bb = parseFloat(bbRaw);
             const tb = parseFloat(tbRaw);
             const resultBox = document.getElementById('hasilKalkulatorPublik');
 
-            if (usiaRaw === '' || isNaN(usia) || usia < 0 || usia > 60 || bbRaw === '' || isNaN(bb) || bb <= 0 || tbRaw === '' || isNaN(tb) || tb <= 0) {
-                Swal.fire({
-                    icon: 'warning',
+            // Cek kolom yang belum valid & beri animasi shake + glow modern
+            const invalidFields = [];
+            [usiaEl, bbEl, tbEl].forEach(el => el.classList.remove('input-invalid-glow'));
+
+            if (usiaRaw === '' || isNaN(usia) || usia < 0 || usia > 60) invalidFields.push({ el: usiaEl, label: 'Usia (0–60 bulan)' });
+            if (bbRaw === '' || isNaN(bb) || bb <= 0) invalidFields.push({ el: bbEl, label: 'Berat Badan (kg)' });
+            if (tbRaw === '' || isNaN(tb) || tb <= 0) invalidFields.push({ el: tbEl, label: 'Tinggi Badan (cm)' });
+
+            if (invalidFields.length > 0) {
+                invalidFields.forEach(item => {
+                    void item.el.offsetWidth; // trigger reflow agar animasi shake selalu main
+                    item.el.classList.add('input-invalid-glow');
+                });
+                invalidFields[0].el.focus();
+
+                const listText = invalidFields.map(i => `<strong>${i.label}</strong>`).join(', ');
+                ModernUI.toast({
+                    type: 'warning',
                     title: 'Data Belum Lengkap',
-                    html: 'Harap lengkapi <strong>Usia (0–60 bulan)</strong>, <strong>Berat Badan (kg)</strong>, dan <strong>Tinggi Badan (cm)</strong> anak dengan benar terlebih dahulu.',
-                    confirmButtonText: '<i class="bi bi-pencil-square me-1"></i> Lengkapi Data',
-                    customClass: {
-                        confirmButton: 'swal-btn-emerald'
-                    },
-                    buttonsStyling: false
-                }).then(function () {
-                    if (usiaRaw === '' || isNaN(usia) || usia < 0 || usia > 60) {
-                        document.getElementById('calc_usia').focus();
-                    } else if (bbRaw === '' || isNaN(bb) || bb <= 0) {
-                        document.getElementById('calc_bb').focus();
-                    } else {
-                        document.getElementById('calc_tb').focus();
-                    }
+                    message: `Harap lengkapi ${listText} terlebih dahulu untuk menganalisis status gizi.`,
+                    duration: 4200
                 });
                 return;
             }
@@ -599,41 +624,59 @@ if (empty($kegiatanList)) {
             const deviasiBb = (bb - bbStandar) / sdBb;
 
             let status = 'Gizi Baik (Normal)';
-            let badgeColor = 'alert-success';
-            let icon = 'bi-check-circle-fill text-success';
-            let toastIcon = 'success';
+            let accentBg = '#ecfdf5';
+            let accentBorder = '#a7f3d0';
+            let accentText = '#059669';
+            let icon = 'bi-shield-check';
+            let toastType = 'success';
             let penjelasan = 'Selamat! Tinggi dan berat badan ananda sesuai dengan rentang kurva pertumbuhan normal standar Kemenkes RI. Lanjutkan pola makan gizi seimbang dan imunisasi.';
 
             if (deviasiTb < -2.0) {
                 status = 'Perhatian: Berisiko Stunting';
-                badgeColor = 'alert-danger';
-                icon = 'bi-exclamation-triangle-fill text-danger';
-                toastIcon = 'warning';
+                accentBg = '#fff1f2';
+                accentBorder = '#fecdd3';
+                accentText = '#e11d48';
+                icon = 'bi-exclamation-triangle-fill';
+                toastType = 'danger';
                 penjelasan = `Tinggi badan ananda (${tb} cm) berada di bawah ambang batas median normal untuk usia ${usia} bulan. Disarankan untuk segera berkonsultasi ke Posyandu Desa Sanglar atau Puskesmas guna mendapatkan pendampingan PMT tinggi protein hewani (telur, susu, ikan).`;
             } else if (deviasiBb < -2.0) {
                 status = 'Perhatian: Gizi Kurang';
-                badgeColor = 'alert-warning';
-                icon = 'bi-exclamation-circle-fill text-warning';
-                toastIcon = 'warning';
+                accentBg = '#fffbeb';
+                accentBorder = '#fde68a';
+                accentText = '#d97706';
+                icon = 'bi-exclamation-circle-fill';
+                toastType = 'warning';
                 penjelasan = `Berat badan ananda (${bb} kg) berada di bawah garis standar normal. Disarankan meningkatkan asupan kalori dan variasi makanan harian anak.`;
             } else if (deviasiBb > 2.0) {
                 status = 'Gizi Lebih / Berat Berlebih';
-                badgeColor = 'alert-info';
-                icon = 'bi-arrow-up-circle-fill text-info';
-                toastIcon = 'info';
+                accentBg = '#f0f9ff';
+                accentBorder = '#bae6fd';
+                accentText = '#0284c7';
+                icon = 'bi-arrow-up-circle-fill';
+                toastType = 'info';
                 penjelasan = 'Berat badan ananda berada di atas kurva median. Seimbangkan asupan nutrisi dan kurangi makanan berpemanis buatan.';
             }
 
             resultBox.style.display = 'block';
             resultBox.innerHTML = `
-                <div class="alert ${badgeColor} border-0 shadow-sm p-4 rounded-4">
+                <div class="p-4 rounded-4 shadow-sm" style="background:${accentBg}; border:1.5px solid ${accentBorder};">
                     <div class="d-flex align-items-start gap-3">
-                        <i class="bi ${icon} fs-1"></i>
-                        <div>
-                            <h5 class="fw-bold mb-1">${status}</h5>
-                            <p class="mb-2">${penjelasan}</p>
-                            <div class="small fw-semibold text-secondary">
-                                Standar Median Usia ${usia} Bulan: Tinggi Ideal ~${tbStandar.toFixed(1)} cm | Berat Ideal ~${bbStandar.toFixed(1)} kg
+                        <div class="rounded-4 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:52px;height:52px;background:#ffffff;color:${accentText};font-size:1.5rem;box-shadow:0 6px 14px rgba(0,0,0,0.06);">
+                            <i class="bi ${icon}"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                                <h5 class="fw-bold mb-0" style="color:${accentText};">${status}</h5>
+                                <span class="badge rounded-pill px-3 py-1" style="background:#ffffff;color:${accentText};border:1px solid ${accentBorder};">Usia ${usia} Bulan</span>
+                            </div>
+                            <p class="mb-3 text-dark small" style="line-height:1.6;">${penjelasan}</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-white text-dark border px-3 py-2 rounded-3 fw-medium">
+                                    <i class="fa-solid fa-arrows-up-down text-primary me-1"></i> Tinggi Ideal: <strong>~${tbStandar.toFixed(1)} cm</strong>
+                                </span>
+                                <span class="badge bg-white text-dark border px-3 py-2 rounded-3 fw-medium">
+                                    <i class="fa-solid fa-weight-scale text-success me-1"></i> Berat Ideal: <strong>~${bbStandar.toFixed(1)} kg</strong>
+                                </span>
                             </div>
                         </div>
                     </div>
@@ -642,14 +685,11 @@ if (empty($kegiatanList)) {
 
             resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-            Swal.fire({
-                toast: true,
-                position: 'top-end',
-                icon: toastIcon,
-                title: 'Hasil: ' + status,
-                showConfirmButton: false,
-                timer: 3200,
-                timerProgressBar: true
+            ModernUI.toast({
+                type: toastType,
+                title: 'Analisis Selesai',
+                message: `Status gizi balita: <strong>${status}</strong>`,
+                duration: 3600
             });
         }
     </script>
