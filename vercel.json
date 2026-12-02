@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "framework": null,
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.1"
+    }
+  },
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ],
+  "env": {
+    "VERCEL": "1",
+    "DB_CONNECTION": "sqlite",
+    "DB_DATABASE": "/tmp/posyandu.sqlite",
+    "SESSION_DRIVER": "cookie",
+    "APP_KEY": "posyandu-desa-sanglar-2026-secret-key-9f8a7c6e5d4b3a21"
+  }
+}

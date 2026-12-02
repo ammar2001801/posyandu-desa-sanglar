@@ -1,0 +1,128 @@
+/* ==========================================================
+   SISTEM INFORMASI POSYANDU DIGITAL (SIPOSYANDU)
+   Print Stylesheet for Clean, Official Reports & PDF Export
+   ========================================================== */
+
+@media print {
+    /* Hide Navigation and Non-printable Elements */
+    .app-sidebar,
+    .app-topbar,
+    .app-footer,
+    .sidebar-backdrop,
+    .no-print,
+    .btn,
+    .card-header-actions,
+    .pagination,
+    .dataTables_filter,
+    .dataTables_length,
+    .dataTables_info,
+    .dataTables_paginate {
+        display: none !important;
+    }
+
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 11pt;
+        line-height: 1.4;
+        margin: 0;
+        padding: 0;
+    }
+
+    .app-wrapper, .app-main, .app-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Print Header / Kop Surat */
+    .print-header {
+        display: block !important;
+        border-bottom: 3px double #000;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .print-header h3 {
+        font-size: 16pt;
+        font-weight: bold;
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .print-header h4 {
+        font-size: 13pt;
+        font-weight: bold;
+        margin: 4px 0;
+        text-transform: uppercase;
+    }
+
+    .print-header p {
+        font-size: 9.5pt;
+        margin: 2px 0;
+        font-style: italic;
+    }
+
+    /* Tables */
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    th, td {
+        border: 1px solid #333 !important;
+        padding: 6px 8px !important;
+        font-size: 9.5pt !important;
+    }
+
+    th {
+        background-color: #f2f2f2 !important;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    /* Print Signature Block */
+    .print-signature {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 40px;
+        page-break-inside: avoid;
+    }
+
+    .signature-box {
+        width: 250px;
+        text-align: center;
+    }
+
+    .signature-space {
+        height: 65px;
+    }
+
+    /* Clean Card appearance in print */
+    .card-modern {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
+
+/* Screen style for print preview container */
+@media screen {
+    .print-header {
+        display: none;
+    }
+    .print-signature {
+        display: none;
+    }
+}

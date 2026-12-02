@@ -1,0 +1,71 @@
+<?php
+/**
+ * SISTEM INFORMASI POSYANDU DIGITAL
+ * File: layouts/navbar.php
+ */
+?>
+<div class="app-main">
+    <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3">
+            <button type="button" class="topbar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="d-none d-md-block">
+                <span class="system-badge">
+                    <i class="bi bi-hospital"></i> Posyandu Desa Sanglar
+                </span>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <!-- Link ke Portal Publik -->
+            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 d-none d-md-inline-flex" title="Buka Portal Beranda Publik">
+                <i class="bi bi-globe me-1"></i> Portal Publik
+            </a>
+
+            <!-- Tanggal Hari Ini -->
+            <div class="d-none d-lg-flex align-items-center text-muted small me-1">
+                <i class="bi bi-calendar3 me-1.5 text-success"></i>
+                <?= tgl_indo(date('Y-m-d')) ?>
+            </div>
+
+            <!-- Quick Add Shortcut -->
+            <div class="dropdown">
+                <button class="btn btn-sm btn-gradient-success btn-shine dropdown-toggle rounded-pill px-3 py-1.5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Entri Cepat
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
+                    <li><h6 class="dropdown-header text-uppercase fs-xs">Form Pelayanan</h6></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/pemeriksaan/tambah.php') ?>"><i class="fa-solid fa-stethoscope text-success me-2"></i> Periksa Balita</a></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/imunisasi/tambah.php') ?>"><i class="fa-solid fa-syringe text-info me-2"></i> Catat Imunisasi</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/balita/tambah.php') ?>"><i class="fa-solid fa-baby text-primary me-2"></i> Registrasi Balita</a></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/ibu-hamil/tambah.php') ?>"><i class="fa-solid fa-person-pregnant text-danger me-2"></i> Registrasi Ibu Hamil</a></li>
+                </ul>
+            </div>
+
+            <!-- Profile Dropdown -->
+            <div class="dropdown">
+                <button class="btn p-0 border-0 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <div class="user-avatar-circle" style="width: 38px; height: 38px;">
+                        <?= strtoupper(substr($user['nama_lengkap'] ?? 'U', 0, 1)) ?>
+                    </div>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3" style="min-width: 200px;">
+                    <li class="px-3 py-2 border-bottom">
+                        <div class="fw-bold text-dark"><?= htmlspecialchars($user['nama_lengkap']) ?></div>
+                        <div class="small text-muted">@<?= htmlspecialchars($user['username']) ?> &bull; <?= ucfirst($user['role']) ?></div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 text-danger" href="<?= base_url('auth/logout.php') ?>" onclick="return confirm('Apakah Anda yakin ingin logout?')">
+                            <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-content">
+        <!-- Flash Message Container -->
+        <?= display_flash() ?>
