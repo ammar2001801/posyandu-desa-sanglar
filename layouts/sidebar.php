@@ -109,7 +109,7 @@ $active = $activeMenu ?? '';
                     </span>
                 </div>
             </div>
-            <a href="<?= base_url('auth/logout.php') ?>" class="text-danger p-2 rounded-circle hover-bg-light" title="Logout" onclick="return confirm('Apakah Anda yakin ingin keluar?')">
+            <a href="<?= base_url('auth/logout.php') ?>" class="text-danger p-2 rounded-circle hover-bg-light" title="Logout" onclick="return confirmLogout(event, this.href)">
                 <i class="bi bi-box-arrow-right fs-5"></i>
             </a>
         </div>

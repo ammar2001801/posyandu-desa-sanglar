@@ -58,10 +58,57 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 5. Generic Delete Confirmation Helper
+    // 5. Modern Delete Confirmation Helper (SweetAlert2)
     window.confirmDelete = function (url, name) {
-        if (confirm(`Apakah Anda yakin ingin menghapus data "${name}"? Data yang dihapus tidak dapat dikembalikan.`)) {
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'Hapus Data Ini?',
+                html: `Data <strong>${name}</strong> akan dihapus permanen dan tidak dapat dikembalikan.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: '<i class="bi bi-trash3 me-1"></i> Ya, Hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                customClass: {
+                    confirmButton: 'swal-btn-danger',
+                    cancelButton: 'swal-btn-cancel'
+                },
+                buttonsStyling: false
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+        } else if (confirm(`Apakah Anda yakin ingin menghapus data "${name}"? Data yang dihapus tidak dapat dikembalikan.`)) {
             window.location.href = url;
         }
+    };
+
+    // 6. Modern Logout Confirmation Helper (SweetAlert2)
+    window.confirmLogout = function (event, url) {
+        if (event) event.preventDefault();
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                title: 'Keluar dari Sistem?',
+                text: 'Sesi Anda saat ini akan diakhiri dan Anda akan diarahkan ke halaman login.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: '<i class="bi bi-box-arrow-right me-1"></i> Ya, Keluar',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                customClass: {
+                    confirmButton: 'swal-btn-danger',
+                    cancelButton: 'swal-btn-cancel'
+                },
+                buttonsStyling: false
+            }).then(function (result) {
+                if (result.isConfirmed) {
+                    window.location.href = url;
+                }
+            });
+        } else if (confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
+            window.location.href = url;
+        }
+        return false;
     };
 });

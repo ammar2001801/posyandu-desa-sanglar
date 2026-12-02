@@ -57,7 +57,7 @@
                         <div class="small text-muted">@<?= htmlspecialchars($user['username']) ?> &bull; <?= ucfirst($user['role']) ?></div>
                     </li>
                     <li>
-                        <a class="dropdown-item py-2 text-danger" href="<?= base_url('auth/logout.php') ?>" onclick="return confirm('Apakah Anda yakin ingin logout?')">
+                        <a class="dropdown-item py-2 text-danger" href="<?= base_url('auth/logout.php') ?>" onclick="return confirmLogout(event, this.href)">
                             <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)
                         </a>
                     </li>

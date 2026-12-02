@@ -226,73 +226,148 @@ $riwayatANC = $stmtANC->fetchAll();
 <!-- Modal Catat Pemeriksaan ANC Baru -->
 <div class="modal fade" id="modalPeriksaANC" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
-            <div class="modal-header border-bottom px-4 pt-4">
-                <h5 class="modal-title fw-bold text-dark"><i class="fa-solid fa-stethoscope text-primary me-2"></i> Form Pemeriksaan Kehamilan (ANC)</h5>
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div style="height: 4px; background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #0284c7 100%);"></div>
+            <div class="modal-header border-bottom px-4 py-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="form-section-icon" style="width:36px;height:36px;">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div>
+                        <h5 class="modal-title fw-bold text-dark mb-0">Form Pemeriksaan Kehamilan (ANC)</h5>
+                        <small class="text-muted">Catat perkembangan ibu hamil & denyut jantung janin</small>
+                    </div>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <form method="POST" action="">
                 <?= csrf_field() ?>
                 <input type="hidden" name="action_periksa_bumil" value="1">
 
-                <div class="modal-body px-4 py-3">
+                <div class="modal-body px-4 py-4">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Tanggal Pemeriksaan <span class="text-danger">*</span></label>
-                            <input type="date" name="tanggal_pemeriksaan" class="form-control" value="<?= date('Y-m-d') ?>" required>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="bi bi-calendar-event text-muted"></i> Tanggal Pemeriksaan</span>
+                                <span class="badge-required">Wajib</span>
+                            </label>
+                            <div class="input-icon-group">
+                                <i class="bi bi-calendar-date field-icon"></i>
+                                <input type="date" name="tanggal_pemeriksaan" class="form-control" value="<?= date('Y-m-d') ?>" required>
+                            </div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Usia Kehamilan (Minggu) <span class="text-danger">*</span></label>
-                            <input type="number" name="usia_kehamilan_minggu" class="form-control" value="<?= $bumil['usia_kehamilan'] ?>" required>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-clock-rotate-left text-muted"></i> Usia Kehamilan</span>
+                                <span class="badge-required">Wajib</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="number" name="usia_kehamilan_minggu" class="form-control" value="<?= $bumil['usia_kehamilan'] ?>" required>
+                                <span class="input-group-text">Minggu</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Berat Badan Ibu (kg) <span class="text-danger">*</span></label>
-                            <input type="number" step="0.1" name="berat_badan" class="form-control" placeholder="60.0" required>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-weight-scale text-muted"></i> Berat Badan Ibu</span>
+                                <span class="badge-required">Wajib</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="number" step="0.1" name="berat_badan" class="form-control" placeholder="60.0" required>
+                                <span class="input-group-text">kg</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Tekanan Darah (mmHg) <span class="text-danger">*</span></label>
-                            <input type="text" name="tekanan_darah" class="form-control" placeholder="Contoh: 120/80" value="120/80" required>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-heart-pulse text-muted"></i> Tekanan Darah</span>
+                                <span class="badge-required">Wajib</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="text" name="tekanan_darah" class="form-control" placeholder="120/80" value="120/80" required>
+                                <span class="input-group-text">mmHg</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">LiLA (Lingkar Lengan, cm)</label>
-                            <input type="number" step="0.1" name="lila" class="form-control" placeholder="Standar >= 23.5 cm" value="25.0">
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-ruler text-muted"></i> LiLA Ibu</span>
+                                <span class="badge-optional">Opsional</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="number" step="0.1" name="lila" class="form-control" placeholder=">= 23.5" value="25.0">
+                                <span class="input-group-text">cm</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Tinggi Fundus Uteri (TFU, cm)</label>
-                            <input type="number" step="0.1" name="tinggi_fundus" class="form-control" placeholder="cm">
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-arrows-up-down text-muted"></i> Tinggi Fundus (TFU)</span>
+                                <span class="badge-optional">Opsional</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="number" step="0.1" name="tinggi_fundus" class="form-control" placeholder="0.0">
+                                <span class="input-group-text">cm</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Denyut Jantung Janin (DJJ, bpm)</label>
-                            <input type="number" name="djj" class="form-control" placeholder="120 - 160 bpm" value="140">
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-wave-square text-muted"></i> Denyut Janin (DJJ)</span>
+                                <span class="badge-optional">Opsional</span>
+                            </label>
+                            <div class="input-group">
+                                <input type="number" name="djj" class="form-control" placeholder="120-160" value="140">
+                                <span class="input-group-text">bpm</span>
+                            </div>
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">Kondisi / Status Kesehatan</label>
-                            <select name="status_kesehatan" class="form-select">
-                                <option value="Sehat">Sehat & Normal</option>
-                                <option value="Kurang Gizi / KEK">Kurang Gizi / KEK</option>
-                                <option value="Risiko Tinggi (Hipertensi)">Risiko Tinggi (Hipertensi)</option>
-                                <option value="Anemia">Anemia</option>
-                            </select>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="bi bi-shield-check text-muted"></i> Kondisi Kesehatan</span>
+                                <span class="badge-optional">Status</span>
+                            </label>
+                            <div class="input-icon-group">
+                                <i class="bi bi-check2-circle field-icon"></i>
+                                <select name="status_kesehatan" class="form-select">
+                                    <option value="Sehat">Sehat & Normal</option>
+                                    <option value="Kurang Gizi / KEK">Kurang Gizi / KEK</option>
+                                    <option value="Risiko Tinggi (Hipertensi)">Risiko Tinggi (Hipertensi)</option>
+                                    <option value="Anemia">Anemia</option>
+                                </select>
+                            </div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Keluhan Ibu</label>
-                            <input type="text" name="keluhan" class="form-control" placeholder="Mual, pusing, keputihan, atau tidak ada keluhan" value="-">
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="bi bi-activity text-muted"></i> Keluhan Ibu</span>
+                                <span class="badge-optional">Catatan</span>
+                            </label>
+                            <div class="input-icon-group">
+                                <i class="bi bi-heart-pulse field-icon"></i>
+                                <input type="text" name="keluhan" class="form-control" placeholder="Mual, pusing, atau tidak ada keluhan" value="-">
+                            </div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Nama Pemeriksa / Bidan</label>
-                            <input type="text" name="nama_pemeriksa" class="form-control" value="<?= htmlspecialchars($user['nama_lengkap']) ?>" required>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="fa-solid fa-user-nurse text-muted"></i> Pemeriksa / Bidan</span>
+                                <span class="badge-required">Wajib</span>
+                            </label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-user-doctor field-icon"></i>
+                                <input type="text" name="nama_pemeriksa" class="form-control" value="<?= htmlspecialchars($user['nama_lengkap']) ?>" required>
+                            </div>
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Tindakan & Saran Medis</label>
-                            <textarea name="saran" class="form-control" rows="2" placeholder="Pemberian suplemen Fe (tablet tambah darah), anjuran istirahat, dsb."></textarea>
+                            <label class="form-label">
+                                <span class="form-label-title"><i class="bi bi-chat-square-text text-muted"></i> Tindakan & Saran Medis</span>
+                                <span class="badge-optional">Saran</span>
+                            </label>
+                            <div class="input-icon-group">
+                                <i class="bi bi-journal-medical field-icon" style="top: 18px;"></i>
+                                <textarea name="saran" class="form-control" rows="2" placeholder="Pemberian suplemen Fe (tablet tambah darah), anjuran istirahat, dsb."></textarea>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="modal-footer px-4 pb-4 border-0">
-                    <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">Tutup</button>
-                    <button type="submit" class="btn btn-primary-custom px-4">
-                        <i class="bi bi-save me-1"></i> Simpan Hasil Pemeriksaan
+                <div class="modal-footer px-4 pb-4 border-top pt-3">
+                    <button type="button" class="btn btn-glass-dark px-4" data-bs-dismiss="modal"><i class="bi bi-x-circle"></i> Tutup</button>
+                    <button type="submit" class="btn btn-gradient-success btn-shine px-4">
+                        <i class="bi bi-check2-circle"></i> Simpan Hasil Pemeriksaan
                     </button>
                 </div>
             </form>

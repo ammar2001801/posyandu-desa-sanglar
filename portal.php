@@ -268,39 +268,63 @@ if (empty($kegiatanList)) {
             </div>
 
             <div class="row justify-content-center">
-                <div class="col-lg-9">
-                    <div class="calc-card p-4 p-md-5">
-                        <div class="row g-3">
-                            <div class="col-md-3">
-                                <label class="form-label fw-semibold">Jenis Kelamin</label>
-                                <select id="calc_jk" class="form-select">
-                                    <option value="L">Laki-laki</option>
-                                    <option value="P">Perempuan</option>
-                                </select>
+                <div class="col-lg-10">
+                    <div class="card-form-wrapper">
+                        <div class="form-section-header mb-4">
+                            <div class="form-section-icon">
+                                <i class="fa-solid fa-child-reaching"></i>
                             </div>
-                            <div class="col-md-3">
-                                <label class="form-label fw-semibold">Usia Anak (Bulan)</label>
+                            <div>
+                                <h5 class="form-section-title">Input Data Antropometri Balita</h5>
+                                <p class="form-section-desc">Masukkan data pengukuran terbaru sesuai Buku KIA untuk estimasi cepat Z-Score.</p>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-3 col-sm-6">
+                                <label class="form-label">
+                                    <span class="form-label-title"><i class="fa-solid fa-venus-mars text-muted"></i> Jenis Kelamin</span>
+                                </label>
+                                <div class="input-icon-group">
+                                    <i class="bi bi-gender-ambiguous field-icon"></i>
+                                    <select id="calc_jk" class="form-select">
+                                        <option value="L">Laki-laki</option>
+                                        <option value="P">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <label class="form-label">
+                                    <span class="form-label-title"><i class="fa-solid fa-clock-rotate-left text-muted"></i> Usia Anak</span>
+                                    <span class="badge-required">Wajib</span>
+                                </label>
                                 <div class="input-group">
-                                    <input type="number" id="calc_usia" class="form-control" placeholder="Contoh: 14" min="0" max="60">
+                                    <input type="number" id="calc_usia" class="form-control" placeholder="0 - 60" min="0" max="60">
                                     <span class="input-group-text">Bln</span>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <label class="form-label fw-semibold">Berat Badan (kg)</label>
+                            <div class="col-md-3 col-sm-6">
+                                <label class="form-label">
+                                    <span class="form-label-title"><i class="fa-solid fa-weight-scale text-muted"></i> Berat Badan</span>
+                                    <span class="badge-required">Wajib</span>
+                                </label>
                                 <div class="input-group">
-                                    <input type="number" step="0.1" id="calc_bb" class="form-control" placeholder="Contoh: 9.8">
+                                    <input type="number" step="0.1" id="calc_bb" class="form-control" placeholder="Contoh: 9.8" min="0.5" max="40">
                                     <span class="input-group-text">kg</span>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <label class="form-label fw-semibold">Tinggi Badan (cm)</label>
+                            <div class="col-md-3 col-sm-6">
+                                <label class="form-label">
+                                    <span class="form-label-title"><i class="fa-solid fa-arrows-up-down text-muted"></i> Tinggi Badan</span>
+                                    <span class="badge-required">Wajib</span>
+                                </label>
                                 <div class="input-group">
-                                    <input type="number" step="0.1" id="calc_tb" class="form-control" placeholder="Contoh: 78.5">
+                                    <input type="number" step="0.1" id="calc_tb" class="form-control" placeholder="Contoh: 78.5" min="30" max="130">
                                     <span class="input-group-text">cm</span>
                                 </div>
                             </div>
                             <div class="col-12 text-center mt-4">
-                                <button type="button" class="btn btn-gradient-success btn-shine px-5 py-2.5 fs-6" onclick="hitungKalkulatorPublik()">
+                                <button type="button" class="btn btn-gradient-success btn-shine px-5 py-3 fs-6" onclick="hitungKalkulatorPublik()">
                                     <i class="bi bi-heart-pulse-fill me-2"></i> Analisis Status Gizi Sekarang
                                 </button>
                             </div>
@@ -510,18 +534,40 @@ if (empty($kegiatanList)) {
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 Modern Alert Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Script Kalkulator Cek Stunting Mandiri -->
     <script>
         function hitungKalkulatorPublik() {
             const jk = document.getElementById('calc_jk').value;
-            const usia = parseFloat(document.getElementById('calc_usia').value) || 0;
-            const bb = parseFloat(document.getElementById('calc_bb').value) || 0;
-            const tb = parseFloat(document.getElementById('calc_tb').value) || 0;
+            const usiaRaw = document.getElementById('calc_usia').value.trim();
+            const bbRaw = document.getElementById('calc_bb').value.trim();
+            const tbRaw = document.getElementById('calc_tb').value.trim();
+            const usia = parseFloat(usiaRaw);
+            const bb = parseFloat(bbRaw);
+            const tb = parseFloat(tbRaw);
             const resultBox = document.getElementById('hasilKalkulatorPublik');
 
-            if (usia <= 0 || bb <= 0 || tb <= 0) {
-                alert('Harap isi Usia (bulan), Berat Badan (kg), dan Tinggi Badan (cm) anak dengan benar!');
+            if (usiaRaw === '' || isNaN(usia) || usia < 0 || usia > 60 || bbRaw === '' || isNaN(bb) || bb <= 0 || tbRaw === '' || isNaN(tb) || tb <= 0) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Data Belum Lengkap',
+                    html: 'Harap lengkapi <strong>Usia (0–60 bulan)</strong>, <strong>Berat Badan (kg)</strong>, dan <strong>Tinggi Badan (cm)</strong> anak dengan benar terlebih dahulu.',
+                    confirmButtonText: '<i class="bi bi-pencil-square me-1"></i> Lengkapi Data',
+                    customClass: {
+                        confirmButton: 'swal-btn-emerald'
+                    },
+                    buttonsStyling: false
+                }).then(function () {
+                    if (usiaRaw === '' || isNaN(usia) || usia < 0 || usia > 60) {
+                        document.getElementById('calc_usia').focus();
+                    } else if (bbRaw === '' || isNaN(bb) || bb <= 0) {
+                        document.getElementById('calc_bb').focus();
+                    } else {
+                        document.getElementById('calc_tb').focus();
+                    }
+                });
                 return;
             }
 
@@ -555,22 +601,26 @@ if (empty($kegiatanList)) {
             let status = 'Gizi Baik (Normal)';
             let badgeColor = 'alert-success';
             let icon = 'bi-check-circle-fill text-success';
+            let toastIcon = 'success';
             let penjelasan = 'Selamat! Tinggi dan berat badan ananda sesuai dengan rentang kurva pertumbuhan normal standar Kemenkes RI. Lanjutkan pola makan gizi seimbang dan imunisasi.';
 
             if (deviasiTb < -2.0) {
                 status = 'Perhatian: Berisiko Stunting';
                 badgeColor = 'alert-danger';
                 icon = 'bi-exclamation-triangle-fill text-danger';
-                penjelasan = `Tinggi badan ananda (${tb} cm) berada di bawah ambang batas median normal untuk usia ${usia} bulan. Disarankan untuk segera berkonsultasi ke Posyandu atau Puskesmas guna mendapatkan pendampingan PMT tinggi protein hewani (telur, susu, ikan).`;
+                toastIcon = 'warning';
+                penjelasan = `Tinggi badan ananda (${tb} cm) berada di bawah ambang batas median normal untuk usia ${usia} bulan. Disarankan untuk segera berkonsultasi ke Posyandu Desa Sanglar atau Puskesmas guna mendapatkan pendampingan PMT tinggi protein hewani (telur, susu, ikan).`;
             } else if (deviasiBb < -2.0) {
                 status = 'Perhatian: Gizi Kurang';
                 badgeColor = 'alert-warning';
                 icon = 'bi-exclamation-circle-fill text-warning';
+                toastIcon = 'warning';
                 penjelasan = `Berat badan ananda (${bb} kg) berada di bawah garis standar normal. Disarankan meningkatkan asupan kalori dan variasi makanan harian anak.`;
             } else if (deviasiBb > 2.0) {
                 status = 'Gizi Lebih / Berat Berlebih';
                 badgeColor = 'alert-info';
                 icon = 'bi-arrow-up-circle-fill text-info';
+                toastIcon = 'info';
                 penjelasan = 'Berat badan ananda berada di atas kurva median. Seimbangkan asupan nutrisi dan kurangi makanan berpemanis buatan.';
             }
 
@@ -589,6 +639,18 @@ if (empty($kegiatanList)) {
                     </div>
                 </div>
             `;
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: toastIcon,
+                title: 'Hasil: ' + status,
+                showConfirmButton: false,
+                timer: 3200,
+                timerProgressBar: true
+            });
         }
     </script>
 </body>
