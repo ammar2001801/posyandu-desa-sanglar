@@ -167,14 +167,14 @@ $kegiatanMendatang = $db->query("
     </div>
 </div>
 
-<!-- 4 Kartu Statistik Ringkasan -->
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-green">
-            <div class="d-flex align-items-center justify-content-between">
+<!-- 4 Kartu Statistik Ringkasan (Grid 2x2 di HP & Tablet, 4 kolom di Desktop) -->
+<div class="row g-2 g-md-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-green h-100">
+            <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
                     <div class="stat-number"><?= $totalBalita ?></div>
-                    <div class="stat-label">Total Balita Terdaftar</div>
+                    <div class="stat-label">Total Balita</div>
                 </div>
                 <div class="stat-icon">
                     <i class="fa-solid fa-baby"></i>
@@ -186,12 +186,12 @@ $kegiatanMendatang = $db->query("
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-rose">
-            <div class="d-flex align-items-center justify-content-between">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-rose h-100">
+            <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
                     <div class="stat-number"><?= $totalBumil ?></div>
-                    <div class="stat-label">Ibu Hamil Terpantau</div>
+                    <div class="stat-label">Ibu Hamil</div>
                 </div>
                 <div class="stat-icon">
                     <i class="fa-solid fa-person-pregnant"></i>
@@ -203,9 +203,9 @@ $kegiatanMendatang = $db->query("
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-blue">
-            <div class="d-flex align-items-center justify-content-between">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-blue h-100">
+            <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
                     <div class="stat-number"><?= $totalKader ?></div>
                     <div class="stat-label">Kader & Petugas</div>
@@ -220,12 +220,12 @@ $kegiatanMendatang = $db->query("
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-amber">
-            <div class="d-flex align-items-center justify-content-between">
+    <div class="col-6 col-xl-3">
+        <div class="stat-card stat-amber h-100">
+            <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
                     <div class="stat-number"><?= $totalPeriksaBulanIni ?></div>
-                    <div class="stat-label">Pemeriksaan Tercatat</div>
+                    <div class="stat-label">Pemeriksaan</div>
                 </div>
                 <div class="stat-icon">
                     <i class="fa-solid fa-clipboard-check"></i>
@@ -238,59 +238,59 @@ $kegiatanMendatang = $db->query("
     </div>
 </div>
 
-<!-- Kartu Fokus Stunting & Status Gizi -->
-<div class="row g-3 mb-4">
-    <div class="col-md-6 col-lg-3">
-        <div class="card-modern p-3 border-start border-4 border-success">
-            <div class="d-flex align-items-center gap-3">
-                <div class="bg-success-subtle text-success p-3 rounded-circle fs-4">
+<!-- Kartu Fokus Stunting & Status Gizi (Grid 2x2 di HP & Tablet) -->
+<div class="row g-2 g-md-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card-modern p-2.5 p-md-3 border-start border-4 border-success h-100">
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <div class="bg-success-subtle text-success p-2 p-md-3 rounded-circle fs-5 fs-md-4 flex-shrink-0">
                     <i class="bi bi-shield-check"></i>
                 </div>
-                <div>
-                    <div class="fs-4 fw-bold text-dark"><?= (int)$giziStats['normal_count'] ?> Anak</div>
-                    <div class="small text-muted fw-medium">Status Gizi Normal</div>
+                <div class="min-w-0">
+                    <div class="fs-5 fs-md-4 fw-bold text-dark"><?= (int)$giziStats['normal_count'] ?> Anak</div>
+                    <div class="small text-muted fw-medium text-truncate">Gizi Normal</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-        <div class="card-modern p-3 border-start border-4 border-danger">
-            <div class="d-flex align-items-center gap-3">
-                <div class="bg-danger-subtle text-danger p-3 rounded-circle fs-4">
+    <div class="col-6 col-lg-3">
+        <div class="card-modern p-2.5 p-md-3 border-start border-4 border-danger h-100">
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <div class="bg-danger-subtle text-danger p-2 p-md-3 rounded-circle fs-5 fs-md-4 flex-shrink-0">
                     <i class="bi bi-exclamation-triangle-fill"></i>
                 </div>
-                <div>
-                    <div class="fs-4 fw-bold text-danger"><?= (int)$giziStats['stunting_count'] ?> Anak</div>
-                    <div class="small text-muted fw-medium">Risiko Stunting (Pantauan)</div>
+                <div class="min-w-0">
+                    <div class="fs-5 fs-md-4 fw-bold text-danger"><?= (int)$giziStats['stunting_count'] ?> Anak</div>
+                    <div class="small text-muted fw-medium text-truncate">Risiko Stunting</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-        <div class="card-modern p-3 border-start border-4 border-warning">
-            <div class="d-flex align-items-center gap-3">
-                <div class="bg-warning-subtle text-warning-emphasis p-3 rounded-circle fs-4">
+    <div class="col-6 col-lg-3">
+        <div class="card-modern p-2.5 p-md-3 border-start border-4 border-warning h-100">
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <div class="bg-warning-subtle text-warning-emphasis p-2 p-md-3 rounded-circle fs-5 fs-md-4 flex-shrink-0">
                     <i class="bi bi-exclamation-circle-fill"></i>
                 </div>
-                <div>
-                    <div class="fs-4 fw-bold text-warning-emphasis"><?= (int)$giziStats['kurang_count'] + (int)$giziStats['buruk_count'] ?> Anak</div>
-                    <div class="small text-muted fw-medium">Gizi Kurang / Buruk</div>
+                <div class="min-w-0">
+                    <div class="fs-5 fs-md-4 fw-bold text-warning-emphasis"><?= (int)$giziStats['kurang_count'] + (int)$giziStats['buruk_count'] ?> Anak</div>
+                    <div class="small text-muted fw-medium text-truncate">Gizi Kurang</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-md-6 col-lg-3">
-        <div class="card-modern p-3 border-start border-4 border-info">
-            <div class="d-flex align-items-center gap-3">
-                <div class="bg-info-subtle text-info p-3 rounded-circle fs-4">
+    <div class="col-6 col-lg-3">
+        <div class="card-modern p-2.5 p-md-3 border-start border-4 border-info h-100">
+            <div class="d-flex align-items-center gap-2 gap-md-3">
+                <div class="bg-info-subtle text-info p-2 p-md-3 rounded-circle fs-5 fs-md-4 flex-shrink-0">
                     <i class="bi bi-arrow-up-circle-fill"></i>
                 </div>
-                <div>
-                    <div class="fs-4 fw-bold text-info-emphasis"><?= (int)$giziStats['lebih_count'] ?> Anak</div>
-                    <div class="small text-muted fw-medium">Gizi Lebih / Obesitas</div>
+                <div class="min-w-0">
+                    <div class="fs-5 fs-md-4 fw-bold text-info-emphasis"><?= (int)$giziStats['lebih_count'] ?> Anak</div>
+                    <div class="small text-muted fw-medium text-truncate">Gizi Lebih</div>
                 </div>
             </div>
         </div>

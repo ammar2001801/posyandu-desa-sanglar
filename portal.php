@@ -44,19 +44,23 @@ if (empty($kegiatanList)) {
     <!-- AOS Animate On Scroll -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=3.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=4.0') ?>">
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         .portal-nav {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(15px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
             transition: all 0.3s ease;
         }
         .portal-hero {
-            background: linear-gradient(135deg, #059669 0%, #10b981 40%, #0284c7 100%);
+            background: linear-gradient(135deg, #059669 0%, #10b981 42%, #0284c7 100%);
             position: relative;
-            padding: 6rem 0 7rem;
+            padding: 5.5rem 0 6.75rem;
             color: #ffffff;
             overflow: hidden;
         }
@@ -121,6 +125,106 @@ if (empty($kegiatanList)) {
             border-radius: 26px;
             border: 1px solid #e2e8f0;
             box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Responsive Portal: Tablet (<= 991.98px) */
+        @media (max-width: 991.98px) {
+            .portal-nav .navbar-collapse {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 18px;
+                padding: 1rem;
+                margin-top: 0.75rem;
+                box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.12);
+            }
+            .portal-nav .navbar-nav .nav-link {
+                padding: 0.65rem 0.9rem !important;
+                border-radius: 12px;
+            }
+            .portal-nav .navbar-nav .nav-link:hover {
+                background: #f0fdf4;
+                color: #059669 !important;
+            }
+            .portal-nav .d-flex.align-items-center.gap-2 {
+                margin-top: 0.75rem;
+                padding-top: 0.75rem;
+                border-top: 1px solid #f1f5f9;
+            }
+            .portal-nav .d-flex.align-items-center.gap-2 .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .portal-hero {
+                padding: 3.75rem 0 5.5rem;
+            }
+            .portal-hero h1.display-5 {
+                font-size: 2.1rem;
+            }
+        }
+
+        /* Responsive Portal: HP (<= 767.98px) */
+        @media (max-width: 767.98px) {
+            .portal-nav {
+                padding-top: 0.65rem !important;
+                padding-bottom: 0.65rem !important;
+            }
+            .portal-nav .brand-icon-wrapper {
+                width: 38px;
+                height: 38px;
+                border-radius: 12px;
+            }
+            .portal-nav .brand-title {
+                font-size: 0.96rem;
+            }
+            .portal-nav .brand-subtitle {
+                font-size: 0.66rem;
+            }
+            .portal-hero {
+                padding: 2.5rem 0 4.75rem;
+            }
+            .portal-hero h1.display-5 {
+                font-size: 1.65rem;
+                line-height: 1.28 !important;
+            }
+            .portal-hero p.lead {
+                font-size: 0.92rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .portal-hero .d-flex.flex-wrap.gap-3 .btn {
+                width: 100%;
+                padding: 0.78rem 1.15rem !important;
+                font-size: 0.9rem !important;
+            }
+            .floating-stat-card {
+                margin-top: -2.75rem;
+                border-radius: 20px;
+                padding: 1.35rem 1rem !important;
+            }
+            .floating-stat-card .fs-1 {
+                font-size: 1.75rem !important;
+            }
+            .floating-stat-card .small {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+            .feature-box {
+                padding: 1.35rem 1.2rem;
+                border-radius: 16px;
+            }
+            .feature-icon-wrapper {
+                width: 52px;
+                height: 52px;
+                font-size: 1.45rem;
+                margin-bottom: 0.9rem;
+                border-radius: 14px;
+            }
+            #skrining h2, #layanan h2, #jadwal h2, #edukasi h2 {
+                font-size: 1.4rem;
+            }
+            #skrining .btn-gradient-success {
+                width: 100%;
+                padding: 0.85rem 1.25rem !important;
+            }
         }
     </style>
 </head>
@@ -539,13 +643,24 @@ if (empty($kegiatanList)) {
     <!-- AOS Animate On Scroll -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <!-- Ultra-Modern 2026 Glass Toast & Dialog Plugin -->
-    <script src="<?= base_url('assets/js/modern-ui.js?v=3.0') ?>"></script>
+    <script src="<?= base_url('assets/js/modern-ui.js?v=4.0') ?>"></script>
 
     <!-- Script Kalkulator Cek Stunting Mandiri -->
     <script>
         if (typeof AOS !== 'undefined') {
             AOS.init({ duration: 650, once: true, easing: 'ease-out-cubic' });
         }
+
+        // Auto-tutup menu navbar HP/Tablet saat salah satu link diklik
+        document.querySelectorAll('#navbarPortal .nav-link').forEach(function (link) {
+            link.addEventListener('click', function () {
+                const navCollapse = document.getElementById('navbarPortal');
+                if (navCollapse && navCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
+                    bsCollapse.hide();
+                }
+            });
+        });
 
         // Hapus highlight error saat user mulai mengetik
         ['calc_usia', 'calc_bb', 'calc_tb'].forEach(function (id) {

@@ -24,11 +24,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <!-- Ultra-Modern 2026 UI Plugin (Glass Toast & SaaS Dialog) -->
-<script src="<?= base_url('assets/js/modern-ui.js?v=3.0') ?>"></script>
+<script src="<?= base_url('assets/js/modern-ui.js?v=4.0') ?>"></script>
 
 <!-- Custom App JS -->
-<script src="<?= base_url('assets/js/main.js?v=3.0') ?>"></script>
-<script src="<?= base_url('assets/js/nutrition-calc.js?v=3.0') ?>"></script>
+<script src="<?= base_url('assets/js/main.js?v=4.0') ?>"></script>
+<script src="<?= base_url('assets/js/nutrition-calc.js?v=4.0') ?>"></script>
 
 <?php if (isset($extraScripts)): ?>
     <?= $extraScripts ?>

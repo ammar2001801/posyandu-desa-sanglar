@@ -6,21 +6,24 @@
 ?>
 <div class="app-main">
     <header class="app-topbar">
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 gap-md-3">
             <button type="button" class="topbar-toggle-btn" id="sidebarToggle" title="Toggle Sidebar">
                 <i class="bi bi-list fs-5"></i>
             </button>
-            <div class="d-none d-md-block">
-                <span class="system-badge">
+            <div>
+                <span class="system-badge d-none d-sm-inline-flex">
                     <i class="bi bi-hospital"></i> Posyandu Desa Sanglar
+                </span>
+                <span class="fw-bold text-dark d-inline-flex d-sm-none align-items-center gap-1" style="font-size: 0.9rem;">
+                    <i class="fa-solid fa-heart-pulse text-success"></i> Posyandu Sanglar
                 </span>
             </div>
         </div>
 
         <div class="topbar-actions">
             <!-- Link ke Portal Publik -->
-            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1.5 d-none d-md-inline-flex" title="Buka Portal Beranda Publik">
-                <i class="bi bi-globe me-1"></i> Portal Publik
+            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-2 px-md-3 py-1.5 d-inline-flex align-items-center" title="Buka Portal Beranda Publik">
+                <i class="bi bi-globe me-md-1"></i> <span class="d-none d-md-inline">Portal Publik</span>
             </a>
 
             <!-- Tanggal Hari Ini -->
@@ -31,8 +34,8 @@
 
             <!-- Quick Add Shortcut -->
             <div class="dropdown">
-                <button class="btn btn-sm btn-gradient-success btn-shine dropdown-toggle rounded-pill px-3 py-1.5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-plus-circle-fill me-1"></i> Entri Cepat
+                <button class="btn btn-sm btn-gradient-success btn-shine dropdown-toggle rounded-pill px-2.5 px-md-3 py-1.5" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-plus-circle-fill me-sm-1"></i> <span class="d-none d-sm-inline">Entri Cepat</span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
                     <li><h6 class="dropdown-header text-uppercase fs-xs">Form Pelayanan</h6></li>

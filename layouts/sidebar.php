@@ -8,7 +8,7 @@ $active = $activeMenu ?? '';
 ?>
 <aside class="app-sidebar" id="appSidebar">
     <!-- Sidebar Header / Logo -->
-    <div class="sidebar-header">
+    <div class="sidebar-header justify-content-between">
         <a href="<?= base_url('modules/dashboard/index.php') ?>" class="d-flex align-items-center gap-3 text-decoration-none">
             <div class="brand-icon-wrapper">
                 <i class="fa-solid fa-heart-pulse fs-5"></i>
@@ -18,6 +18,9 @@ $active = $activeMenu ?? '';
                 <div class="brand-subtitle">Desa Sanglar</div>
             </div>
         </a>
+        <button type="button" class="btn btn-sm btn-light border rounded-circle d-lg-none p-0 d-inline-flex align-items-center justify-content-center" id="sidebarCloseBtn" style="width:34px;height:34px;" aria-label="Tutup Menu">
+            <i class="bi bi-x-lg"></i>
+        </button>
     </div>
 
     <!-- Sidebar Navigation -->

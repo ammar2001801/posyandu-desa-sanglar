@@ -4,25 +4,41 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Sidebar Toggle Logic
+    // 1. Sidebar Toggle Logic (HP & Tablet Drawer)
     const sidebar = document.getElementById('appSidebar');
     const toggleBtn = document.getElementById('sidebarToggle');
+    const closeBtn = document.getElementById('sidebarCloseBtn');
     const backdrop = document.getElementById('sidebarBackdrop');
+
+    function closeSidebar() {
+        if (sidebar) sidebar.classList.remove('show');
+        if (backdrop) backdrop.classList.remove('show');
+        document.body.style.overflow = '';
+    }
 
     if (toggleBtn && sidebar) {
         toggleBtn.addEventListener('click', function (e) {
             e.preventDefault();
+            const isOpening = !sidebar.classList.contains('show');
             sidebar.classList.toggle('show');
             if (backdrop) backdrop.classList.toggle('show');
+            document.body.style.overflow = isOpening ? 'hidden' : '';
         });
     }
 
-    if (backdrop) {
-        backdrop.addEventListener('click', function () {
-            sidebar.classList.remove('show');
-            backdrop.classList.remove('show');
-        });
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeSidebar);
     }
+
+    if (backdrop) {
+        backdrop.addEventListener('click', closeSidebar);
+    }
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar && sidebar.classList.contains('show')) {
+            closeSidebar();
+        }
+    });
 
     // 2. Convert PHP Flash Alerts into Sleek Floating Glass Toasts (Sonner style)
     const alerts = document.querySelectorAll('.alert-dismissible');
