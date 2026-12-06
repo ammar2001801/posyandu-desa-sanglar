@@ -12,10 +12,10 @@
             </button>
             <div>
                 <span class="system-badge d-none d-sm-inline-flex">
-                    <i class="bi bi-hospital"></i> Posyandu Desa Sanglar
+                    <i class="bi bi-hospital"></i> <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?>
                 </span>
                 <span class="fw-bold text-dark d-inline-flex d-sm-none align-items-center gap-1" style="font-size: 0.9rem;">
-                    <i class="fa-solid fa-heart-pulse text-success"></i> Posyandu Sanglar
+                    <i class="fa-solid fa-heart-pulse text-success"></i> <?= htmlspecialchars(get_setting('nama_desa', 'Desa Sanglar')) ?>
                 </span>
             </div>
         </div>
@@ -59,6 +59,19 @@
                         <div class="fw-bold text-dark"><?= htmlspecialchars($user['nama_lengkap']) ?></div>
                         <div class="small text-muted">@<?= htmlspecialchars($user['username']) ?> &bull; <?= ucfirst($user['role']) ?></div>
                     </li>
+                    <li>
+                        <a class="dropdown-item py-2" href="<?= base_url('modules/profil/index.php') ?>">
+                            <i class="bi bi-person-lock text-success me-2"></i> Profil & Ganti Password
+                        </a>
+                    </li>
+                    <?php if (is_admin()): ?>
+                    <li>
+                        <a class="dropdown-item py-2" href="<?= base_url('modules/pengaturan/index.php') ?>">
+                            <i class="bi bi-sliders text-primary me-2"></i> Pengaturan Posyandu
+                        </a>
+                    </li>
+                    <?php endif; ?>
+                    <li><hr class="dropdown-divider"></li>
                     <li>
                         <a class="dropdown-item py-2 text-danger" href="<?= base_url('auth/logout.php') ?>" onclick="return confirmLogout(event, this.href)">
                             <i class="bi bi-box-arrow-right me-2"></i> Keluar (Logout)

@@ -141,7 +141,7 @@ $kegiatanMendatang = $db->query("
                 Selamat Datang, <?= htmlspecialchars($user['nama_lengkap']) ?>! 👋
             </h2>
             <p class="text-white text-opacity-90 mb-3" style="max-width: 600px; font-size: 0.95rem;">
-                Posyandu Desa Sanglar &bull; Mengusung pelayanan <strong>CERIA</strong> (Cepat, Efisien, Ramah, Inovatif & Akuntabel) demi kesehatan balita dan keselamatan ibu hamil.
+                <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?> &bull; Mengusung pelayanan <strong>CERIA</strong> (Cepat, Efisien, Ramah, Inovatif & Akuntabel) demi kesehatan balita dan keselamatan ibu hamil.
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a href="<?= base_url('modules/pemeriksaan/tambah.php') ?>" class="btn btn-glass btn-shine">

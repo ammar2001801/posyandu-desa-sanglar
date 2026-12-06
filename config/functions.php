@@ -11,6 +11,12 @@ if (!defined('SIPOSYANDU_OB_STARTED')) {
     ob_start();
 }
 
+// Sembunyikan raw PHP error di mode produksi (hosting berbayar / Vercel)
+if ((getenv('APP_ENV') ?: '') === 'production' || !empty(getenv('VERCEL'))) {
+    @ini_set('display_errors', '0');
+    @error_reporting(E_ALL & ~E_DEPRECATED & ~E_STRICT);
+}
+
 /**
  * Signed Cookie Session Handler untuk lingkungan serverless (Vercel)
  * agar login, CSRF token, dan flash message bertahan antar-request.
@@ -397,4 +403,109 @@ function badge_status_kegiatan($status) {
         'Selesai' => '<span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill"><i class="bi bi-check-circle-fill me-1"></i> Selesai</span>',
         default => '<span class="badge bg-secondary-subtle text-secondary px-2.5 py-1.5 rounded-pill">' . htmlspecialchars($status) . '</span>'
     };
+}
+
+/**
+ * Pengaturan Profil Posyandu Dinamis (otomatis auto-create tabel jika belum ada)
+ */
+function ensure_settings_table(PDO $db): void {
+    static $checked = false;
+    if ($checked) return;
+    $checked = true;
+
+    $driver = $db->getAttribute(PDO::ATTR_DRIVER_NAME);
+    if ($driver === 'sqlite') {
+        $db->exec("CREATE TABLE IF NOT EXISTS pengaturan_posyandu (
+            kunci TEXT PRIMARY KEY,
+            nilai TEXT NOT NULL DEFAULT ''
+        )");
+    } else {
+        $db->exec("CREATE TABLE IF NOT EXISTS pengaturan_posyandu (
+            kunci VARCHAR(64) PRIMARY KEY,
+            nilai TEXT NOT NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    }
+
+    $defaults = [
+        'nama_posyandu' => 'Posyandu Desa Sanglar',
+        'nama_desa'     => 'Desa Sanglar',
+        'kecamatan'     => 'Kecamatan Reteh',
+        'kabupaten'     => 'Kabupaten Indragiri Hilir',
+        'alamat'        => 'Balai Posyandu Desa Sanglar',
+        'no_wa'         => '0812-8912-3456',
+        'jadwal_rutin'  => 'Setiap Hari Rabu Minggu ke-2 & ke-3',
+        'nama_ketua'    => 'Ratna Dewi Kusuma',
+        'nip_ketua'     => '3201014207900002',
+        'nama_bidan'    => 'Sri Wahyuni, A.Md.Keb',
+    ];
+
+    $existing = $db->query("SELECT kunci FROM pengaturan_posyandu")->fetchAll(PDO::FETCH_COLUMN);
+    $stmt = $db->prepare("INSERT INTO pengaturan_posyandu (kunci, nilai) VALUES (:k, :v)");
+    foreach ($defaults as $k => $v) {
+        if (!in_array($k, $existing, true)) {
+            $stmt->execute([':k' => $k, ':v' => $v]);
+        }
+    }
+}
+
+function get_all_settings(bool $refresh = false): array {
+    static $cache = null;
+    if ($cache !== null && !$refresh) {
+        return $cache;
+    }
+    $cache = [];
+    if (function_exists('get_db')) {
+        try {
+            global $pdo;
+            if ($pdo instanceof PDO) {
+                ensure_settings_table($pdo);
+                $rows = $pdo->query("SELECT kunci, nilai FROM pengaturan_posyandu")->fetchAll();
+                foreach ($rows as $row) {
+                    $cache[$row['kunci']] = $row['nilai'];
+                }
+            }
+        } catch (Throwable $e) {
+            // fallback ke default jika DB belum terhubung
+        }
+    }
+    return $cache;
+}
+
+function get_setting(string $key, string $default = ''): string {
+    $all = get_all_settings();
+    return isset($all[$key]) && $all[$key] !== '' ? (string)$all[$key] : $default;
+}
+
+function save_settings(PDO $db, array $data): void {
+    ensure_settings_table($db);
+    $driver = $db->getAttribute(PDO::ATTR_DRIVER_NAME);
+    if ($driver === 'sqlite') {
+        $stmt = $db->prepare("INSERT INTO pengaturan_posyandu (kunci, nilai) VALUES (:k, :v) ON CONFLICT(kunci) DO UPDATE SET nilai = excluded.nilai");
+    } else {
+        $stmt = $db->prepare("INSERT INTO pengaturan_posyandu (kunci, nilai) VALUES (:k, :v) ON DUPLICATE KEY UPDATE nilai = VALUES(nilai)");
+    }
+    foreach ($data as $k => $v) {
+        $stmt->execute([':k' => $k, ':v' => $v]);
+    }
+    get_all_settings(true);
+}
+
+/**
+ * Helper Link Pengingat WhatsApp (format 08xx -> 628xx)
+ */
+function wa_link(?string $phone, string $message = ''): string {
+    $digits = preg_replace('/[^0-9]/', '', (string)$phone);
+    if (empty($digits)) {
+        return '';
+    }
+    if (str_starts_with($digits, '0')) {
+        $digits = '62' . substr($digits, 1);
+    } elseif (!str_starts_with($digits, '62')) {
+        $digits = '62' . $digits;
+    }
+    $url = 'https://wa.me/' . $digits;
+    if ($message !== '') {
+        $url .= '?text=' . rawurlencode($message);
+    }
+    return $url;
 }

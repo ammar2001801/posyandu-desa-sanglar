@@ -99,7 +99,7 @@ if ($jenis_laporan === 'pemeriksaan') {
 <body>
     <table border="0">
         <tr>
-            <th colspan="10" style="font-size: 14pt; font-weight: bold; text-align: center;">POSYANDU DESA SANGLAR</th>
+            <th colspan="10" style="font-size: 14pt; font-weight: bold; text-align: center;"><?= htmlspecialchars(strtoupper(get_setting('nama_posyandu', 'POSYANDU DESA SANGLAR'))) ?></th>
         </tr>
         <tr>
             <th colspan="10" style="font-size: 12pt; font-weight: bold; text-align: center;"><?= $reportTitle ?></th>

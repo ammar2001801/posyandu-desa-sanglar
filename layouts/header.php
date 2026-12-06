@@ -20,7 +20,8 @@ $pageTitle = $pageTitle ?? 'Sistem Informasi Posyandu Digital';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($pageTitle) ?> - Posyandu Desa Sanglar</title>
+    <meta name="csrf-token" content="<?= csrf_token() ?>">
+    <title><?= htmlspecialchars($pageTitle) ?> - <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?></title>
     
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -15,13 +15,21 @@ if (is_logged_in()) {
 $error = '';
 $username_input = '';
 
+// Rate limit login sederhana (maks 5 kali gagal, jeda 60 detik)
+$maxAttempts = 5;
+$lockSeconds = 60;
+$lockUntil   = (int)($_SESSION['login_lock_until'] ?? 0);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
     
     $username_input = clean($_POST['username'] ?? '');
     $password_input = $_POST['password'] ?? '';
-    
-    if (empty($username_input) || empty($password_input)) {
+
+    if ($lockUntil > time()) {
+        $sisa = $lockUntil - time();
+        $error = "Terlalu banyak percobaan login gagal. Silakan tunggu {$sisa} detik lagi.";
+    } elseif (empty($username_input) || empty($password_input)) {
         $error = 'Silakan isi username dan password Anda.';
     } else {
         $db = get_db();
@@ -30,6 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = $stmt->fetch();
         
         if ($user && password_verify($password_input, $user['password'])) {
+            // Reset rate limit & regenerasi ID sesi untuk keamanan
+            unset($_SESSION['login_attempts'], $_SESSION['login_lock_until']);
+            @session_regenerate_id(true);
+
             // Login sukses
             $_SESSION['user_id']      = $user['id'];
             $_SESSION['username']     = $user['username'];
@@ -41,10 +53,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ' . base_url('modules/dashboard/index.php'));
             exit;
         } else {
-            $error = 'Username atau password yang Anda masukkan salah!';
+            $attempts = (int)($_SESSION['login_attempts'] ?? 0) + 1;
+            $_SESSION['login_attempts'] = $attempts;
+            if ($attempts >= $maxAttempts) {
+                $_SESSION['login_lock_until'] = time() + $lockSeconds;
+                $_SESSION['login_attempts'] = 0;
+                $error = "Username atau password salah. Terlalu banyak percobaan, silakan tunggu {$lockSeconds} detik.";
+            } else {
+                $sisaPercobaan = $maxAttempts - $attempts;
+                $error = "Username atau password salah! Sisa percobaan: {$sisaPercobaan} kali.";
+            }
         }
     }
 }
+$namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -146,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="login-header-icon mb-3">
             <i class="fa-solid fa-heart-pulse"></i>
         </div>
-        <h4 class="fw-bold mb-1" style="color: #0f172a;">POSYANDU DESA SANGLAR</h4>
+        <h4 class="fw-bold mb-1" style="color: #0f172a;"><?= htmlspecialchars(strtoupper($namaPosyandu)) ?></h4>
         <p class="text-muted small mb-0">Sistem Informasi Posyandu & Tumbuh Kembang</p>
     </div>
 
@@ -186,23 +208,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Sistem
         </button>
 
-        <div class="text-center mb-4">
+        <div class="text-center mb-3">
             <a href="<?= base_url('portal.php') ?>" class="small text-decoration-none text-muted">
-                <i class="bi bi-arrow-left me-1"></i> Kembali ke Beranda Portal Publik
+                <i class="bi bi-globe me-1"></i> Buka Portal Informasi Warga
             </a>
         </div>
     </form>
 
-    <!-- Quick Demo Accounts -->
     <div class="pt-3 border-top text-center">
-        <div class="text-muted small fw-medium mb-2">Akun Demo Cepat (Klik untuk mengisi):</div>
-        <div class="d-flex justify-content-center gap-2">
-            <div class="demo-chip" onclick="fillDemo('admin', 'admin123')">
-                <i class="bi bi-shield-check me-1"></i> <strong>Admin</strong> (admin123)
-            </div>
-            <div class="demo-chip" onclick="fillDemo('kader', 'kader123')">
-                <i class="bi bi-person-heart me-1"></i> <strong>Kader</strong> (kader123)
-            </div>
+        <div class="text-muted small">
+            <i class="bi bi-shield-lock-fill text-success me-1"></i> Akses khusus Admin & Kader Posyandu terdaftar
         </div>
     </div>
 </div>
@@ -218,12 +233,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             this.classList.toggle('bi-eye');
             this.classList.toggle('bi-eye-slash');
         });
-    }
-
-    // Fill demo credentials function
-    function fillDemo(user, pass) {
-        document.getElementById('username').value = user;
-        document.getElementById('password').value = pass;
     }
 </script>
 

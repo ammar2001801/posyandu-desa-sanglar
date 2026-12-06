@@ -15,7 +15,7 @@ $active = $activeMenu ?? '';
             </div>
             <div>
                 <div class="brand-title">POSYANDU</div>
-                <div class="brand-subtitle">Desa Sanglar</div>
+                <div class="brand-subtitle"><?= htmlspecialchars(get_setting('nama_desa', 'Desa Sanglar')) ?></div>
             </div>
         </a>
         <button type="button" class="btn btn-sm btn-light border rounded-circle d-lg-none p-0 d-inline-flex align-items-center justify-content-center" id="sidebarCloseBtn" style="width:34px;height:34px;" aria-label="Tutup Menu">
@@ -90,6 +90,12 @@ $active = $activeMenu ?? '';
                 <a class="nav-link <?= ($active === 'kader') ? 'active' : '' ?>" href="<?= base_url('modules/kader/index.php') ?>">
                     <i class="fa-solid fa-users-gear nav-icon"></i>
                     <span>Manajemen Kader</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?= ($active === 'pengaturan') ? 'active' : '' ?>" href="<?= base_url('modules/pengaturan/index.php') ?>">
+                    <i class="bi bi-sliders nav-icon"></i>
+                    <span>Pengaturan & Backup</span>
                 </a>
             </li>
             <?php endif; ?>

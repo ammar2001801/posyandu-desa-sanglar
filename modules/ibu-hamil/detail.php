@@ -87,7 +87,16 @@ $riwayatANC = $stmtANC->fetchAll();
         </nav>
         <h3 class="fw-bold text-dark mb-0">Kartu Pemeriksaan Ibu Hamil (ANC)</h3>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
+        <?php
+            $waMsgBumil = "Assalamu'alaikum Ibu {$bumil['nama_ibu']}, kami dari " . get_setting('nama_posyandu', 'Posyandu Desa Sanglar') . " mengingatkan jadwal pemeriksaan kehamilan (ANC) rutin (Usia kehamilan {$bumil['usia_kehamilan']} minggu, HPL " . tgl_indo($bumil['hpl']) . "). Mohon membawa Buku KIA ya Ibu. Terima kasih.";
+            $waUrlBumil = !empty($bumil['no_telp']) ? wa_link($bumil['no_telp'], $waMsgBumil) : '';
+        ?>
+        <?php if (!empty($waUrlBumil)): ?>
+            <a href="<?= htmlspecialchars($waUrlBumil) ?>" target="_blank" class="btn btn-success text-white rounded-3 shadow-sm">
+                <i class="bi bi-whatsapp me-1"></i> Pengingat WA
+            </a>
+        <?php endif; ?>
         <button type="button" class="btn btn-primary-custom shadow-sm" data-bs-toggle="modal" data-bs-target="#modalPeriksaANC">
             <i class="bi bi-plus-lg me-1"></i> Catat Periksa ANC
         </button>

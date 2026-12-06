@@ -19,7 +19,7 @@ $filter_jenis = clean($_GET['jenis'] ?? '');
 $filter_status = clean($_GET['status'] ?? '');
 
 $sql = "
-    SELECT i.*, b.nama_balita, b.nik as nik_balita, b.tanggal_lahir, b.jenis_kelamin
+    SELECT i.*, b.nama_balita, b.nik as nik_balita, b.tanggal_lahir, b.jenis_kelamin, b.no_telp_ortu, b.nama_ibu
     FROM imunisasi i
     JOIN balita b ON i.balita_id = b.id
     WHERE 1=1
@@ -169,6 +169,15 @@ $imunisasiList = $stmt->fetchAll();
                             </td>
                             <td class="text-end">
                                 <div class="btn-group btn-group-sm">
+                                    <?php
+                                        $waMsgImun = "Assalamu'alaikum Ibu {$im['nama_ibu']}, kami dari " . get_setting('nama_posyandu', 'Posyandu Desa Sanglar') . " mengingatkan jadwal imunisasi lanjutan ananda {$im['nama_balita']} pada tanggal " . tgl_indo($im['jadwal_berikutnya']) . ". Mohon membawa Buku KIA. Terima kasih.";
+                                        $waUrlImun = !empty($im['no_telp_ortu']) ? wa_link($im['no_telp_ortu'], $waMsgImun) : '';
+                                    ?>
+                                    <?php if (!empty($waUrlImun) && !empty($im['jadwal_berikutnya'])): ?>
+                                        <a href="<?= htmlspecialchars($waUrlImun) ?>" target="_blank" class="btn btn-success text-white" title="Kirim Pengingat Jadwal WA">
+                                            <i class="bi bi-whatsapp"></i>
+                                        </a>
+                                    <?php endif; ?>
                                     <a href="<?= base_url('modules/balita/detail.php?id=' . $im['balita_id']) ?>" class="btn btn-outline-success" title="Buku KMS">
                                         <i class="bi bi-book"></i>
                                     </a>

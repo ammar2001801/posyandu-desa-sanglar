@@ -216,10 +216,22 @@ if ($jenis_laporan === 'pemeriksaan') {
     </div>
 
     <!-- Kop Surat Posyandu -->
+    <?php
+        $cfgPosyandu  = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
+        $cfgDesa      = get_setting('nama_desa', 'Desa Sanglar');
+        $cfgKec       = get_setting('kecamatan', '');
+        $cfgKab       = get_setting('kabupaten', '');
+        $cfgAlamat    = get_setting('alamat', 'Balai Posyandu Desa Sanglar');
+        $cfgWa        = get_setting('no_wa', '0812-8912-3456');
+        $cfgKetua     = get_setting('nama_ketua', 'Ratna Dewi Kusuma');
+        $cfgNipKetua  = get_setting('nip_ketua', '3201014207900002');
+        $kopAtasParts = array_filter([$cfgKab, $cfgKec, $cfgDesa]);
+        $kopAtas      = 'PEMERINTAH ' . strtoupper(implode(' • ', $kopAtasParts));
+    ?>
     <div class="kop-surat">
-        <h3>PEMERINTAH DESA SANGLAR</h3>
-        <h4>POS PELAYANAN TERPADU (POSYANDU) DESA SANGLAR</h4>
-        <p>Alamat: Balai Posyandu Desa Sanglar | Kontak: 0812-8912-3456</p>
+        <h3><?= htmlspecialchars($kopAtas) ?></h3>
+        <h4>POS PELAYANAN TERPADU (<?= htmlspecialchars(strtoupper($cfgPosyandu)) ?>)</h4>
+        <p>Alamat: <?= htmlspecialchars($cfgAlamat) ?> | Kontak: <?= htmlspecialchars($cfgWa) ?></p>
     </div>
 
     <!-- Judul Dokumen -->
@@ -392,14 +404,14 @@ if ($jenis_laporan === 'pemeriksaan') {
     <div class="signature-container">
         <div class="signature-box">
             <div>Mengetahui,</div>
-            <div style="font-weight: bold;">Ketua Posyandu Desa Sanglar</div>
+            <div style="font-weight: bold;">Ketua <?= htmlspecialchars($cfgPosyandu) ?></div>
             <div class="signature-space"></div>
-            <div style="font-weight: bold; text-decoration: underline;">Ratna Dewi Kusuma</div>
-            <div>NIP/NIK. 3201014207900002</div>
+            <div style="font-weight: bold; text-decoration: underline;"><?= htmlspecialchars($cfgKetua) ?></div>
+            <div>NIP/NIK. <?= htmlspecialchars($cfgNipKetua) ?></div>
         </div>
 
         <div class="signature-box">
-            <div>Desa Sanglar, <?= tgl_indo(date('Y-m-d')) ?></div>
+            <div><?= htmlspecialchars($cfgDesa) ?>, <?= tgl_indo(date('Y-m-d')) ?></div>
             <div>Petugas Pencatat Laporan,</div>
             <div class="signature-space"></div>
             <div style="font-weight: bold; text-decoration: underline;"><?= htmlspecialchars($user['nama_lengkap']) ?></div>

@@ -8,7 +8,7 @@
 
     <footer class="app-footer">
         <div>
-            &copy; <?= date('Y') ?> <strong>Posyandu Desa Sanglar</strong>. Hak Cipta Dilindungi.
+            &copy; <?= date('Y') ?> <strong><?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?></strong>. Hak Cipta Dilindungi.
         </div>
         <div class="d-none d-sm-block">
             <span class="text-muted">Versi 2.0 &bull; Pelayanan Kesehatan Terpadu</span>
@@ -24,11 +24,11 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <!-- Ultra-Modern 2026 UI Plugin (Glass Toast & SaaS Dialog) -->
-<script src="<?= base_url('assets/js/modern-ui.js?v=4.0') ?>"></script>
+<script src="<?= base_url('assets/js/modern-ui.js?v=5.0') ?>"></script>
 
 <!-- Custom App JS -->
-<script src="<?= base_url('assets/js/main.js?v=4.0') ?>"></script>
-<script src="<?= base_url('assets/js/nutrition-calc.js?v=4.0') ?>"></script>
+<script src="<?= base_url('assets/js/main.js?v=5.0') ?>"></script>
+<script src="<?= base_url('assets/js/nutrition-calc.js?v=5.0') ?>"></script>
 
 <?php if (isset($extraScripts)): ?>
     <?= $extraScripts ?>

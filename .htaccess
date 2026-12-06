@@ -1,0 +1,50 @@
+# ==========================================================
+# SISTEM INFORMASI POSYANDU DIGITAL - DESA SANGLAR
+# File: .htaccess (Keamanan Produksi cPanel / Apache)
+# ==========================================================
+
+Options -Indexes
+
+# 1. Blokir akses langsung ke file sensitif (.sql, .sqlite, .env, .json, .md, .git)
+<FilesMatch "\.(sql|sqlite|sqlite3|db|env|json|md|bak|log|ini|gitignore|vercelignore)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 2. Blokir akses ke file tersembunyi (seperti .git, .htaccess)
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 3. Blokir akses langsung ke folder internal (config, database, layouts, api)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Paksa HTTPS otomatis hanya di domain hosting publik (lewati localhost / *.test)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+    RewriteCond %{HTTP_HOST} !\.test(:\d+)?$ [NC]
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
+    # Blokir akses URL langsung ke folder sensitif
+    RewriteRule ^(config|database|layouts|api)/ - [F,L]
+</IfModule>
+
+# 4. HTTP Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

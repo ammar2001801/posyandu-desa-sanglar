@@ -72,7 +72,16 @@ foreach ($riwayatPeriksa as $p) {
         </nav>
         <h3 class="fw-bold text-dark mb-0">Buku Pantau KMS Balita</h3>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
+        <?php
+            $waMsgBalita = "Assalamu'alaikum Ibu {$balita['nama_ibu']}, kami dari " . get_setting('nama_posyandu', 'Posyandu Desa Sanglar') . " mengingatkan jadwal penimbangan & pemantauan tumbuh kembang ananda {$balita['nama_balita']}. Jangan lupa membawa Buku KIA ya Ibu. Terima kasih.";
+            $waUrlBalita = !empty($balita['no_telp_ortu']) ? wa_link($balita['no_telp_ortu'], $waMsgBalita) : '';
+        ?>
+        <?php if (!empty($waUrlBalita)): ?>
+            <a href="<?= htmlspecialchars($waUrlBalita) ?>" target="_blank" class="btn btn-success text-white rounded-3 shadow-sm">
+                <i class="bi bi-whatsapp me-1"></i> Pengingat WA
+            </a>
+        <?php endif; ?>
         <a href="<?= base_url('modules/pemeriksaan/tambah.php?balita_id=' . $balita['id']) ?>" class="btn btn-primary-custom shadow-sm">
             <i class="bi bi-plus-lg me-1"></i> Periksa Balita Ini
         </a>

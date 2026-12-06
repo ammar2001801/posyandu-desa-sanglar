@@ -9,8 +9,15 @@ require_once __DIR__ . '/../../config/functions.php';
 
 require_login();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    set_flash('danger', 'Permintaan hapus harus melalui tombol hapus yang sah.');
+    header('Location: ' . base_url('modules/imunisasi/index.php'));
+    exit;
+}
+verify_csrf();
+
 $db = get_db();
-$id = (int)($_GET['id'] ?? 0);
+$id = (int)($_POST['id'] ?? 0);
 
 if ($id > 0) {
     $stmtCheck = $db->prepare("SELECT balita_id, jenis_imunisasi FROM imunisasi WHERE id = :id LIMIT 1");

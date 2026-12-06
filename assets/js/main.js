@@ -81,7 +81,35 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 5. Ultra-Modern 2026 Delete Confirmation Dialog (Shadcn / Apple Glass Style)
+    // Helper kirim form POST dengan CSRF token (lebih aman dari GET delete)
+    function submitSecurePost(rawUrl) {
+        const parsed = new URL(rawUrl, window.location.origin);
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = parsed.origin + parsed.pathname;
+
+        parsed.searchParams.forEach(function (val, key) {
+            const inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = key;
+            inp.value = val;
+            form.appendChild(inp);
+        });
+
+        const csrfMeta = document.querySelector('meta[name="csrf-token"]');
+        if (csrfMeta) {
+            const csrfInp = document.createElement('input');
+            csrfInp.type = 'hidden';
+            csrfInp.name = 'csrf_token';
+            csrfInp.value = csrfMeta.getAttribute('content');
+            form.appendChild(csrfInp);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    // 5. Ultra-Modern 2026 Delete Confirmation Dialog (Shadcn / Apple Glass Style + Secure POST CSRF)
     window.confirmDelete = function (url, name) {
         if (typeof ModernUI !== 'undefined') {
             ModernUI.confirm({
@@ -92,10 +120,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelText: 'Batal',
                 confirmKind: 'danger'
             }).then(function (ok) {
-                if (ok) window.location.href = url;
+                if (ok) submitSecurePost(url);
             });
         } else if (confirm(`Apakah Anda yakin ingin menghapus data "${name}"?`)) {
-            window.location.href = url;
+            submitSecurePost(url);
         }
     };
 

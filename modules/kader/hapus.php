@@ -9,8 +9,15 @@ require_once __DIR__ . '/../../config/functions.php';
 
 require_admin();
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    set_flash('danger', 'Permintaan hapus harus melalui tombol hapus yang sah.');
+    header('Location: ' . base_url('modules/kader/index.php'));
+    exit;
+}
+verify_csrf();
+
 $db = get_db();
-$id = (int)($_GET['id'] ?? 0);
+$id = (int)($_POST['id'] ?? 0);
 $currentUser = current_user();
 
 if ($id > 0) {

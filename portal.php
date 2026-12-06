@@ -22,13 +22,18 @@ $kegiatanList = $stmtKeg->fetchAll();
 if (empty($kegiatanList)) {
     $kegiatanList = $db->query("SELECT * FROM kegiatan_posyandu ORDER BY tanggal_kegiatan DESC LIMIT 3")->fetchAll();
 }
+$cfgNamaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
+$cfgNamaDesa     = get_setting('nama_desa', 'Desa Sanglar');
+$cfgAlamat       = get_setting('alamat', 'Balai Posyandu Desa Sanglar');
+$cfgNoWa         = get_setting('no_wa', '0812-8912-3456');
+$cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & ke-3');
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Posyandu Desa Sanglar - Pelayanan Terpadu Balita & Ibu Hamil</title>
+    <title>Portal <?= htmlspecialchars($cfgNamaPosyandu) ?> - Pelayanan Terpadu Balita & Ibu Hamil</title>
 
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -238,8 +243,8 @@ if (empty($kegiatanList)) {
                     <i class="fa-solid fa-heart-pulse fs-5"></i>
                 </div>
                 <div>
-                    <div class="brand-title">POSYANDU SANGLAR</div>
-                    <div class="brand-subtitle">Desa Sanglar</div>
+                    <div class="brand-title"><?= htmlspecialchars(strtoupper($cfgNamaPosyandu)) ?></div>
+                    <div class="brand-subtitle"><?= htmlspecialchars($cfgNamaDesa) ?></div>
                 </div>
             </a>
             
@@ -451,7 +456,7 @@ if (empty($kegiatanList)) {
                 <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
                     <i class="bi bi-grid-fill me-1"></i> Layanan Kami
                 </span>
-                <h2 class="fw-bold text-dark mb-2">Layanan Posyandu Desa Sanglar</h2>
+                <h2 class="fw-bold text-dark mb-2">Layanan <?= htmlspecialchars($cfgNamaPosyandu) ?></h2>
                 <p class="text-muted">Pelayanan kesehatan preventif dan promotif terbaik bagi seluruh keluarga.</p>
             </div>
 
@@ -608,7 +613,7 @@ if (empty($kegiatanList)) {
                         <div class="brand-icon-wrapper" style="width: 42px; height: 42px;">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
-                        <h5 class="fw-bold text-white mb-0">POSYANDU DESA SANGLAR</h5>
+                        <h5 class="fw-bold text-white mb-0"><?= htmlspecialchars(strtoupper($cfgNamaPosyandu)) ?></h5>
                     </div>
                     <p class="text-secondary small" style="max-width: 420px;">
                         Pelayanan kesehatan berbasis masyarakat terintegrasi digital untuk mempermudah pencatatan, pemantauan stunting balita, dan layanan ibu hamil secara transparan dan akuntabel.
@@ -626,14 +631,14 @@ if (empty($kegiatanList)) {
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <h6 class="fw-bold text-white mb-3">Hubungi Posyandu</h6>
-                    <div class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> Balai Posyandu Desa Sanglar</div>
-                    <div class="small text-secondary mb-2"><i class="bi bi-whatsapp text-success me-2"></i> WhatsApp Bidan: 0812-8912-3456</div>
-                    <div class="small text-secondary"><i class="bi bi-clock-fill text-success me-2"></i> Pelayanan: Setiap Hari Rabu Minggu ke-2 & ke-3</div>
+                    <div class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> <?= htmlspecialchars($cfgAlamat) ?></div>
+                    <div class="small text-secondary mb-2"><i class="bi bi-whatsapp text-success me-2"></i> WhatsApp Bidan: <?= htmlspecialchars($cfgNoWa) ?></div>
+                    <div class="small text-secondary"><i class="bi bi-clock-fill text-success me-2"></i> Pelayanan: <?= htmlspecialchars($cfgJadwalRutin) ?></div>
                 </div>
             </div>
 
             <div class="border-top border-secondary pt-3 text-center small text-secondary">
-                &copy; <?= date('Y') ?> <strong>Posyandu Desa Sanglar</strong>. Sistem Informasi Posyandu Digital.
+                &copy; <?= date('Y') ?> <strong><?= htmlspecialchars($cfgNamaPosyandu) ?></strong>. Sistem Informasi Posyandu Digital.
             </div>
         </div>
     </footer>
