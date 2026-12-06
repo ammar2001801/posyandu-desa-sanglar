@@ -10,6 +10,7 @@ require_once __DIR__ . '/../../config/functions.php';
 require_login();
 $user = current_user();
 $db = get_db();
+ensure_lansia_tables($db);
 
 // Parameter
 $jenis_laporan = clean($_GET['jenis'] ?? 'pemeriksaan');
@@ -82,6 +83,23 @@ if ($jenis_laporan === 'pemeriksaan') {
     $stmt = $db->prepare($sql);
     $stmt->execute($params);
     $reportData = $stmt->fetchAll();
+
+} elseif ($jenis_laporan === 'lansia') {
+    $reportTitle = 'LAPORAN PELAYANAN & PEMANTAUAN KESEHATAN POSYANDU LANSIA';
+    $sql = "
+        SELECT l.*,
+            (SELECT COUNT(*) FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id) as total_kunjungan,
+            (SELECT pl.tekanan_darah FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as tensi_terakhir,
+            (SELECT pl.gula_darah FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as gula_terakhir,
+            (SELECT pl.status_kesehatan FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as status_terakhir
+        FROM lansia l
+        WHERE l.status_aktif = 1
+        ORDER BY l.nama_lansia ASC
+    ";
+    $reportData = $db->query($sql)->fetchAll();
+    if (!empty($filter_extra)) {
+        $reportData = array_values(array_filter($reportData, fn($r) => ($r['status_terakhir'] ?? '') === $filter_extra));
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -117,7 +135,7 @@ if ($jenis_laporan === 'pemeriksaan') {
             font-weight: bold;
             font-size: 9.5pt;
         }
-        .btn-print { background: #10b981; color: #fff; }
+        .btn-print { background: #ec4899; color: #fff; }
         .btn-back { background: #e2e8f0; color: #334155; text-decoration: none; display: inline-block; }
         
         /* Kop Surat */
@@ -238,10 +256,12 @@ if ($jenis_laporan === 'pemeriksaan') {
     <div class="judul-laporan">
         <h4><?= htmlspecialchars($reportTitle) ?></h4>
         <div class="periode">
-            <?php if ($jenis_laporan !== 'ibu_hamil'): ?>
+            <?php if (!in_array($jenis_laporan, ['ibu_hamil', 'lansia'])): ?>
                 Periode: <?= tgl_indo($tgl_mulai) ?> s/d <?= tgl_indo($tgl_selesai) ?>
-            <?php else: ?>
+            <?php elseif ($jenis_laporan === 'ibu_hamil'): ?>
                 Status Kehamilan: <?= !empty($filter_extra) ? htmlspecialchars($filter_extra) : 'Semua Kondisi' ?>
+            <?php else: ?>
+                Status Kesehatan Lansia: <?= !empty($filter_extra) ? htmlspecialchars($filter_extra) : 'Semua Kondisi' ?>
             <?php endif; ?>
         </div>
     </div>
@@ -314,7 +334,7 @@ if ($jenis_laporan === 'pemeriksaan') {
                         <tr>
                             <td class="text-center"><?= $no++ ?></td>
                             <td><strong><?= htmlspecialchars($r['nama_ibu']) ?></strong></td>
-                            <td><?= htmlspecialchars($r['nik']) ?></td>
+                            <td style="color:#64748b;"><?= htmlspecialchars(mask_nik($r['nik'])) ?></td>
                             <td><?= htmlspecialchars($r['nama_suami'] ?: '-') ?></td>
                             <td class="text-center"><?= $r['usia_kehamilan'] ?> Minggu</td>
                             <td class="text-center"><?= tgl_indo($r['hpl']) ?></td>
@@ -393,6 +413,46 @@ if ($jenis_laporan === 'pemeriksaan') {
                             <td><?= htmlspecialchars($r['nama_petugas']) ?></td>
                             <td><?= htmlspecialchars($r['target_peserta']) ?></td>
                             <td class="text-center"><?= htmlspecialchars($r['status_kegiatan']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </tbody>
+        </table>
+
+    <?php elseif ($jenis_laporan === 'lansia'): ?>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25px;">No</th>
+                    <th>Nama Lansia</th>
+                    <th>NIK (Privasi)</th>
+                    <th>JK / Usia</th>
+                    <th>Keluarga</th>
+                    <th>Telepon</th>
+                    <th>Tensi / Gula</th>
+                    <th>Riwayat Penyakit</th>
+                    <th>Status Kesehatan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($reportData)): ?>
+                    <tr><td colspan="9" class="text-center">Tidak ada data lansia terdaftar.</td></tr>
+                <?php else: ?>
+                    <?php $no = 1; foreach ($reportData as $r): ?>
+                        <?php $umurThn = !empty($r['tanggal_lahir']) ? (new DateTime($r['tanggal_lahir']))->diff(new DateTime())->y : '-'; ?>
+                        <tr>
+                            <td class="text-center"><?= $no++ ?></td>
+                            <td><strong><?= htmlspecialchars($r['nama_lansia']) ?></strong></td>
+                            <td class="text-center" style="color:#64748b;"><?= htmlspecialchars(mask_nik($r['nik'])) ?></td>
+                            <td class="text-center"><?= $r['jenis_kelamin'] ?> / <?= $umurThn ?> Thn</td>
+                            <td><?= htmlspecialchars($r['nama_keluarga'] ?: '-') ?></td>
+                            <td><?= htmlspecialchars($r['no_telp'] ?: '-') ?></td>
+                            <td class="text-center">
+                                <?= $r['tensi_terakhir'] ? htmlspecialchars($r['tensi_terakhir']) . ' mmHg' : '-' ?>
+                                <?= $r['gula_terakhir'] ? ' / ' . (int)$r['gula_terakhir'] : '' ?>
+                            </td>
+                            <td><?= htmlspecialchars($r['riwayat_penyakit'] ?: '-') ?></td>
+                            <td><?= htmlspecialchars($r['status_terakhir'] ?: 'Belum diperiksa') ?></td>
                         </tr>
                     <?php endforeach; ?>
                 <?php endif; ?>

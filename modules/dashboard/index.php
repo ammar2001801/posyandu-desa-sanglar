@@ -11,6 +11,7 @@ require_once __DIR__ . '/../../layouts/sidebar.php';
 require_once __DIR__ . '/../../layouts/navbar.php';
 
 $db = get_db();
+ensure_lansia_tables($db);
 
 // 1. STATISTIK UTAMA
 // Total Balita
@@ -20,6 +21,10 @@ $totalBalita = (int)$stmtBalita->fetchColumn();
 // Total Ibu Hamil
 $stmtBumil = $db->query("SELECT COUNT(*) FROM ibu_hamil WHERE status_kehamilan != 'Selesai'");
 $totalBumil = (int)$stmtBumil->fetchColumn();
+
+// Total Lansia
+$stmtLansia = $db->query("SELECT COUNT(*) FROM lansia WHERE status_aktif = 1");
+$totalLansia = (int)$stmtLansia->fetchColumn();
 
 // Total Kader
 $stmtKader = $db->query("SELECT COUNT(*) FROM kader WHERE status_aktif = 1");
@@ -135,23 +140,23 @@ $kegiatanMendatang = $db->query("
             <div class="badge-glass mb-2.5">
                 <span class="pulse-dot"></span>
                 <span class="small fw-semibold text-white">SISTEM INFORMASI POSYANDU DIGITAL</span>
-                <span class="badge bg-white text-success rounded-pill px-2 py-0.5 ms-1" style="font-size: 0.65rem;">ONLINE</span>
+                <span class="badge bg-white text-pink rounded-pill px-2 py-0.5 ms-1" style="font-size: 0.65rem;">ONLINE</span>
             </div>
             <h2 class="fw-bold text-white mb-2" style="letter-spacing: -0.02em;">
                 Selamat Datang, <?= htmlspecialchars($user['nama_lengkap']) ?>! 👋
             </h2>
             <p class="text-white text-opacity-90 mb-3" style="max-width: 600px; font-size: 0.95rem;">
-                <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?> &bull; Mengusung pelayanan <strong>CERIA</strong> (Cepat, Efisien, Ramah, Inovatif & Akuntabel) demi kesehatan balita dan keselamatan ibu hamil.
+                <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?> &bull; Mengusung pelayanan <strong>CERIA</strong> (Cepat, Efisien, Ramah, Inovatif & Akuntabel) bagi balita, ibu hamil, dan lansia.
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a href="<?= base_url('modules/pemeriksaan/tambah.php') ?>" class="btn btn-glass btn-shine">
-                    <i class="fa-solid fa-stethoscope"></i> Catat Pemeriksaan Balita
+                    <i class="fa-solid fa-stethoscope"></i> Periksa Balita
                 </a>
-                <a href="<?= base_url('modules/imunisasi/tambah.php') ?>" class="btn btn-glass btn-shine">
-                    <i class="fa-solid fa-syringe"></i> Entri Imunisasi
+                <a href="<?= base_url('modules/lansia/index.php') ?>" class="btn btn-glass btn-shine">
+                    <i class="fa-solid fa-person-cane"></i> Data Lansia
                 </a>
-                <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-light text-success fw-bold shadow-sm">
-                    <i class="bi bi-box-arrow-up-right me-1"></i> Buka Portal Warga
+                <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-light text-pink fw-bold shadow-sm">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Portal Warga
                 </a>
             </div>
         </div>
@@ -167,10 +172,10 @@ $kegiatanMendatang = $db->query("
     </div>
 </div>
 
-<!-- 4 Kartu Statistik Ringkasan (Grid 2x2 di HP & Tablet, 4 kolom di Desktop) -->
+<!-- 5 Kartu Statistik Ringkasan (Responsif HP, Tablet & Desktop) -->
 <div class="row g-2 g-md-3 mb-4">
-    <div class="col-6 col-xl-3">
-        <div class="stat-card stat-green h-100">
+    <div class="col-6 col-md-4 col-xl">
+        <div class="stat-card stat-pink h-100">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
                     <div class="stat-number"><?= $totalBalita ?></div>
@@ -181,12 +186,12 @@ $kegiatanMendatang = $db->query("
                 </div>
             </div>
             <div class="mt-3 small text-muted">
-                <i class="bi bi-arrow-up-right text-success fw-bold me-1"></i> Data aktif posyandu
+                <i class="bi bi-arrow-up-right text-pink fw-bold me-1"></i> Data aktif posyandu
             </div>
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-4 col-xl">
         <div class="stat-card stat-rose h-100">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
@@ -203,7 +208,26 @@ $kegiatanMendatang = $db->query("
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-4 col-xl">
+        <a href="<?= base_url('modules/lansia/index.php') ?>" class="text-decoration-none d-block h-100">
+            <div class="stat-card stat-purple h-100">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div>
+                        <div class="stat-number"><?= $totalLansia ?></div>
+                        <div class="stat-label">Posyandu Lansia</div>
+                    </div>
+                    <div class="stat-icon">
+                        <i class="fa-solid fa-person-cane"></i>
+                    </div>
+                </div>
+                <div class="mt-3 small text-muted">
+                    <i class="bi bi-activity me-1" style="color:#9333ea;"></i> Cek tensi & gula darah
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-6 col-md-6 col-xl">
         <div class="stat-card stat-blue h-100">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
@@ -220,7 +244,7 @@ $kegiatanMendatang = $db->query("
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-12 col-md-6 col-xl">
         <div class="stat-card stat-amber h-100">
             <div class="d-flex align-items-center justify-content-between gap-2">
                 <div>
@@ -307,7 +331,7 @@ $kegiatanMendatang = $db->query("
                     <h5 class="card-title-modern">Grafik Pertumbuhan Balita (BB & TB Rata-Rata)</h5>
                     <div class="small text-muted">Pemantauan kurva kenaikan berat dan tinggi badan menurut kelompok usia</div>
                 </div>
-                <span class="badge bg-success-subtle text-success px-3 py-1.5 rounded-pill">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill">
                     <i class="bi bi-graph-up me-1"></i> Standar Kemenkes RI
                 </span>
             </div>
@@ -352,7 +376,7 @@ $kegiatanMendatang = $db->query("
                     <h5 class="card-title-modern">Grafik Jumlah Kunjungan Posyandu</h5>
                     <div class="small text-muted">Rekapitulasi total kunjungan pemeriksaan balita per bulan</div>
                 </div>
-                <span class="badge bg-primary-subtle text-primary px-3 py-1.5 rounded-pill">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill">
                     <i class="bi bi-bar-chart-fill me-1"></i> Tren Kunjungan
                 </span>
             </div>
@@ -372,7 +396,7 @@ $kegiatanMendatang = $db->query("
         <div class="card-modern">
             <div class="card-header-modern">
                 <div class="d-flex align-items-center gap-2">
-                    <i class="fa-solid fa-clock-rotate-left text-success fs-5"></i>
+                    <i class="fa-solid fa-clock-rotate-left text-pink fs-5"></i>
                     <h5 class="card-title-modern">Aktivitas Pemeriksaan Terbaru</h5>
                 </div>
                 <a href="<?= base_url('modules/pemeriksaan/index.php') ?>" class="btn btn-sm btn-light border rounded-pill px-3">
@@ -412,7 +436,7 @@ $kegiatanMendatang = $db->query("
                                             </span>
                                             <div>
                                                 <div class="fw-semibold text-dark"><?= htmlspecialchars($row['nama_balita']) ?></div>
-                                                <div class="small text-muted">NIK: <?= htmlspecialchars($row['nik_balita']) ?></div>
+                                                <div class="small text-muted">NIK: <?= render_nik($row['nik_balita']) ?></div>
                                             </div>
                                         </div>
                                     </td>
@@ -444,7 +468,7 @@ $kegiatanMendatang = $db->query("
                     <i class="bi bi-calendar-event-fill text-primary fs-5"></i>
                     <h5 class="card-title-modern">Jadwal Posyandu</h5>
                 </div>
-                <a href="<?= base_url('modules/kegiatan/index.php') ?>" class="small text-success fw-medium">Kelola</a>
+                <a href="<?= base_url('modules/kegiatan/index.php') ?>" class="small text-pink fw-medium">Kelola</a>
             </div>
             <div class="p-3">
                 <?php if (empty($kegiatanMendatang)): ?>
@@ -499,8 +523,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     {
                         label: 'Tinggi Badan Rata-Rata (cm)',
                         data: " . json_encode(!empty($tumbuhTB) ? $tumbuhTB : [0]) . ",
-                        borderColor: '#0284c7',
-                        backgroundColor: 'rgba(2, 132, 199, 0.1)',
+                        borderColor: '#a855f7',
+                        backgroundColor: 'rgba(168, 85, 247, 0.12)',
                         borderWidth: 3,
                         tension: 0.35,
                         fill: false,
@@ -509,8 +533,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     {
                         label: 'Berat Badan Rata-Rata (kg)',
                         data: " . json_encode(!empty($tumbuhBB) ? $tumbuhBB : [0]) . ",
-                        borderColor: '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                        borderColor: '#ec4899',
+                        backgroundColor: 'rgba(236, 72, 153, 0.16)',
                         borderWidth: 3,
                         tension: 0.35,
                         fill: true,
@@ -591,8 +615,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 datasets: [{
                     label: 'Jumlah Kunjungan Pemeriksaan',
                     data: " . json_encode($chartKunjunganValues) . ",
-                    backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                    hoverBackgroundColor: '#059669',
+                    backgroundColor: 'rgba(236, 72, 153, 0.85)',
+                    hoverBackgroundColor: '#db2777',
                     borderRadius: 10,
                     maxBarThickness: 48
                 }]

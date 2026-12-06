@@ -17,6 +17,7 @@ verify_csrf();
 
 $db = get_db();
 ensure_settings_table($db);
+ensure_lansia_tables($db);
 
 $tables = [
     'pengaturan_posyandu',
@@ -24,8 +25,10 @@ $tables = [
     'users',
     'balita',
     'ibu_hamil',
+    'lansia',
     'pemeriksaan_balita',
     'pemeriksaan_ibu_hamil',
+    'pemeriksaan_lansia',
     'imunisasi',
     'kegiatan_posyandu',
 ];

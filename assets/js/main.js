@@ -146,4 +146,19 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         return false;
     };
+
+    // 7. Toggle Tampilkan / Sembunyikan NIK Transparan (Privasi Data)
+    window.toggleNikVisibility = function (btn) {
+        const wrap = btn.closest('.nik-transparent-wrap');
+        if (!wrap) return;
+        const span = wrap.querySelector('.nik-transparent');
+        const icon = btn.querySelector('i');
+        if (!span) return;
+        const isRevealed = span.classList.toggle('nik-revealed');
+        span.textContent = isRevealed ? (span.dataset.full || '') : (span.dataset.masked || '');
+        if (icon) {
+            icon.className = isRevealed ? 'bi bi-eye-slash' : 'bi bi-eye';
+        }
+        btn.title = isRevealed ? 'Sembunyikan NIK' : 'Tampilkan NIK';
+    };
 });

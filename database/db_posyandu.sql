@@ -220,4 +220,53 @@ CREATE TABLE `kegiatan_posyandu` (
   KEY `idx_tgl_kegiatan` (`tanggal_kegiatan`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 10. Tabel Data Lansia (Posyandu Lansia)
+DROP TABLE IF EXISTS `lansia`;
+CREATE TABLE `lansia` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `nik` varchar(20) NOT NULL,
+  `nama_lansia` varchar(100) NOT NULL,
+  `jenis_kelamin` enum('L','P') NOT NULL DEFAULT 'P',
+  `tempat_lahir` varchar(50) DEFAULT NULL,
+  `tanggal_lahir` date NOT NULL,
+  `alamat` text NOT NULL,
+  `no_telp` varchar(20) DEFAULT '',
+  `nama_keluarga` varchar(100) DEFAULT '',
+  `golongan_darah` varchar(5) DEFAULT '-',
+  `riwayat_penyakit` varchar(255) DEFAULT 'Tidak Ada',
+  `status_aktif` tinyint(1) NOT NULL DEFAULT 1,
+  `tanggal_daftar` date NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_nik_lansia` (`nik`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 11. Tabel Pemeriksaan Posyandu Lansia
+DROP TABLE IF EXISTS `pemeriksaan_lansia`;
+CREATE TABLE `pemeriksaan_lansia` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `lansia_id` int NOT NULL,
+  `kader_id` int DEFAULT NULL,
+  `tanggal_pemeriksaan` date NOT NULL,
+  `berat_badan` decimal(5,1) DEFAULT NULL,
+  `tinggi_badan` decimal(5,1) DEFAULT NULL,
+  `imt` decimal(4,1) DEFAULT NULL,
+  `tekanan_darah` varchar(15) DEFAULT '120/80',
+  `gula_darah` int DEFAULT NULL,
+  `kolesterol` int DEFAULT NULL,
+  `asam_urat` decimal(4,1) DEFAULT NULL,
+  `status_kesehatan` varchar(50) DEFAULT 'Sehat / Terkontrol',
+  `keluhan` varchar(255) DEFAULT '-',
+  `tindakan_saran` text,
+  `nama_pemeriksa` varchar(100) NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `fk_periksa_lansia` (`lansia_id`),
+  KEY `fk_periksa_lansia_kader` (`kader_id`),
+  CONSTRAINT `fk_periksa_lansia` FOREIGN KEY (`lansia_id`) REFERENCES `lansia` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_periksa_lansia_kader` FOREIGN KEY (`kader_id`) REFERENCES `kader` (`id`) ON DELETE SET NULL ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

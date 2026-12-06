@@ -34,8 +34,8 @@ $active = $activeMenu ?? '';
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link text-primary" href="<?= base_url('portal.php') ?>" target="_blank">
-                    <i class="bi bi-globe-americas nav-icon text-primary"></i>
+                <a class="nav-link text-pink" href="<?= base_url('portal.php') ?>" target="_blank">
+                    <i class="bi bi-globe-americas nav-icon text-pink"></i>
                     <span>Portal Beranda Publik</span>
                     <i class="bi bi-box-arrow-up-right ms-auto small text-muted" style="font-size: 0.75rem;"></i>
                 </a>
@@ -54,6 +54,12 @@ $active = $activeMenu ?? '';
                 <a class="nav-link <?= ($active === 'ibu-hamil') ? 'active' : '' ?>" href="<?= base_url('modules/ibu-hamil/index.php') ?>">
                     <i class="fa-solid fa-person-pregnant nav-icon"></i>
                     <span>Data Ibu Hamil</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link <?= ($active === 'lansia') ? 'active' : '' ?>" href="<?= base_url('modules/lansia/index.php') ?>">
+                    <i class="fa-solid fa-person-cane nav-icon"></i>
+                    <span>Data Lansia</span>
                 </a>
             </li>
             <li class="nav-item">

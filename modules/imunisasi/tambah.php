@@ -133,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <option value="">-- Pilih Balita Terdaftar --</option>
                                     <?php foreach ($balitaList as $b): ?>
                                         <option value="<?= $b['id'] ?>" <?= ($selected_balita_id == $b['id']) ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($b['nama_balita']) ?> (NIK: <?= $b['nik'] ?> - <?= $b['jenis_kelamin'] ?>)
+                                            <?= htmlspecialchars($b['nama_balita']) ?> (NIK: <?= htmlspecialchars(mask_nik($b['nik'])) ?> - <?= $b['jenis_kelamin'] ?>)
                                         </option>
                                     <?php endforeach; ?>
                                 </select>

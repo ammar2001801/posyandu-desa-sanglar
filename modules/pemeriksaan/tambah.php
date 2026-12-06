@@ -147,7 +147,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                             data-dob="<?= $b['tanggal_lahir'] ?>" 
                                             data-jk="<?= $b['jenis_kelamin'] ?>"
                                             <?= ($selected_balita_id == $b['id']) ? 'selected' : '' ?>>
-                                            <?= htmlspecialchars($b['nama_balita']) ?> (NIK: <?= $b['nik'] ?>) - <?= ($b['jenis_kelamin'] === 'L') ? 'Laki-laki' : 'Perempuan' ?>
+                                            <?= htmlspecialchars($b['nama_balita']) ?> (NIK: <?= htmlspecialchars(mask_nik($b['nik'])) ?>) - <?= ($b['jenis_kelamin'] === 'L') ? 'Laki-laki' : 'Perempuan' ?>
                                         </option>
                                     <?php endforeach; ?>
                                 </select>

@@ -87,11 +87,13 @@ $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=4.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=6.0') ?>">
     
     <style>
         body {
-            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 50%, #e0f2fe 100%);
+            background: radial-gradient(circle at 12% 18%, #fce7f3 0%, transparent 45%),
+                        radial-gradient(circle at 88% 82%, #f3e8ff 0%, transparent 45%),
+                        linear-gradient(135deg, #fff5f9 0%, #fdf2f8 50%, #faf5ff 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -99,26 +101,36 @@ $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
             padding: 1.5rem;
         }
         .login-card {
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 20px 45px -15px rgba(16, 185, 129, 0.18), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 28px;
+            box-shadow: 0 25px 55px -15px rgba(236, 72, 153, 0.22), 0 10px 25px -8px rgba(15, 23, 42, 0.05);
+            border: 1px solid #fbcfe8;
             width: 100%;
             max-width: 440px;
             overflow: hidden;
+            position: relative;
             transition: transform 0.3s ease;
         }
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ec4899 0%, #f472b6 50%, #a855f7 100%);
+        }
         .login-header-icon {
-            width: 68px;
-            height: 68px;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border-radius: 20px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #f472b6 0%, #ec4899 55%, #db2777 100%);
+            border-radius: 22px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: #ffffff;
             font-size: 2rem;
-            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.35);
+            box-shadow: 0 12px 24px rgba(236, 72, 153, 0.38);
         }
         .form-floating-custom {
             position: relative;
@@ -217,7 +229,7 @@ $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
 
     <div class="pt-3 border-top text-center">
         <div class="text-muted small">
-            <i class="bi bi-shield-lock-fill text-success me-1"></i> Akses khusus Admin & Kader Posyandu terdaftar
+            <i class="bi bi-shield-lock-fill text-pink me-1"></i> Akses khusus Admin & Kader Posyandu terdaftar
         </div>
     </div>
 </div>

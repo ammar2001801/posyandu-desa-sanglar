@@ -12,6 +12,7 @@ require_once __DIR__ . '/../../layouts/sidebar.php';
 require_once __DIR__ . '/../../layouts/navbar.php';
 
 $db = get_db();
+ensure_lansia_tables($db);
 
 // Parameter Filter
 $jenis_laporan = clean($_GET['jenis'] ?? 'pemeriksaan');
@@ -124,6 +125,34 @@ if ($jenis_laporan === 'pemeriksaan') {
         'Total Kegiatan' => count($reportData) . ' agenda',
         'Periode Laporan' => tgl_indo($tgl_mulai) . ' s/d ' . tgl_indo($tgl_selesai)
     ];
+
+} elseif ($jenis_laporan === 'lansia') {
+    $reportTitle = 'Laporan Pelayanan & Pemeriksaan Posyandu Lansia';
+    $sql = "
+        SELECT l.*,
+            (SELECT COUNT(*) FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id) as total_kunjungan,
+            (SELECT pl.tekanan_darah FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as tensi_terakhir,
+            (SELECT pl.gula_darah FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as gula_terakhir,
+            (SELECT pl.status_kesehatan FROM pemeriksaan_lansia pl WHERE pl.lansia_id = l.id ORDER BY pl.tanggal_pemeriksaan DESC, pl.id DESC LIMIT 1) as status_terakhir
+        FROM lansia l
+        WHERE l.status_aktif = 1
+        ORDER BY l.nama_lansia ASC
+    ";
+    $reportData = $db->query($sql)->fetchAll();
+    if (!empty($filter_extra)) {
+        $reportData = array_values(array_filter($reportData, fn($r) => ($r['status_terakhir'] ?? '') === $filter_extra));
+    }
+
+    $totalHipertensi = 0;
+    foreach ($reportData as $r) {
+        if (($r['status_terakhir'] ?? '') === 'Hipertensi' || ($r['status_terakhir'] ?? '') === 'Perlu Rujukan') {
+            $totalHipertensi++;
+        }
+    }
+    $summaryStats = [
+        'Total Lansia Aktif' => count($reportData) . ' orang',
+        'Perlu Perhatian / Hipertensi' => $totalHipertensi . ' orang'
+    ];
 }
 
 // Build query string untuk ekspor dan cetak
@@ -164,7 +193,7 @@ $queryParams = http_build_query([
             </div>
         </div>
         <!-- Preset Periode Cepat -->
-        <?php if ($jenis_laporan !== 'ibu_hamil'): ?>
+        <?php if (!in_array($jenis_laporan, ['ibu_hamil', 'lansia'])): ?>
             <div class="d-flex flex-wrap align-items-center gap-1.5">
                 <span class="small text-muted fw-semibold me-1"><i class="bi bi-clock-history"></i> Cepat:</span>
                 <a href="<?= base_url('modules/laporan/index.php?jenis='.$jenis_laporan.'&tgl_mulai='.date('Y-m-01').'&tgl_selesai='.date('Y-m-d')) ?>" class="badge bg-light text-dark border text-decoration-none py-1 px-2">Bulan Ini</a>
@@ -185,12 +214,13 @@ $queryParams = http_build_query([
                         <option value="ibu_hamil" <?= ($jenis_laporan === 'ibu_hamil') ? 'selected' : '' ?>>2. Laporan Ibu Hamil</option>
                         <option value="imunisasi" <?= ($jenis_laporan === 'imunisasi') ? 'selected' : '' ?>>3. Laporan Imunisasi Balita</option>
                         <option value="kegiatan" <?= ($jenis_laporan === 'kegiatan') ? 'selected' : '' ?>>4. Laporan Kegiatan Posyandu</option>
+                        <option value="lansia" <?= ($jenis_laporan === 'lansia') ? 'selected' : '' ?>>5. Laporan Posyandu Lansia</option>
                     </select>
                 </div>
             </div>
         </div>
 
-        <?php if ($jenis_laporan !== 'ibu_hamil'): ?>
+        <?php if (!in_array($jenis_laporan, ['ibu_hamil', 'lansia'])): ?>
             <div class="col-md-3">
                 <div class="form-group-modern mb-0">
                     <label class="form-label"><span class="form-label-title"><i class="bi bi-calendar-event text-muted"></i> Tanggal Mulai</span></label>
@@ -209,7 +239,7 @@ $queryParams = http_build_query([
                     </div>
                 </div>
             </div>
-        <?php else: ?>
+        <?php elseif ($jenis_laporan === 'ibu_hamil'): ?>
             <div class="col-md-6">
                 <div class="form-group-modern mb-0">
                     <label class="form-label"><span class="form-label-title"><i class="bi bi-heart-pulse text-muted"></i> Filter Status Kehamilan</span></label>
@@ -220,6 +250,22 @@ $queryParams = http_build_query([
                             <option value="Normal" <?= ($filter_extra === 'Normal') ? 'selected' : '' ?>>Normal</option>
                             <option value="Risiko Tinggi (Resti)" <?= ($filter_extra === 'Risiko Tinggi (Resti)') ? 'selected' : '' ?>>Risiko Tinggi (Resti)</option>
                             <option value="Kekurangan Energi Kronis (KEK)" <?= ($filter_extra === 'Kekurangan Energi Kronis (KEK)') ? 'selected' : '' ?>>Kekurangan Energi Kronis (KEK)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        <?php elseif ($jenis_laporan === 'lansia'): ?>
+            <div class="col-md-6">
+                <div class="form-group-modern mb-0">
+                    <label class="form-label"><span class="form-label-title"><i class="fa-solid fa-person-cane text-muted"></i> Filter Status Kesehatan Lansia</span></label>
+                    <div class="input-icon-group">
+                        <i class="bi bi-filter-circle field-icon"></i>
+                        <select name="filter_extra" class="form-select">
+                            <option value="">Semua Status Kesehatan</option>
+                            <option value="Sehat / Terkontrol" <?= ($filter_extra === 'Sehat / Terkontrol') ? 'selected' : '' ?>>Sehat / Terkontrol</option>
+                            <option value="Hipertensi" <?= ($filter_extra === 'Hipertensi') ? 'selected' : '' ?>>Hipertensi</option>
+                            <option value="Risiko Diabetes" <?= ($filter_extra === 'Risiko Diabetes') ? 'selected' : '' ?>>Risiko Diabetes</option>
+                            <option value="Perlu Rujukan" <?= ($filter_extra === 'Perlu Rujukan') ? 'selected' : '' ?>>Perlu Rujukan</option>
                         </select>
                     </div>
                 </div>
@@ -342,7 +388,7 @@ $queryParams = http_build_query([
                             <tr>
                                 <td><?= $no++ ?></td>
                                 <td class="fw-bold"><?= htmlspecialchars($r['nama_ibu']) ?></td>
-                                <td><?= htmlspecialchars($r['nik']) ?></td>
+                                <td><?= render_nik($r['nik']) ?></td>
                                 <td><?= htmlspecialchars($r['nama_suami'] ?: '-') ?></td>
                                 <td><?= $r['usia_kehamilan'] ?> Minggu</td>
                                 <td><?= tgl_indo($r['hpl']) ?></td>
@@ -424,6 +470,46 @@ $queryParams = http_build_query([
                                 <td><?= htmlspecialchars($r['target_peserta']) ?></td>
                                 <td><?= badge_status_kegiatan($r['status_kegiatan']) ?></td>
                                 <td class="small"><?= htmlspecialchars($r['keterangan'] ?: '-') ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+
+        <?php elseif ($jenis_laporan === 'lansia'): ?>
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Lansia</th>
+                        <th>NIK</th>
+                        <th>JK / Usia</th>
+                        <th>Keluarga / Pendamping</th>
+                        <th>No. Telp</th>
+                        <th>Tensi / Gula Terakhir</th>
+                        <th>Status Kesehatan</th>
+                        <th>Jml Periksa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($reportData)): ?>
+                        <tr><td colspan="9" class="text-center py-4 text-muted">Tidak ada data lansia terdaftar.</td></tr>
+                    <?php else: ?>
+                        <?php $no = 1; foreach ($reportData as $r): ?>
+                            <?php $umurThn = !empty($r['tanggal_lahir']) ? (new DateTime($r['tanggal_lahir']))->diff(new DateTime())->y : '-'; ?>
+                            <tr>
+                                <td><?= $no++ ?></td>
+                                <td class="fw-bold"><?= htmlspecialchars($r['nama_lansia']) ?></td>
+                                <td><?= render_nik($r['nik']) ?></td>
+                                <td><?= ($r['jenis_kelamin'] === 'L') ? 'L' : 'P' ?> &bull; <?= $umurThn ?> Thn</td>
+                                <td><?= htmlspecialchars($r['nama_keluarga'] ?: '-') ?></td>
+                                <td><?= htmlspecialchars($r['no_telp'] ?: '-') ?></td>
+                                <td>
+                                    <?= $r['tensi_terakhir'] ? htmlspecialchars($r['tensi_terakhir']) . ' mmHg' : '-' ?>
+                                    <?= $r['gula_terakhir'] ? ' / ' . (int)$r['gula_terakhir'] . ' mg/dL' : '' ?>
+                                </td>
+                                <td><?= $r['status_terakhir'] ? badge_status_lansia($r['status_terakhir']) : '<span class="badge bg-light text-muted">Belum diperiksa</span>' ?></td>
+                                <td><?= (int)$r['total_kunjungan'] ?> kali</td>
                             </tr>
                         <?php endforeach; ?>
                     <?php endif; ?>

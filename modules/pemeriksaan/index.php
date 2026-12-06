@@ -162,7 +162,7 @@ $pemeriksaanList = $stmt->fetchAll();
                                 <a href="<?= base_url('modules/balita/detail.php?id=' . $p['balita_id']) ?>" class="fw-bold text-dark text-decoration-none hover-primary">
                                     <?= htmlspecialchars($p['nama_balita']) ?>
                                 </a>
-                                <div class="small text-muted font-monospace">NIK: <?= htmlspecialchars($p['nik_balita']) ?></div>
+                                <div class="small text-muted">NIK: <?= render_nik($p['nik_balita']) ?></div>
                             </td>
                             <td>
                                 <span class="badge bg-light text-dark"><?= $p['usia_bulan'] ?> Bulan</span>

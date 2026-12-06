@@ -102,7 +102,7 @@ foreach ($riwayatPeriksa as $p) {
                 <i class="fa-solid <?= ($balita['jenis_kelamin'] === 'L') ? 'fa-baby' : 'fa-child-dress' ?>"></i>
             </div>
             <h4 class="fw-bold text-dark mb-1"><?= htmlspecialchars($balita['nama_balita']) ?></h4>
-            <div class="text-muted small font-monospace mb-2">NIK: <?= htmlspecialchars($balita['nik']) ?></div>
+            <div class="text-muted small mb-2">NIK: <?= render_nik($balita['nik'], true) ?></div>
             
             <div class="d-flex justify-content-center gap-2 mb-3">
                 <?php if ($balita['jenis_kelamin'] === 'L'): ?>

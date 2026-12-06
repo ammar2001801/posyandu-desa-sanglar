@@ -146,7 +146,7 @@ $imunisasiList = $stmt->fetchAll();
                                 <a href="<?= base_url('modules/balita/detail.php?id=' . $im['balita_id']) ?>" class="fw-bold text-dark text-decoration-none hover-primary">
                                     <?= htmlspecialchars($im['nama_balita']) ?>
                                 </a>
-                                <div class="small text-muted font-monospace">NIK: <?= htmlspecialchars($im['nik_balita']) ?></div>
+                                <div class="small text-muted">NIK: <?= render_nik($im['nik_balita']) ?></div>
                             </td>
                             <td>
                                 <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2.5 py-1.5 rounded-pill fs-xs">

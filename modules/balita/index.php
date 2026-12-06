@@ -133,7 +133,7 @@ $balitaList = $stmt->fetchAll();
                             <td class="text-center fw-medium text-muted"><?= $no++ ?></td>
                             <td>
                                 <div class="fw-bold text-dark"><?= htmlspecialchars($b['nama_balita']) ?></div>
-                                <div class="small text-muted font-monospace">NIK: <?= htmlspecialchars($b['nik']) ?></div>
+                                <div class="small text-muted">NIK: <?= render_nik($b['nik']) ?></div>
                             </td>
                             <td>
                                 <?php if ($b['jenis_kelamin'] === 'L'): ?>

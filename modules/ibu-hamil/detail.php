@@ -118,7 +118,7 @@ $riwayatANC = $stmtANC->fetchAll();
                     <i class="fa-solid fa-person-pregnant"></i>
                 </div>
                 <h4 class="fw-bold text-dark mb-0"><?= htmlspecialchars($bumil['nama_ibu']) ?></h4>
-                <div class="small text-muted font-monospace mb-2">NIK: <?= htmlspecialchars($bumil['nik']) ?></div>
+                <div class="small text-muted mb-2">NIK: <?= render_nik($bumil['nik'], true) ?></div>
                 <div><?= badge_status_hamil($bumil['status_kehamilan']) ?></div>
             </div>
 

@@ -116,7 +116,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </span>
                     Edit Catatan Pemeriksaan Balita
                 </h3>
-                <p class="text-muted mb-0">Pasien: <strong class="text-dark"><?= htmlspecialchars($periksa['nama_balita']) ?></strong> (NIK: <?= htmlspecialchars($periksa['nik_balita']) ?>)</p>
+                <p class="text-muted mb-0">Pasien: <strong class="text-dark"><?= htmlspecialchars($periksa['nama_balita']) ?></strong> (NIK: <?= render_nik($periksa['nik_balita']) ?>)</p>
             </div>
             <a href="<?= base_url('modules/pemeriksaan/index.php') ?>" class="btn btn-glass-dark">
                 <i class="bi bi-arrow-left"></i> Kembali

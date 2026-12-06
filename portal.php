@@ -8,10 +8,12 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/functions.php';
 
 $db = get_db();
+ensure_lansia_tables($db);
 
 // Ambil statistik ringkas untuk publik
 $totalBalita = (int)$db->query("SELECT COUNT(*) FROM balita WHERE status_aktif = 1")->fetchColumn();
 $totalBumil  = (int)$db->query("SELECT COUNT(*) FROM ibu_hamil WHERE status_kehamilan != 'Selesai'")->fetchColumn();
+$totalLansia = (int)$db->query("SELECT COUNT(*) FROM lansia WHERE status_aktif = 1")->fetchColumn();
 $totalKader  = (int)$db->query("SELECT COUNT(*) FROM kader WHERE status_aktif = 1")->fetchColumn();
 $totalVaksin = (int)$db->query("SELECT COUNT(*) FROM imunisasi WHERE status_imunisasi = 'Selesai'")->fetchColumn();
 
@@ -33,7 +35,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal <?= htmlspecialchars($cfgNamaPosyandu) ?> - Pelayanan Terpadu Balita & Ibu Hamil</title>
+    <title>Portal <?= htmlspecialchars($cfgNamaPosyandu) ?> - Pelayanan Terpadu Balita, Ibu Hamil & Lansia</title>
 
     <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,21 +51,21 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- AOS Animate On Scroll -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=4.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=6.0') ?>">
 
     <style>
         html {
             scroll-behavior: smooth;
         }
         .portal-nav {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(251, 207, 232, 0.85);
             transition: all 0.3s ease;
         }
         .portal-hero {
-            background: linear-gradient(135deg, #059669 0%, #10b981 42%, #0284c7 100%);
+            background: linear-gradient(135deg, #be185d 0%, #ec4899 48%, #a855f7 100%);
             position: relative;
             padding: 5.5rem 0 6.75rem;
             color: #ffffff;
@@ -74,9 +76,9 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             position: absolute;
             top: -20%;
             right: -10%;
-            width: 550px;
-            height: 550px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+            width: 560px;
+            height: 560px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%);
             border-radius: 50%;
             pointer-events: none;
         }
@@ -85,34 +87,34 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             position: absolute;
             bottom: -30%;
             left: 5%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(255, 255, 255, 0) 70%);
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.34) 0%, rgba(255, 255, 255, 0) 70%);
             border-radius: 50%;
             pointer-events: none;
         }
         .floating-stat-card {
             background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.08);
-            border: 1px solid #eef2f6;
+            border-radius: 26px;
+            box-shadow: 0 22px 44px -12px rgba(236, 72, 153, 0.16);
+            border: 1px solid #fce7f3;
             margin-top: -3.5rem;
             position: relative;
             z-index: 10;
         }
         .feature-box {
             background: #ffffff;
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 2rem 1.75rem;
-            border: 1px solid #eef2f6;
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
+            border: 1px solid #fce7f3;
+            box-shadow: 0 6px 22px -4px rgba(236, 72, 153, 0.06);
             transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
             height: 100%;
         }
         .feature-box:hover {
             transform: translateY(-8px);
-            box-shadow: 0 20px 35px -6px rgba(16, 185, 129, 0.15);
-            border-color: #a7f3d0;
+            box-shadow: 0 22px 38px -8px rgba(236, 72, 153, 0.2);
+            border-color: #f9a8d4;
         }
         .feature-icon-wrapper {
             width: 64px;
@@ -147,8 +149,8 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                 border-radius: 12px;
             }
             .portal-nav .navbar-nav .nav-link:hover {
-                background: #f0fdf4;
-                color: #059669 !important;
+                background: #fdf2f8;
+                color: #db2777 !important;
             }
             .portal-nav .d-flex.align-items-center.gap-2 {
                 margin-top: 0.75rem;
@@ -233,7 +235,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
         }
     </style>
 </head>
-<body style="background-color: #f8fafc;">
+<body style="background-color: #fff9fb;">
 
     <!-- Navbar Publik -->
     <nav class="navbar navbar-expand-lg portal-nav sticky-top py-3">
@@ -255,7 +257,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             <div class="collapse navbar-collapse" id="navbarPortal">
                 <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
                     <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#beranda">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#skrining"><i class="fa-solid fa-calculator text-success me-1"></i> Cek Stunting</a></li>
+                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#skrining"><i class="fa-solid fa-calculator text-pink me-1"></i> Cek Stunting</a></li>
                     <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#layanan">Layanan</a></li>
                     <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#jadwal">Jadwal Posyandu</a></li>
                     <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#edukasi">Edukasi Gizi</a></li>
@@ -289,13 +291,13 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                         Pelayanan Posyandu Modern, Cepat & Terpadu untuk Masa Depan Anak
                     </h1>
                     <p class="lead text-white text-opacity-90 mb-4" style="font-size: 1.1rem; max-width: 600px;">
-                        Mewujudkan generasi sehat bebas stunting melalui pemantauan tumbuh kembang balita digital, antenatal care ibu hamil, dan cakupan imunisasi lengkap.
+                        Mewujudkan keluarga sehat bebas stunting melalui pemantauan tumbuh kembang balita digital, antenatal care ibu hamil, pelayanan kesehatan lansia, dan cakupan imunisasi lengkap.
                     </p>
                     <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
                         <a href="#skrining" class="btn btn-glass btn-shine px-4 py-3 fw-bold fs-6">
                             <i class="fa-solid fa-child-reaching me-2"></i> Skrining Stunting Mandiri
                         </a>
-                        <a href="#jadwal" class="btn btn-light text-success px-4 py-3 fw-bold fs-6 shadow-sm">
+                        <a href="#jadwal" class="btn btn-light text-pink px-4 py-3 fw-bold fs-6 shadow-sm">
                             <i class="bi bi-calendar-check me-2"></i> Jadwal Bulan Ini
                         </a>
                     </div>
@@ -325,14 +327,14 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                             </div>
                         </div>
 
-                        <!-- Item 3: Ibu Hamil ANC -->
+                        <!-- Item 3: Ibu Hamil & Lansia -->
                         <div class="hero-showcase-item">
                             <div class="hero-showcase-icon icon-rose">
-                                <i class="fa-solid fa-person-pregnant"></i>
+                                <i class="fa-solid fa-person-cane"></i>
                             </div>
                             <div>
-                                <h6 class="hero-showcase-title">Antenatal Care (ANC)</h6>
-                                <p class="hero-showcase-desc">Pantau kesehatan ibu hamil & keselamatan janin</p>
+                                <h6 class="hero-showcase-title">Ibu Hamil & Posyandu Lansia</h6>
+                                <p class="hero-showcase-desc">Pantau kesehatan ibu hamil, tensi darah, gula & kolesterol lansia</p>
                             </div>
                         </div>
                     </div>
@@ -344,22 +346,22 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- Floating Statistics Card -->
     <div class="container">
         <div class="floating-stat-card p-4 p-md-5">
-            <div class="row g-4 text-center">
-                <div class="col-6 col-md-3 border-end-md">
-                    <div class="fs-1 fw-bold text-success mb-1"><?= $totalBalita ?></div>
-                    <div class="text-muted fw-medium small">Balita Terdaftar & Terpantau</div>
+            <div class="row g-4 text-center justify-content-center">
+                <div class="col-6 col-md-3">
+                    <div class="fs-1 fw-bold text-pink mb-1"><?= $totalBalita ?></div>
+                    <div class="text-muted fw-medium small">Balita Terpantau</div>
                 </div>
-                <div class="col-6 col-md-3 border-end-md">
+                <div class="col-6 col-md-3">
                     <div class="fs-1 fw-bold text-danger mb-1"><?= $totalBumil ?></div>
                     <div class="text-muted fw-medium small">Ibu Hamil Terlayani</div>
                 </div>
-                <div class="col-6 col-md-3 border-end-md">
-                    <div class="fs-1 fw-bold text-primary mb-1"><?= $totalVaksin ?></div>
-                    <div class="text-muted fw-medium small">Dosis Imunisasi Tersalurkan</div>
+                <div class="col-6 col-md-3">
+                    <div class="fs-1 fw-bold mb-1" style="color:#9333ea;"><?= $totalLansia ?></div>
+                    <div class="text-muted fw-medium small">Lansia Terdaftar</div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="fs-1 fw-bold text-warning mb-1"><?= $totalKader ?></div>
-                    <div class="text-muted fw-medium small">Kader & Tenaga Medis Siaga</div>
+                    <div class="fs-1 fw-bold text-primary mb-1"><?= $totalVaksin ?></div>
+                    <div class="text-muted fw-medium small">Dosis Imunisasi</div>
                 </div>
             </div>
         </div>
@@ -369,7 +371,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <section class="py-5 mt-4" id="skrining">
         <div class="container">
             <div class="text-center mb-5">
-                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
                     <i class="bi bi-calculator me-1"></i> Fitur Interaktif Warga
                 </span>
                 <h2 class="fw-bold text-dark mb-2">Skrining Mandiri Pertumbuhan & Stunting Anak</h2>
@@ -513,11 +515,11 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
 
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #eef2f6; color: #334155;">
-                            <i class="fa-solid fa-comments"></i>
+                        <div class="feature-icon-wrapper" style="background: #fdf2f8; color: #db2777;">
+                            <i class="fa-solid fa-person-cane"></i>
                         </div>
-                        <h5 class="fw-bold text-dark mb-2">Konseling & Kelas Ibu Balita</h5>
-                        <p class="text-muted small mb-0">Ruang konsultasi langsung dengan Bidan Desa seputar MPASI bergizi seimbang, stimulasi motorik, dan pola asuh sehat.</p>
+                        <h5 class="fw-bold text-dark mb-2">Posyandu Lansia Terpadu</h5>
+                        <p class="text-muted small mb-0">Pemeriksaan tekanan darah, gula darah, kolesterol, asam urat, serta konseling kebugaran bagi warga lanjut usia.</p>
                     </div>
                 </div>
             </div>
@@ -525,7 +527,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     </section>
 
     <!-- Jadwal Posyandu Bulan Ini -->
-    <section class="py-5" id="jadwal" style="background-color: #f1f5f9;">
+    <section class="py-5" id="jadwal" style="background-color: #fff5f9;">
         <div class="container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-5">
                 <div>
@@ -543,7 +545,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                 <?php if (empty($kegiatanList)): ?>
                     <div class="col-12">
                         <div class="card-modern p-5 text-center">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:64px;height:64px;background:#ecfdf5;color:#059669;font-size:1.75rem;">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:64px;height:64px;background:#fdf2f8;color:#db2777;font-size:1.75rem;">
                                 <i class="bi bi-calendar-event"></i>
                             </div>
                             <h5 class="fw-bold text-dark mb-1">Belum Ada Jadwal Kegiatan Posyandu</h5>
@@ -638,14 +640,14 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                         <li><a href="#skrining" class="text-secondary text-decoration-none hover-white">Skrining Stunting Mandiri</a></li>
                         <li><a href="#layanan" class="text-secondary text-decoration-none hover-white">Daftar Pelayanan</a></li>
                         <li><a href="#jadwal" class="text-secondary text-decoration-none hover-white">Jadwal Posyandu</a></li>
-                        <li><a href="<?= base_url('auth/login.php') ?>" class="text-success text-decoration-none fw-bold">Login Sistem Kader</a></li>
+                        <li><a href="<?= base_url('auth/login.php') ?>" class="text-pink text-decoration-none fw-bold">Login Sistem Kader</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <h6 class="fw-bold text-white mb-3">Hubungi Posyandu</h6>
-                    <div class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-success me-2"></i> <?= htmlspecialchars($cfgAlamat) ?></div>
-                    <div class="small text-secondary mb-2"><i class="bi bi-whatsapp text-success me-2"></i> WhatsApp Bidan: <?= htmlspecialchars($cfgNoWa) ?></div>
-                    <div class="small text-secondary"><i class="bi bi-clock-fill text-success me-2"></i> Pelayanan: <?= htmlspecialchars($cfgJadwalRutin) ?></div>
+                    <div class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-pink me-2"></i> <?= htmlspecialchars($cfgAlamat) ?></div>
+                    <div class="small text-secondary mb-2"><i class="bi bi-whatsapp text-pink me-2"></i> WhatsApp Bidan: <?= htmlspecialchars($cfgNoWa) ?></div>
+                    <div class="small text-secondary"><i class="bi bi-clock-fill text-pink me-2"></i> Pelayanan: <?= htmlspecialchars($cfgJadwalRutin) ?></div>
                 </div>
             </div>
 
@@ -660,7 +662,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- AOS Animate On Scroll -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <!-- Ultra-Modern 2026 Glass Toast & Dialog Plugin -->
-    <script src="<?= base_url('assets/js/modern-ui.js?v=4.0') ?>"></script>
+    <script src="<?= base_url('assets/js/modern-ui.js?v=6.0') ?>"></script>
 
     <!-- Script Kalkulator Cek Stunting Mandiri -->
     <script>

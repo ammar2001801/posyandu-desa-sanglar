@@ -509,3 +509,144 @@ function wa_link(?string $phone, string $message = ''): string {
     }
     return $url;
 }
+
+/**
+ * Privasi NIK: Samarkan / Transparankan NIK (contoh: 3201••••••••0001)
+ */
+function mask_nik(?string $nik): string {
+    $clean = trim((string)$nik);
+    if ($clean === '') {
+        return '-';
+    }
+    $len = strlen($clean);
+    if ($len <= 6) {
+        return str_repeat('•', $len);
+    }
+    return substr($clean, 0, 4) . str_repeat('•', max(4, $len - 8)) . substr($clean, -4);
+}
+
+/**
+ * Render HTML NIK Transparan dengan opsi tombol intip (toggle) untuk kader
+ */
+function render_nik(?string $nik, bool $allowReveal = false): string {
+    $raw = trim((string)$nik);
+    if ($raw === '') {
+        return '<span class="nik-transparent">-</span>';
+    }
+    $masked = htmlspecialchars(mask_nik($raw));
+    if (!$allowReveal) {
+        return '<span class="nik-transparent" title="NIK disamarkan untuk privasi warga">' . $masked . '</span>';
+    }
+    $full = htmlspecialchars($raw, ENT_QUOTES, 'UTF-8');
+    return '<span class="nik-transparent-wrap">'
+        . '<span class="nik-transparent" data-masked="' . $masked . '" data-full="' . $full . '">' . $masked . '</span>'
+        . '<button type="button" class="btn-nik-toggle" onclick="toggleNikVisibility(this)" title="Tampilkan / Sembunyikan NIK">'
+        . '<i class="bi bi-eye"></i>'
+        . '</button>'
+        . '</span>';
+}
+
+/**
+ * Pastikan tabel Lansia tersedia (otomatis untuk MySQL & SQLite)
+ */
+function ensure_lansia_tables(PDO $db): void {
+    static $checked = false;
+    if ($checked) return;
+    $checked = true;
+
+    $driver = $db->getAttribute(PDO::ATTR_DRIVER_NAME);
+    if ($driver === 'sqlite') {
+        $db->exec("CREATE TABLE IF NOT EXISTS lansia (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nik TEXT NOT NULL UNIQUE,
+            nama_lansia TEXT NOT NULL,
+            jenis_kelamin TEXT NOT NULL DEFAULT 'P',
+            tempat_lahir TEXT DEFAULT NULL,
+            tanggal_lahir TEXT NOT NULL,
+            alamat TEXT NOT NULL,
+            no_telp TEXT DEFAULT '',
+            nama_keluarga TEXT DEFAULT '',
+            golongan_darah TEXT DEFAULT '-',
+            riwayat_penyakit TEXT DEFAULT 'Tidak Ada',
+            status_aktif INTEGER NOT NULL DEFAULT 1,
+            tanggal_daftar TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )");
+        $db->exec("CREATE TABLE IF NOT EXISTS pemeriksaan_lansia (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            lansia_id INTEGER NOT NULL,
+            kader_id INTEGER DEFAULT NULL,
+            tanggal_pemeriksaan TEXT NOT NULL,
+            berat_badan REAL DEFAULT NULL,
+            tinggi_badan REAL DEFAULT NULL,
+            imt REAL DEFAULT NULL,
+            tekanan_darah TEXT DEFAULT '120/80',
+            gula_darah INTEGER DEFAULT NULL,
+            kolesterol INTEGER DEFAULT NULL,
+            asam_urat REAL DEFAULT NULL,
+            status_kesehatan TEXT DEFAULT 'Sehat / Terkontrol',
+            keluhan TEXT DEFAULT '-',
+            tindakan_saran TEXT DEFAULT '',
+            nama_pemeriksa TEXT NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (lansia_id) REFERENCES lansia(id) ON DELETE CASCADE ON UPDATE CASCADE,
+            FOREIGN KEY (kader_id) REFERENCES kader(id) ON DELETE SET NULL ON UPDATE CASCADE
+        )");
+    } else {
+        $db->exec("CREATE TABLE IF NOT EXISTS lansia (
+            id INT NOT NULL AUTO_INCREMENT,
+            nik VARCHAR(20) NOT NULL,
+            nama_lansia VARCHAR(100) NOT NULL,
+            jenis_kelamin ENUM('L','P') NOT NULL DEFAULT 'P',
+            tempat_lahir VARCHAR(50) DEFAULT NULL,
+            tanggal_lahir DATE NOT NULL,
+            alamat TEXT NOT NULL,
+            no_telp VARCHAR(20) DEFAULT '',
+            nama_keluarga VARCHAR(100) DEFAULT '',
+            golongan_darah VARCHAR(5) DEFAULT '-',
+            riwayat_penyakit VARCHAR(255) DEFAULT 'Tidak Ada',
+            status_aktif TINYINT(1) NOT NULL DEFAULT 1,
+            tanggal_daftar DATE NOT NULL,
+            created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY uk_nik_lansia (nik)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+        $db->exec("CREATE TABLE IF NOT EXISTS pemeriksaan_lansia (
+            id INT NOT NULL AUTO_INCREMENT,
+            lansia_id INT NOT NULL,
+            kader_id INT DEFAULT NULL,
+            tanggal_pemeriksaan DATE NOT NULL,
+            berat_badan DECIMAL(5,1) DEFAULT NULL,
+            tinggi_badan DECIMAL(5,1) DEFAULT NULL,
+            imt DECIMAL(4,1) DEFAULT NULL,
+            tekanan_darah VARCHAR(15) DEFAULT '120/80',
+            gula_darah INT DEFAULT NULL,
+            kolesterol INT DEFAULT NULL,
+            asam_urat DECIMAL(4,1) DEFAULT NULL,
+            status_kesehatan VARCHAR(50) DEFAULT 'Sehat / Terkontrol',
+            keluhan VARCHAR(255) DEFAULT '-',
+            tindakan_saran TEXT,
+            nama_pemeriksa VARCHAR(100) NOT NULL,
+            created_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY fk_periksa_lansia (lansia_id),
+            KEY fk_periksa_lansia_kader (kader_id),
+            CONSTRAINT fk_periksa_lansia FOREIGN KEY (lansia_id) REFERENCES lansia(id) ON DELETE CASCADE ON UPDATE CASCADE,
+            CONSTRAINT fk_periksa_lansia_kader FOREIGN KEY (kader_id) REFERENCES kader(id) ON DELETE SET NULL ON UPDATE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    }
+}
+
+function badge_status_lansia($status) {
+    return match($status) {
+        'Sehat / Terkontrol' => '<span class="badge bg-success-subtle text-success border border-success-subtle px-2.5 py-1.5 rounded-pill"><i class="bi bi-shield-check me-1"></i> Sehat / Terkontrol</span>',
+        'Hipertensi'         => '<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2.5 py-1.5 rounded-pill"><i class="bi bi-heart-pulse-fill me-1"></i> Hipertensi</span>',
+        'Risiko Diabetes'    => '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2.5 py-1.5 rounded-pill"><i class="bi bi-droplet-half me-1"></i> Risiko Diabetes</span>',
+        'Perlu Rujukan'      => '<span class="badge bg-dark text-white px-2.5 py-1.5 rounded-pill"><i class="bi bi-hospital me-1"></i> Perlu Rujukan</span>',
+        default              => '<span class="badge bg-secondary-subtle text-secondary px-2.5 py-1.5 rounded-pill">' . htmlspecialchars((string)$status) . '</span>'
+    };
+}

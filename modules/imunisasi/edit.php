@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </span>
                     Edit Catatan Imunisasi Balita
                 </h3>
-                <p class="text-muted mb-0">Balita: <strong class="text-dark"><?= htmlspecialchars($imun['nama_balita']) ?></strong> (NIK: <?= htmlspecialchars($imun['nik_balita']) ?>)</p>
+                <p class="text-muted mb-0">Balita: <strong class="text-dark"><?= htmlspecialchars($imun['nama_balita']) ?></strong> (NIK: <?= render_nik($imun['nik_balita']) ?>)</p>
             </div>
             <a href="<?= base_url('modules/imunisasi/index.php') ?>" class="btn btn-glass-dark">
                 <i class="bi bi-arrow-left"></i> Kembali

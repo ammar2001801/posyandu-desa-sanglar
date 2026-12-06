@@ -97,7 +97,7 @@ $kaderList = $stmt->fetchAll();
                                     </div>
                                     <div>
                                         <div class="fw-bold text-dark"><?= htmlspecialchars($k['nama_kader']) ?></div>
-                                        <div class="small text-muted font-monospace">NIK: <?= htmlspecialchars($k['nik']) ?></div>
+                                        <div class="small text-muted">NIK: <?= render_nik($k['nik']) ?></div>
                                     </div>
                                 </div>
                             </td>

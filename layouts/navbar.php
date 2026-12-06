@@ -15,7 +15,7 @@
                     <i class="bi bi-hospital"></i> <?= htmlspecialchars(get_setting('nama_posyandu', 'Posyandu Desa Sanglar')) ?>
                 </span>
                 <span class="fw-bold text-dark d-inline-flex d-sm-none align-items-center gap-1" style="font-size: 0.9rem;">
-                    <i class="fa-solid fa-heart-pulse text-success"></i> <?= htmlspecialchars(get_setting('nama_desa', 'Desa Sanglar')) ?>
+                    <i class="fa-solid fa-heart-pulse text-pink"></i> <?= htmlspecialchars(get_setting('nama_desa', 'Desa Sanglar')) ?>
                 </span>
             </div>
         </div>
@@ -28,7 +28,7 @@
 
             <!-- Tanggal Hari Ini -->
             <div class="d-none d-lg-flex align-items-center text-muted small me-1">
-                <i class="bi bi-calendar3 me-1.5 text-success"></i>
+                <i class="bi bi-calendar3 me-1.5 text-pink"></i>
                 <?= tgl_indo(date('Y-m-d')) ?>
             </div>
 
@@ -39,11 +39,12 @@
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 rounded-3">
                     <li><h6 class="dropdown-header text-uppercase fs-xs">Form Pelayanan</h6></li>
-                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/pemeriksaan/tambah.php') ?>"><i class="fa-solid fa-stethoscope text-success me-2"></i> Periksa Balita</a></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/pemeriksaan/tambah.php') ?>"><i class="fa-solid fa-stethoscope text-pink me-2"></i> Periksa Balita</a></li>
                     <li><a class="dropdown-item py-2" href="<?= base_url('modules/imunisasi/tambah.php') ?>"><i class="fa-solid fa-syringe text-info me-2"></i> Catat Imunisasi</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item py-2" href="<?= base_url('modules/balita/tambah.php') ?>"><i class="fa-solid fa-baby text-primary me-2"></i> Registrasi Balita</a></li>
                     <li><a class="dropdown-item py-2" href="<?= base_url('modules/ibu-hamil/tambah.php') ?>"><i class="fa-solid fa-person-pregnant text-danger me-2"></i> Registrasi Ibu Hamil</a></li>
+                    <li><a class="dropdown-item py-2" href="<?= base_url('modules/lansia/tambah.php') ?>"><i class="fa-solid fa-person-cane text-pink me-2"></i> Registrasi Lansia</a></li>
                 </ul>
             </div>
 
