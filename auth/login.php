@@ -2,6 +2,7 @@
 /**
  * SISTEM INFORMASI POSYANDU DIGITAL
  * File: auth/login.php
+ * Creative Split-Glass Aurora Rose-Pink Login Experience
  */
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/functions.php';
@@ -42,7 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($_SESSION['login_attempts'], $_SESSION['login_lock_until']);
             @session_regenerate_id(true);
 
-            // Login sukses
             $_SESSION['user_id']      = $user['id'];
             $_SESSION['username']     = $user['username'];
             $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
@@ -67,18 +67,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
+$namaDesa     = get_setting('nama_desa', 'Desa Sanglar');
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - Sistem Informasi Posyandu Digital</title>
+    <title>Masuk - <?= htmlspecialchars($namaPosyandu) ?></title>
     
-    <!-- Google Fonts: Poppins -->
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -87,155 +88,321 @@ $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=6.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.0') ?>">
     
     <style>
-        body {
-            background: radial-gradient(circle at 12% 18%, #fce7f3 0%, transparent 45%),
-                        radial-gradient(circle at 88% 82%, #f3e8ff 0%, transparent 45%),
-                        linear-gradient(135deg, #fff5f9 0%, #fdf2f8 50%, #faf5ff 100%);
+        body.login-aurora-body {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 1.5rem;
+            background: radial-gradient(circle at 15% 15%, #fce7f3 0%, transparent 45%),
+                        radial-gradient(circle at 85% 85%, #f3e8ff 0%, transparent 45%),
+                        radial-gradient(circle at 50% 50%, #fff1f2 0%, transparent 60%),
+                        #fff7fb;
+            position: relative;
+            overflow-x: hidden;
         }
-        .login-card {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 28px;
-            box-shadow: 0 25px 55px -15px rgba(236, 72, 153, 0.22), 0 10px 25px -8px rgba(15, 23, 42, 0.05);
-            border: 1px solid #fbcfe8;
+
+        .login-split-shell {
             width: 100%;
-            max-width: 440px;
+            max-width: 980px;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 36px;
+            box-shadow: 0 32px 70px -18px rgba(219, 39, 119, 0.24), 0 12px 28px -8px rgba(30, 27, 46, 0.06);
             overflow: hidden;
             position: relative;
-            transition: transform 0.3s ease;
+            z-index: 2;
         }
-        .login-card::before {
+
+        /* Left Creative Aurora Showcase Panel */
+        .login-visual-pane {
+            background: linear-gradient(142deg, #9d174d 0%, #db2777 38%, #ec4899 72%, #a855f7 100%);
+            padding: 2.75rem 2.5rem;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 580px;
+        }
+
+        .login-visual-pane::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #ec4899 0%, #f472b6 50%, #a855f7 100%);
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            top: -110px;
+            right: -90px;
+            background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
         }
-        .login-header-icon {
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #f472b6 0%, #ec4899 55%, #db2777 100%);
+
+        .login-visual-pane::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            bottom: -95px;
+            left: -70px;
+            background: radial-gradient(circle, rgba(249,168,212,0.45) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+        }
+
+        .float-pill-card {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.32);
             border-radius: 22px;
+            padding: 0.9rem 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            transition: transform 0.3s ease, background 0.3s ease;
+            animation: gentleBob 6s ease-in-out infinite;
+        }
+        .float-pill-card:nth-child(2) { animation-delay: -2s; }
+        .float-pill-card:nth-child(3) { animation-delay: -4s; }
+        .float-pill-card:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: translateX(6px);
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-4px); }
+        }
+
+        .float-pill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.22);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-            font-size: 2rem;
-            box-shadow: 0 12px 24px rgba(236, 72, 153, 0.38);
+            font-size: 1.25rem;
+            flex-shrink: 0;
         }
-        .form-floating-custom {
+
+        /* Animated ECG Pulse SVG */
+        .ecg-line-svg {
+            width: 100%;
+            height: 46px;
+            opacity: 0.55;
+        }
+        .ecg-path {
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: ecgDraw 3.6s linear infinite;
+        }
+        @keyframes ecgDraw {
+            0%   { stroke-dashoffset: 420; opacity: 0.25; }
+            55%  { stroke-dashoffset: 0;   opacity: 1; }
+            100% { stroke-dashoffset: -420; opacity: 0.2; }
+        }
+
+        /* Right Auth Form Pane */
+        .login-form-pane {
+            padding: 3rem 2.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-brand-orb {
+            width: 64px;
+            height: 64px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #fb7185 0%, #ec4899 55%, #a855f7 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 0 14px 28px -6px rgba(236, 72, 153, 0.48);
+        }
+
+        .pill-input-wrap {
             position: relative;
         }
-        .form-floating-custom .input-icon {
+        .pill-input-wrap .input-icon {
             position: absolute;
-            left: 14px;
+            left: 16px;
             top: 50%;
             transform: translateY(-50%);
-            color: #94a3b8;
+            color: #b0a3c4;
             font-size: 1.1rem;
+            transition: color 0.2s ease;
         }
-        .form-floating-custom .form-control {
-            padding-left: 44px;
-            height: 50px;
-            border-radius: 12px;
+        .pill-input-wrap:focus-within .input-icon {
+            color: #ec4899;
+        }
+        .pill-input-wrap .form-control {
+            padding-left: 46px;
+            height: 52px;
+            border-radius: 18px;
+            background: #fffcfe;
         }
         .password-toggle {
             position: absolute;
-            right: 14px;
+            right: 16px;
             top: 50%;
             transform: translateY(-50%);
             cursor: pointer;
-            color: #94a3b8;
+            color: #9e93b3;
+            font-size: 1.05rem;
+            padding: 4px;
         }
-        .demo-chip {
-            cursor: pointer;
-            border: 1px dashed #a7f3d0;
-            background: #f0fdf4;
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-size: 0.775rem;
-            color: #065f46;
-            transition: all 0.2s ease;
-        }
-        .demo-chip:hover {
-            background: #dcfce7;
-            border-color: #34d399;
+        .password-toggle:hover { color: #db2777; }
+
+        @media (max-width: 991.98px) {
+            body.login-aurora-body { padding: 1rem; }
+            .login-split-shell { border-radius: 28px; max-width: 480px; }
+            .login-visual-pane {
+                min-height: auto;
+                padding: 1.85rem 1.65rem 2.25rem;
+                border-radius: 0 0 32px 32px;
+            }
+            .login-form-pane { padding: 2rem 1.65rem 2.25rem; }
         }
     </style>
 </head>
-<body>
-
-<div class="login-card p-4 p-sm-5">
-    <!-- Brand Header -->
-    <div class="text-center mb-4">
-        <div class="login-header-icon mb-3">
-            <i class="fa-solid fa-heart-pulse"></i>
-        </div>
-        <h4 class="fw-bold mb-1" style="color: #0f172a;"><?= htmlspecialchars(strtoupper($namaPosyandu)) ?></h4>
-        <p class="text-muted small mb-0">Sistem Informasi Posyandu & Tumbuh Kembang</p>
+<body class="login-aurora-body">
+    <!-- Ambient Floating Orbs -->
+    <div class="aurora-bg-orbs" aria-hidden="true">
+        <span class="aurora-orb orb-1"></span>
+        <span class="aurora-orb orb-2"></span>
+        <span class="aurora-orb orb-3"></span>
     </div>
 
-    <!-- Error Alert -->
-    <?php if (!empty($error)): ?>
-        <div class="alert alert-danger py-2 px-3 rounded-3 small d-flex align-items-center mb-4" role="alert">
-            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
-            <div><?= htmlspecialchars($error) ?></div>
-        </div>
-    <?php endif; ?>
+    <div class="login-split-shell">
+        <div class="row g-0 align-items-stretch">
+            <!-- Left Creative Visual Canvas -->
+            <div class="col-lg-6 login-visual-pane">
+                <div class="position-relative" style="z-index:2;">
+                    <div class="badge-glass mb-3">
+                        <span class="pulse-dot"></span>
+                        <span>SIPOSYANDU DIGITAL &bull; 2026</span>
+                    </div>
+                    <h2 class="fw-extrabold text-white mb-2" style="font-size: 1.85rem; line-height: 1.22;">
+                        <?= htmlspecialchars($namaPosyandu) ?>
+                    </h2>
+                    <p class="text-white text-opacity-90 small mb-3" style="max-width: 380px;">
+                        Platform pelayanan kesehatan terpadu berbasis digital untuk generasi bebas stunting, ibu hamil sehat, dan lansia bahagia di <?= htmlspecialchars($namaDesa) ?>.
+                    </p>
 
-    <!-- Flash message if any -->
-    <?= display_flash() ?>
+                    <!-- Animated Heartbeat SVG -->
+                    <svg class="ecg-line-svg d-none d-lg-block mb-3" viewBox="0 0 400 50" fill="none">
+                        <path class="ecg-path" d="M0 28 H95 L112 28 L122 8 L134 44 L146 18 L156 28 H245 L260 28 L270 10 L282 42 L293 20 L304 28 H400" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
 
-    <!-- Form Login -->
-    <form method="POST" action="" autocomplete="off">
-        <?= csrf_field() ?>
+                <!-- Floating Glass Feature Capsules (Desktop) -->
+                <div class="d-none d-lg-flex flex-column gap-2.5 position-relative" style="z-index:2;">
+                    <div class="float-pill-card">
+                        <div class="float-pill-icon"><i class="fa-solid fa-baby"></i></div>
+                        <div>
+                            <div class="fw-bold small">Deteksi Dini Stunting & KMS</div>
+                            <div class="text-white text-opacity-75" style="font-size:0.74rem;">Kalkulasi otomatis Z-Score standar Kemenkes RI</div>
+                        </div>
+                    </div>
+                    <div class="float-pill-card">
+                        <div class="float-pill-icon"><i class="fa-solid fa-person-pregnant"></i></div>
+                        <div>
+                            <div class="fw-bold small">Pemantauan Ibu Hamil (ANC)</div>
+                            <div class="text-white text-opacity-75" style="font-size:0.74rem;">Skrining Resti, KEK & pengingat WhatsApp 1-klik</div>
+                        </div>
+                    </div>
+                    <div class="float-pill-card">
+                        <div class="float-pill-icon"><i class="fa-solid fa-person-cane"></i></div>
+                        <div>
+                            <div class="fw-bold small">Posyandu Lansia & Privasi NIK</div>
+                            <div class="text-white text-opacity-75" style="font-size:0.74rem;">Cek tensi, gula darah & perlindungan NIK transparan</div>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label class="form-label small fw-semibold text-secondary">Username</label>
-            <div class="form-floating-custom">
-                <i class="bi bi-person input-icon"></i>
-                <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username" value="<?= htmlspecialchars($username_input) ?>" required autofocus>
+                <div class="d-none d-lg-flex align-items-center justify-content-between pt-3 mt-3 border-top border-white border-opacity-20 small text-white text-opacity-75 position-relative" style="z-index:2;">
+                    <span><i class="bi bi-shield-check me-1"></i> Keamanan Sesi Terenkripsi</span>
+                    <span>Versi 2.0</span>
+                </div>
             </div>
-        </div>
 
-        <div class="mb-4">
-            <label class="form-label small fw-semibold text-secondary">Password</label>
-            <div class="form-floating-custom">
-                <i class="bi bi-lock input-icon"></i>
-                <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan password" required>
-                <i class="bi bi-eye password-toggle" id="togglePassword"></i>
+            <!-- Right Sleek Auth Form -->
+            <div class="col-lg-6 login-form-pane">
+                <div class="mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="login-brand-orb">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="badge bg-pink-subtle text-pink border border-pink-subtle rounded-pill px-2.5 py-1 mb-1" style="font-size:0.68rem;">
+                                PORTAL PETUGAS & KADER
+                            </span>
+                            <h4 class="fw-bold mb-0" style="color: #1e1b2e;">Selamat Datang</h4>
+                        </div>
+                    </div>
+                    <p class="text-muted small mb-0">
+                        Silakan masuk menggunakan akun kader atau administrator terdaftar untuk mengelola data pelayanan.
+                    </p>
+                </div>
+
+                <?php if (!empty($error)): ?>
+                    <div class="alert alert-danger py-2.5 px-3 rounded-4 small d-flex align-items-center mb-3 border-0 shadow-sm" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                        <div><?= htmlspecialchars($error) ?></div>
+                    </div>
+                <?php endif; ?>
+
+                <?= display_flash() ?>
+
+                <form method="POST" action="" autocomplete="off">
+                    <?= csrf_field() ?>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Username</label>
+                        <div class="pill-input-wrap">
+                            <i class="bi bi-person-fill input-icon"></i>
+                            <input type="text" name="username" id="username" class="form-control" placeholder="Masukkan username petugas" value="<?= htmlspecialchars($username_input) ?>" required autofocus>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Password</label>
+                        <div class="pill-input-wrap">
+                            <i class="bi bi-shield-lock-fill input-icon"></i>
+                            <input type="password" name="password" id="password" class="form-control" placeholder="Masukkan kata sandi" required>
+                            <i class="bi bi-eye password-toggle" id="togglePassword" title="Lihat / Sembunyikan Password"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gradient-pink btn-shine w-100 py-3 rounded-pill fw-bold shadow-sm mb-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Dashboard
+                    </button>
+
+                    <div class="d-flex align-items-center justify-content-between pt-3 border-top border-pink-subtle small">
+                        <a href="<?= base_url('portal.php') ?>" class="text-decoration-none fw-semibold text-pink d-inline-flex align-items-center gap-1">
+                            <i class="bi bi-globe2"></i> Portal Warga
+                        </a>
+                        <span class="text-muted" style="font-size:0.75rem;">
+                            <i class="bi bi-lock-fill text-pink me-1"></i> Akses Terbatas
+                        </span>
+                    </div>
+                </form>
             </div>
-        </div>
-
-        <button type="submit" class="btn btn-gradient-success btn-shine w-100 py-2.5 fw-semibold shadow-sm mb-3">
-            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk ke Sistem
-        </button>
-
-        <div class="text-center mb-3">
-            <a href="<?= base_url('portal.php') ?>" class="small text-decoration-none text-muted">
-                <i class="bi bi-globe me-1"></i> Buka Portal Informasi Warga
-            </a>
-        </div>
-    </form>
-
-    <div class="pt-3 border-top text-center">
-        <div class="text-muted small">
-            <i class="bi bi-shield-lock-fill text-pink me-1"></i> Akses khusus Admin & Kader Posyandu terdaftar
         </div>
     </div>
-</div>
 
 <script>
-    // Toggle show / hide password
     const togglePassword = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('password');
     if (togglePassword && passwordInput) {
@@ -247,6 +414,5 @@ $namaPosyandu = get_setting('nama_posyandu', 'Posyandu Desa Sanglar');
         });
     }
 </script>
-
 </body>
 </html>

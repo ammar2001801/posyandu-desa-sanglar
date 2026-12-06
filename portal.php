@@ -2,7 +2,7 @@
 /**
  * SISTEM INFORMASI POSYANDU DIGITAL (SIPOSYANDU)
  * File: portal.php
- * Halaman Beranda Publik & Portal Warga (Inspired by Modern Village Portals like Sialangrampai.id)
+ * Next-Gen 2026 Organic Rose-Pink Aurora & Bento Public Portal
  */
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/functions.php';
@@ -10,14 +10,12 @@ require_once __DIR__ . '/config/functions.php';
 $db = get_db();
 ensure_lansia_tables($db);
 
-// Ambil statistik ringkas untuk publik
 $totalBalita = (int)$db->query("SELECT COUNT(*) FROM balita WHERE status_aktif = 1")->fetchColumn();
 $totalBumil  = (int)$db->query("SELECT COUNT(*) FROM ibu_hamil WHERE status_kehamilan != 'Selesai'")->fetchColumn();
 $totalLansia = (int)$db->query("SELECT COUNT(*) FROM lansia WHERE status_aktif = 1")->fetchColumn();
 $totalKader  = (int)$db->query("SELECT COUNT(*) FROM kader WHERE status_aktif = 1")->fetchColumn();
 $totalVaksin = (int)$db->query("SELECT COUNT(*) FROM imunisasi WHERE status_imunisasi = 'Selesai'")->fetchColumn();
 
-// Jadwal kegiatan mendatang
 $stmtKeg = $db->prepare("SELECT * FROM kegiatan_posyandu WHERE tanggal_kegiatan >= :today ORDER BY tanggal_kegiatan ASC LIMIT 3");
 $stmtKeg->execute([':today' => date('Y-m-d')]);
 $kegiatanList = $stmtKeg->fetchAll();
@@ -35,12 +33,12 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal <?= htmlspecialchars($cfgNamaPosyandu) ?> - Pelayanan Terpadu Balita, Ibu Hamil & Lansia</title>
+    <title>Portal <?= htmlspecialchars($cfgNamaPosyandu) ?> - Pelayanan Terpadu Balita, Ibu Hamil &amp; Lansia</title>
 
-    <!-- Google Fonts: Poppins -->
+    <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -51,353 +49,370 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- AOS Animate On Scroll -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=6.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.0') ?>">
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        html { scroll-behavior: smooth; }
+        body { background: #fff7fb; }
+
+        /* Detached Floating Glass Pill Navbar */
+        .portal-nav-wrap {
+            position: fixed;
+            top: 14px;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+            padding: 0 14px;
+            pointer-events: none;
         }
-        .portal-nav {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border-bottom: 1px solid rgba(251, 207, 232, 0.85);
-            transition: all 0.3s ease;
+        .portal-pill-nav {
+            pointer-events: auto;
+            max-width: 1180px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 999px;
+            padding: 0.55rem 1.25rem;
+            box-shadow: 0 16px 38px -10px rgba(219, 39, 119, 0.18), 0 4px 12px rgba(30, 27, 46, 0.05);
         }
+
+        /* Organic Multi-Stop Aurora Wave Hero */
         .portal-hero {
-            background: linear-gradient(135deg, #be185d 0%, #ec4899 48%, #a855f7 100%);
+            background: linear-gradient(135deg, #831843 0%, #be185d 26%, #ec4899 64%, #a855f7 100%);
             position: relative;
-            padding: 5.5rem 0 6.75rem;
+            padding: 8.2rem 0 8.5rem;
             color: #ffffff;
             overflow: hidden;
         }
         .portal-hero::before {
             content: '';
             position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 560px;
-            height: 560px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -15%;
+            right: -8%;
+            width: 580px;
+            height: 580px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 68%);
             border-radius: 50%;
             pointer-events: none;
         }
         .portal-hero::after {
             content: '';
             position: absolute;
-            bottom: -30%;
-            left: 5%;
+            bottom: -20%;
+            left: 4%;
             width: 520px;
             height: 520px;
-            background: radial-gradient(circle, rgba(244, 114, 182, 0.34) 0%, rgba(255, 255, 255, 0) 70%);
+            background: radial-gradient(circle, rgba(249, 168, 212, 0.36) 0%, rgba(255, 255, 255, 0) 70%);
             border-radius: 50%;
             pointer-events: none;
         }
-        .floating-stat-card {
-            background: #ffffff;
-            border-radius: 26px;
-            box-shadow: 0 22px 44px -12px rgba(236, 72, 153, 0.16);
-            border: 1px solid #fce7f3;
-            margin-top: -3.5rem;
+        .hero-bottom-wave {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 85px;
+            display: block;
+            z-index: 3;
+        }
+
+        /* Tilted Halo Backdrop behind Showcase Card */
+        .showcase-halo-wrap {
+            position: relative;
+        }
+        .showcase-halo-wrap::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 34px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(249, 168, 212, 0.2));
+            transform: rotate(-3deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Floating Sculptural Stats Strip */
+        .floating-stat-strip {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(22px);
+            border-radius: 32px;
+            box-shadow: 0 24px 48px -12px rgba(219, 39, 119, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.96);
+            margin-top: -3.2rem;
             position: relative;
             z-index: 10;
+            padding: 1.75rem 2rem;
         }
-        .feature-box {
-            background: #ffffff;
-            border-radius: 22px;
-            padding: 2rem 1.75rem;
-            border: 1px solid #fce7f3;
-            box-shadow: 0 6px 22px -4px rgba(236, 72, 153, 0.06);
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-            height: 100%;
-        }
-        .feature-box:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 22px 38px -8px rgba(236, 72, 153, 0.2);
-            border-color: #f9a8d4;
-        }
-        .feature-icon-wrapper {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
+        .stat-pill-orb {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.85rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
-        }
-        .calc-card {
-            background: #ffffff;
-            border-radius: 26px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.15);
+            font-size: 1.25rem;
+            margin-bottom: 0.6rem;
         }
 
-        /* Responsive Portal: Tablet (<= 991.98px) */
+        /* Creative Asymmetric Bento Service Cards */
+        .bento-service-featured {
+            background: linear-gradient(135deg, #db2777 0%, #ec4899 54%, #a855f7 100%);
+            color: #ffffff;
+            border-radius: 30px;
+            padding: 2.25rem;
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 22px 44px -12px rgba(219, 39, 119, 0.38);
+            transition: transform 0.32s ease;
+        }
+        .bento-service-featured:hover { transform: translateY(-6px); }
+        .bento-service-featured::after {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            right: -60px;
+            bottom: -70px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+        }
+
+        .bento-service-soft {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid #fce7f3;
+            border-radius: 28px;
+            padding: 1.85rem;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px -8px rgba(236, 72, 153, 0.1);
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .bento-service-soft:hover {
+            transform: translateY(-6px);
+            border-color: #f472b6;
+            box-shadow: 0 22px 40px -10px rgba(236, 72, 153, 0.22);
+        }
+        .bento-service-lavender {
+            background: linear-gradient(145deg, #faf5ff 0%, #fdf2f8 100%);
+            border: 1px solid #e9d5ff;
+        }
+
+        .service-orb {
+            width: 58px;
+            height: 58px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            margin-bottom: 1.15rem;
+        }
+
+        /* Plum-Rose Organic Wave Footer */
+        .portal-footer {
+            background: linear-gradient(145deg, #2a1030 0%, #44123c 55%, #230f2c 100%);
+            color: #f8e7f2;
+            position: relative;
+            margin-top: 3rem;
+        }
+        .footer-top-wave {
+            display: block;
+            width: 100%;
+            height: 60px;
+            margin-top: -1px;
+        }
+
+        /* Responsive Portal Pill Nav */
         @media (max-width: 991.98px) {
-            .portal-nav .navbar-collapse {
-                background: #ffffff;
-                border: 1px solid #e2e8f0;
-                border-radius: 18px;
-                padding: 1rem;
-                margin-top: 0.75rem;
-                box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.12);
-            }
-            .portal-nav .navbar-nav .nav-link {
-                padding: 0.65rem 0.9rem !important;
-                border-radius: 12px;
-            }
-            .portal-nav .navbar-nav .nav-link:hover {
-                background: #fdf2f8;
-                color: #db2777 !important;
-            }
-            .portal-nav .d-flex.align-items-center.gap-2 {
+            .portal-pill-nav { border-radius: 24px; padding: 0.65rem 1rem; }
+            .portal-pill-nav .navbar-collapse {
                 margin-top: 0.75rem;
                 padding-top: 0.75rem;
-                border-top: 1px solid #f1f5f9;
+                border-top: 1px solid #fce7f3;
             }
-            .portal-nav .d-flex.align-items-center.gap-2 .btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .portal-hero {
-                padding: 3.75rem 0 5.5rem;
-            }
-            .portal-hero h1.display-5 {
-                font-size: 2.1rem;
-            }
+            .portal-pill-nav .nav-link { padding: 0.65rem 0.9rem !important; border-radius: 14px; }
+            .portal-pill-nav .nav-link:hover { background: #fdf2f8; color: #db2777 !important; }
+            .portal-pill-nav .btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
+            .portal-hero { padding: 6.75rem 0 6.5rem; }
+            .portal-hero h1.display-5 { font-size: 2rem; }
         }
-
-        /* Responsive Portal: HP (<= 767.98px) */
         @media (max-width: 767.98px) {
-            .portal-nav {
-                padding-top: 0.65rem !important;
-                padding-bottom: 0.65rem !important;
-            }
-            .portal-nav .brand-icon-wrapper {
-                width: 38px;
-                height: 38px;
-                border-radius: 12px;
-            }
-            .portal-nav .brand-title {
-                font-size: 0.96rem;
-            }
-            .portal-nav .brand-subtitle {
-                font-size: 0.66rem;
-            }
-            .portal-hero {
-                padding: 2.5rem 0 4.75rem;
-            }
-            .portal-hero h1.display-5 {
-                font-size: 1.65rem;
-                line-height: 1.28 !important;
-            }
-            .portal-hero p.lead {
-                font-size: 0.92rem !important;
-                margin-bottom: 1.5rem !important;
-            }
-            .portal-hero .d-flex.flex-wrap.gap-3 .btn {
-                width: 100%;
-                padding: 0.78rem 1.15rem !important;
-                font-size: 0.9rem !important;
-            }
-            .floating-stat-card {
-                margin-top: -2.75rem;
-                border-radius: 20px;
-                padding: 1.35rem 1rem !important;
-            }
-            .floating-stat-card .fs-1 {
-                font-size: 1.75rem !important;
-            }
-            .floating-stat-card .small {
-                font-size: 0.75rem;
-                line-height: 1.3;
-            }
-            .feature-box {
-                padding: 1.35rem 1.2rem;
-                border-radius: 16px;
-            }
-            .feature-icon-wrapper {
-                width: 52px;
-                height: 52px;
-                font-size: 1.45rem;
-                margin-bottom: 0.9rem;
-                border-radius: 14px;
-            }
-            #skrining h2, #layanan h2, #jadwal h2, #edukasi h2 {
-                font-size: 1.4rem;
-            }
-            #skrining .btn-gradient-success {
-                width: 100%;
-                padding: 0.85rem 1.25rem !important;
-            }
+            .portal-hero { padding: 6.2rem 0 5.5rem; }
+            .portal-hero h1.display-5 { font-size: 1.62rem; line-height: 1.28 !important; }
+            .portal-hero p.lead { font-size: 0.92rem !important; }
+            .portal-hero .d-flex.flex-wrap.gap-3 .btn { width: 100%; padding: 0.78rem 1rem !important; }
+            .floating-stat-strip { margin-top: -2.2rem; border-radius: 24px; padding: 1.25rem 1rem; }
+            .bento-service-featured, .bento-service-soft { padding: 1.45rem; border-radius: 22px; }
+            #skrining .btn-gradient-pink { width: 100%; }
         }
     </style>
 </head>
-<body style="background-color: #fff9fb;">
+<body>
 
-    <!-- Navbar Publik -->
-    <nav class="navbar navbar-expand-lg portal-nav sticky-top py-3">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-3" href="<?= base_url('portal.php') ?>">
-                <div class="brand-icon-wrapper">
-                    <i class="fa-solid fa-heart-pulse fs-5"></i>
-                </div>
-                <div>
-                    <div class="brand-title"><?= htmlspecialchars(strtoupper($cfgNamaPosyandu)) ?></div>
-                    <div class="brand-subtitle"><?= htmlspecialchars($cfgNamaDesa) ?></div>
-                </div>
-            </a>
-            
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPortal">
-                <i class="bi bi-list fs-2 text-dark"></i>
-            </button>
+    <!-- Detached Floating Glass Pill Navbar -->
+    <div class="portal-nav-wrap">
+        <nav class="navbar navbar-expand-lg portal-pill-nav">
+            <div class="container-fluid px-1">
+                <a class="navbar-brand d-flex align-items-center gap-2.5 m-0" href="<?= base_url('portal.php') ?>">
+                    <div class="brand-icon-wrapper" style="width:40px;height:40px;border-radius:14px;">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div>
+                        <div class="brand-title" style="font-size:0.95rem;"><?= htmlspecialchars(strtoupper($cfgNamaPosyandu)) ?></div>
+                        <div class="brand-subtitle" style="font-size:0.64rem;"><?= htmlspecialchars($cfgNamaDesa) ?></div>
+                    </div>
+                </a>
 
-            <div class="collapse navbar-collapse" id="navbarPortal">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-medium">
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#beranda">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#skrining"><i class="fa-solid fa-calculator text-pink me-1"></i> Cek Stunting</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#layanan">Layanan</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#jadwal">Jadwal Posyandu</a></li>
-                    <li class="nav-item"><a class="nav-link px-3 text-dark hover-primary" href="#edukasi">Edukasi Gizi</a></li>
-                </ul>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPortal">
+                    <i class="bi bi-list fs-2 text-pink"></i>
+                </button>
 
-                <div class="d-flex align-items-center gap-2">
-                    <?php if (is_logged_in()): ?>
-                        <a href="<?= base_url('modules/dashboard/index.php') ?>" class="btn btn-gradient-success btn-shine px-4 py-2">
-                            <i class="bi bi-speedometer2 me-1"></i> Masuk Dashboard
-                        </a>
-                    <?php else: ?>
-                        <a href="<?= base_url('auth/login.php') ?>" class="btn btn-gradient-success btn-shine px-4 py-2">
-                            <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas / Kader
-                        </a>
-                    <?php endif; ?>
+                <div class="collapse navbar-collapse" id="navbarPortal">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold small">
+                        <li class="nav-item"><a class="nav-link px-3 text-dark" href="#beranda">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 text-dark" href="#skrining"><i class="fa-solid fa-calculator text-pink me-1"></i> Cek Stunting</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 text-dark" href="#layanan">Layanan</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 text-dark" href="#jadwal">Jadwal</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 text-dark" href="#edukasi">Edukasi</a></li>
+                    </ul>
+
+                    <div class="d-flex align-items-center">
+                        <?php if (is_logged_in()): ?>
+                            <a href="<?= base_url('modules/dashboard/index.php') ?>" class="btn btn-gradient-pink btn-shine rounded-pill px-4 py-2">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        <?php else: ?>
+                            <a href="<?= base_url('auth/login.php') ?>" class="btn btn-gradient-pink btn-shine rounded-pill px-4 py-2">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas
+                            </a>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </div>
 
-    <!-- Hero Section Sialangrampai Style -->
+    <!-- Organic Aurora Wave Hero -->
     <header class="portal-hero text-center text-lg-start" id="beranda">
         <div class="container position-relative" style="z-index: 5;">
             <div class="row align-items-center g-5">
-                <div class="col-lg-7">
+                <div class="col-lg-7" data-aos="fade-up">
                     <div class="badge-glass mb-3">
                         <span class="pulse-dot"></span>
-                        <span class="text-white">SISTEM INFORMASI POSYANDU DIGITAL</span>
+                        <span>POSYANDU DIGITAL TERPADU &bull; <?= htmlspecialchars(strtoupper($cfgNamaDesa)) ?></span>
                     </div>
-                    <h1 class="display-5 fw-bold text-white mb-3" style="line-height: 1.2;">
-                        Pelayanan Posyandu Modern, Cepat & Terpadu untuk Masa Depan Anak
+                    <h1 class="display-5 fw-extrabold text-white mb-3" style="line-height: 1.18; letter-spacing: -0.03em;">
+                        Kesehatan Balita, Ibu Hamil &amp; Lansia dalam Satu Genggaman Modern
                     </h1>
-                    <p class="lead text-white text-opacity-90 mb-4" style="font-size: 1.1rem; max-width: 600px;">
-                        Mewujudkan keluarga sehat bebas stunting melalui pemantauan tumbuh kembang balita digital, antenatal care ibu hamil, pelayanan kesehatan lansia, dan cakupan imunisasi lengkap.
+                    <p class="lead text-white text-opacity-90 mb-4" style="font-size: 1.05rem; max-width: 580px;">
+                        Pantau tumbuh kembang anak bebas stunting, antenatal care ibu hamil, serta pemeriksaan tensi &amp; gula darah lansia secara transparan dan ramah keluarga.
                     </p>
                     <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                        <a href="#skrining" class="btn btn-glass btn-shine px-4 py-3 fw-bold fs-6">
-                            <i class="fa-solid fa-child-reaching me-2"></i> Skrining Stunting Mandiri
+                        <a href="#skrining" class="btn btn-glass btn-shine px-4 py-3 fw-bold">
+                            <i class="fa-solid fa-child-reaching me-1"></i> Cek Stunting Mandiri
                         </a>
-                        <a href="#jadwal" class="btn btn-light text-pink px-4 py-3 fw-bold fs-6 shadow-sm">
-                            <i class="bi bi-calendar-check me-2"></i> Jadwal Bulan Ini
+                        <a href="#jadwal" class="btn btn-light text-pink rounded-pill px-4 py-3 fw-bold shadow-sm">
+                            <i class="bi bi-calendar-heart me-1"></i> Jadwal Bulan Ini
                         </a>
                     </div>
                 </div>
 
-                <div class="col-lg-5">
-                    <div class="hero-showcase-box">
-                        <!-- Item 1: Imunisasi -->
-                        <div class="hero-showcase-item mb-3">
-                            <div class="hero-showcase-icon icon-emerald">
-                                <i class="fa-solid fa-shield-virus"></i>
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="showcase-halo-wrap">
+                        <div class="hero-showcase-box">
+                            <div class="hero-showcase-item mb-3">
+                                <div class="hero-showcase-icon icon-emerald"><i class="fa-solid fa-shield-virus"></i></div>
+                                <div>
+                                    <h6 class="hero-showcase-title">Imunisasi &amp; Vitamin A</h6>
+                                    <p class="hero-showcase-desc">Jadwal vaksin dasar lengkap &amp; pengingat rutin warga</p>
+                                </div>
                             </div>
-                            <div>
-                                <h6 class="hero-showcase-title">Imunisasi Lengkap</h6>
-                                <p class="hero-showcase-desc">Perlindungan dari 14 penyakit berbahaya untuk balita</p>
+                            <div class="hero-showcase-item mb-3">
+                                <div class="hero-showcase-icon icon-blue"><i class="fa-solid fa-weight-scale"></i></div>
+                                <div>
+                                    <h6 class="hero-showcase-title">Radar Deteksi Stunting</h6>
+                                    <p class="hero-showcase-desc">Antropometri Z-Score otomatis standar WHO &amp; Kemenkes RI</p>
+                                </div>
                             </div>
-                        </div>
-
-                        <!-- Item 2: Deteksi Stunting -->
-                        <div class="hero-showcase-item mb-3">
-                            <div class="hero-showcase-icon icon-blue">
-                                <i class="fa-solid fa-weight-scale"></i>
-                            </div>
-                            <div>
-                                <h6 class="hero-showcase-title">Deteksi Dini Stunting</h6>
-                                <p class="hero-showcase-desc">Standar baku antropometri Z-score WHO & Kemenkes RI</p>
-                            </div>
-                        </div>
-
-                        <!-- Item 3: Ibu Hamil & Lansia -->
-                        <div class="hero-showcase-item">
-                            <div class="hero-showcase-icon icon-rose">
-                                <i class="fa-solid fa-person-cane"></i>
-                            </div>
-                            <div>
-                                <h6 class="hero-showcase-title">Ibu Hamil & Posyandu Lansia</h6>
-                                <p class="hero-showcase-desc">Pantau kesehatan ibu hamil, tensi darah, gula & kolesterol lansia</p>
+                            <div class="hero-showcase-item">
+                                <div class="hero-showcase-icon icon-rose"><i class="fa-solid fa-person-cane"></i></div>
+                                <div>
+                                    <h6 class="hero-showcase-title">Ibu Hamil &amp; Posyandu Lansia</h6>
+                                    <p class="hero-showcase-desc">Pantau kehamilan ANC, tensi, gula darah &amp; kolesterol</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Smooth Organic Bottom Wave -->
+        <svg class="hero-bottom-wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+            <path d="M0,45 C240,95 480,0 740,42 C1000,84 1240,18 1440,52 L1440,90 L0,90 Z" fill="#fff7fb"/>
+        </svg>
     </header>
 
-    <!-- Floating Statistics Card -->
+    <!-- Sculptural Floating Stats Strip -->
     <div class="container">
-        <div class="floating-stat-card p-4 p-md-5">
-            <div class="row g-4 text-center justify-content-center">
+        <div class="floating-stat-strip" data-aos="fade-up">
+            <div class="row g-3 text-center justify-content-center">
                 <div class="col-6 col-md-3">
-                    <div class="fs-1 fw-bold text-pink mb-1"><?= $totalBalita ?></div>
-                    <div class="text-muted fw-medium small">Balita Terpantau</div>
+                    <div class="stat-pill-orb" style="background:#fdf2f8;color:#db2777;"><i class="fa-solid fa-baby"></i></div>
+                    <div class="fs-2 fw-extrabold text-dark lh-1 mb-1"><?= $totalBalita ?></div>
+                    <div class="text-muted fw-semibold small">Balita Terpantau</div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="fs-1 fw-bold text-danger mb-1"><?= $totalBumil ?></div>
-                    <div class="text-muted fw-medium small">Ibu Hamil Terlayani</div>
+                    <div class="stat-pill-orb" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-person-pregnant"></i></div>
+                    <div class="fs-2 fw-extrabold text-dark lh-1 mb-1"><?= $totalBumil ?></div>
+                    <div class="text-muted fw-semibold small">Ibu Hamil Aktif</div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="fs-1 fw-bold mb-1" style="color:#9333ea;"><?= $totalLansia ?></div>
-                    <div class="text-muted fw-medium small">Lansia Terdaftar</div>
+                    <div class="stat-pill-orb" style="background:#faf5ff;color:#9333ea;"><i class="fa-solid fa-person-cane"></i></div>
+                    <div class="fs-2 fw-extrabold text-dark lh-1 mb-1"><?= $totalLansia ?></div>
+                    <div class="text-muted fw-semibold small">Lansia Terdaftar</div>
                 </div>
                 <div class="col-6 col-md-3">
-                    <div class="fs-1 fw-bold text-primary mb-1"><?= $totalVaksin ?></div>
-                    <div class="text-muted fw-medium small">Dosis Imunisasi</div>
+                    <div class="stat-pill-orb" style="background:#f0f9ff;color:#0284c7;"><i class="fa-solid fa-syringe"></i></div>
+                    <div class="fs-2 fw-extrabold text-dark lh-1 mb-1"><?= $totalVaksin ?></div>
+                    <div class="text-muted fw-semibold small">Dosis Imunisasi</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Interactive Section: Kalkulator Cek Stunting Mandiri Warga -->
+    <!-- Interactive Kalkulator Stunting Mandiri -->
     <section class="py-5 mt-4" id="skrining">
         <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
-                    <i class="bi bi-calculator me-1"></i> Fitur Interaktif Warga
+            <div class="text-center mb-4" data-aos="fade-up">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3.5 py-2 rounded-pill fw-bold mb-2">
+                    <i class="bi bi-sparkles me-1"></i> Fitur Interaktif Warga
                 </span>
-                <h2 class="fw-bold text-dark mb-2">Skrining Mandiri Pertumbuhan & Stunting Anak</h2>
-                <p class="text-muted mx-auto" style="max-width: 620px;">
-                    Ayah dan Ibu dapat memeriksa status gizi anak secara mandiri berdasarkan usia, berat badan, dan tinggi badan sesuai standar resmi Kemenkes RI.
+                <h2 class="fw-extrabold text-dark mb-2">Skrining Mandiri Pertumbuhan &amp; Stunting</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Periksa status gizi anak secara instan berdasarkan usia, berat badan, dan tinggi badan sesuai standar baku Kemenkes RI.
                 </p>
             </div>
 
-            <div class="row justify-content-center">
+            <div class="row justify-content-center" data-aos="fade-up">
                 <div class="col-lg-10">
                     <div class="card-form-wrapper">
                         <div class="form-section-header mb-4">
-                            <div class="form-section-icon">
-                                <i class="fa-solid fa-child-reaching"></i>
-                            </div>
+                            <div class="form-section-icon"><i class="fa-solid fa-child-reaching"></i></div>
                             <div>
-                                <h5 class="form-section-title">Input Data Antropometri Balita</h5>
-                                <p class="form-section-desc">Masukkan data pengukuran terbaru sesuai Buku KIA untuk estimasi cepat Z-Score.</p>
+                                <h5 class="form-section-title">Kalkulator Antropometri Balita</h5>
+                                <p class="form-section-desc">Masukkan data pengukuran terbaru sesuai Buku KIA untuk analisis cepat.</p>
                             </div>
                         </div>
 
                         <div class="row g-3">
                             <div class="col-md-3 col-sm-6">
-                                <label class="form-label">
-                                    <span class="form-label-title"><i class="fa-solid fa-venus-mars text-muted"></i> Jenis Kelamin</span>
-                                </label>
+                                <label class="form-label"><span class="form-label-title"><i class="fa-solid fa-venus-mars text-pink"></i> Jenis Kelamin</span></label>
                                 <div class="input-icon-group">
                                     <i class="bi bi-gender-ambiguous field-icon"></i>
                                     <select id="calc_jk" class="form-select">
@@ -408,7 +423,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                             </div>
                             <div class="col-md-3 col-sm-6">
                                 <label class="form-label">
-                                    <span class="form-label-title"><i class="fa-solid fa-clock-rotate-left text-muted"></i> Usia Anak</span>
+                                    <span class="form-label-title"><i class="fa-solid fa-clock-rotate-left text-pink"></i> Usia Anak</span>
                                     <span class="badge-required">Wajib</span>
                                 </label>
                                 <div class="input-group">
@@ -418,7 +433,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                             </div>
                             <div class="col-md-3 col-sm-6">
                                 <label class="form-label">
-                                    <span class="form-label-title"><i class="fa-solid fa-weight-scale text-muted"></i> Berat Badan</span>
+                                    <span class="form-label-title"><i class="fa-solid fa-weight-scale text-pink"></i> Berat Badan</span>
                                     <span class="badge-required">Wajib</span>
                                 </label>
                                 <div class="input-group">
@@ -428,7 +443,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                             </div>
                             <div class="col-md-3 col-sm-6">
                                 <label class="form-label">
-                                    <span class="form-label-title"><i class="fa-solid fa-arrows-up-down text-muted"></i> Tinggi Badan</span>
+                                    <span class="form-label-title"><i class="fa-solid fa-arrows-up-down text-pink"></i> Tinggi Badan</span>
                                     <span class="badge-required">Wajib</span>
                                 </label>
                                 <div class="input-group">
@@ -437,13 +452,12 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                                 </div>
                             </div>
                             <div class="col-12 text-center mt-4">
-                                <button type="button" class="btn btn-gradient-success btn-shine px-5 py-3 fs-6" onclick="hitungKalkulatorPublik()">
-                                    <i class="bi bi-heart-pulse-fill me-2"></i> Analisis Status Gizi Sekarang
+                                <button type="button" class="btn btn-gradient-pink btn-shine rounded-pill px-5 py-3 fs-6" onclick="hitungKalkulatorPublik()">
+                                    <i class="bi bi-heart-pulse-fill me-1"></i> Analisis Status Gizi Sekarang
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Hasil Skrining Publik -->
                         <div id="hasilKalkulatorPublik" class="mt-4" style="display: none;"></div>
                     </div>
                 </div>
@@ -451,93 +465,97 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
         </div>
     </section>
 
-    <!-- Layanan Utama Posyandu -->
-    <section class="py-5 bg-white" id="layanan">
+    <!-- ASYMMETRIC BENTO-GRID LAYANAN POSYANDU -->
+    <section class="py-5" id="layanan">
         <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
-                    <i class="bi bi-grid-fill me-1"></i> Layanan Kami
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3.5 py-2 rounded-pill fw-bold mb-2">
+                    <i class="bi bi-grid-1x2-fill me-1"></i> Layanan Terpadu
                 </span>
-                <h2 class="fw-bold text-dark mb-2">Layanan <?= htmlspecialchars($cfgNamaPosyandu) ?></h2>
-                <p class="text-muted">Pelayanan kesehatan preventif dan promotif terbaik bagi seluruh keluarga.</p>
+                <h2 class="fw-extrabold text-dark mb-2">Layanan <?= htmlspecialchars($cfgNamaPosyandu) ?></h2>
+                <p class="text-muted">Pelayanan kesehatan preventif lintas generasi dari bayi hingga lansia.</p>
             </div>
 
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #ecfdf5; color: #10b981;">
-                            <i class="fa-solid fa-baby"></i>
+                <!-- Featured Wide Bento Card -->
+                <div class="col-lg-7" data-aos="fade-up">
+                    <div class="bento-service-featured d-flex flex-column justify-content-between">
+                        <div class="position-relative" style="z-index:2;">
+                            <div class="service-orb" style="background:rgba(255,255,255,0.2);color:#ffffff;">
+                                <i class="fa-solid fa-baby"></i>
+                            </div>
+                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1 mb-2 small">LAYANAN UNGGULAN</span>
+                            <h4 class="fw-extrabold text-white mb-2">Penimbangan, Antropometri &amp; Radar Stunting</h4>
+                            <p class="text-white text-opacity-90 mb-0" style="max-width:500px;">
+                                Pengukuran berkala berat badan, tinggi badan, lingkar kepala, dan LiLA dengan deteksi dini stunting otomatis serta grafik KMS digital terintegrasi.
+                            </p>
                         </div>
-                        <h5 class="fw-bold text-dark mb-2">Penimbangan & Antropometri</h5>
-                        <p class="text-muted small mb-0">Pengukuran berkala berat badan, tinggi badan, lingkar kepala, dan lingkar lengan untuk memantau grafik KMS anak.</p>
+                        <div class="d-flex flex-wrap gap-2 mt-4 position-relative" style="z-index:2;">
+                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5">Standar WHO</span>
+                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5">KMS Digital</span>
+                            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-1.5">PMT Pemulihan</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #f0f9ff; color: #0284c7;">
-                            <i class="fa-solid fa-syringe"></i>
+                <!-- Lavender Bento Card: Posyandu Lansia -->
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="80">
+                    <div class="bento-service-soft bento-service-lavender d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="service-orb" style="background:#f3e8ff;color:#9333ea;">
+                                <i class="fa-solid fa-person-cane"></i>
+                            </div>
+                            <h5 class="fw-extrabold text-dark mb-2">Posyandu Lansia Terpadu</h5>
+                            <p class="text-muted small mb-0">
+                                Pemeriksaan tekanan darah (hipertensi), gula darah sewaktu, kolesterol, asam urat, indeks massa tubuh, serta konseling kebugaran khusus warga lanjut usia.
+                            </p>
                         </div>
-                        <h5 class="fw-bold text-dark mb-2">Imunisasi Lengkap</h5>
-                        <p class="text-muted small mb-0">Pemberian vaksin dasar lengkap (BCG, Polio, DPT-HB-Hib, PCV, Rotavirus, Campak/MR) serta vaksin lanjutan booster.</p>
+                        <div class="mt-3 pt-3 border-top border-pink-subtle small fw-bold" style="color:#9333ea;">
+                            <i class="bi bi-shield-lock me-1"></i> Dilengkapi Privasi NIK Transparan
+                        </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #fff1f2; color: #f43f5e;">
-                            <i class="fa-solid fa-person-pregnant"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-2">Pemeriksaan Ibu Hamil (ANC)</h5>
-                        <p class="text-muted small mb-0">Skrining kehamilan resiko tinggi, pemeriksaan tekanan darah, tinggi fundus, DJJ, dan pencegahan anemia dengan tablet Fe.</p>
+                <!-- Bottom 3 Sleek Bento Cards -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="bento-service-soft">
+                        <div class="service-orb" style="background:#fff1f2;color:#e11d48;"><i class="fa-solid fa-person-pregnant"></i></div>
+                        <h5 class="fw-bold text-dark mb-2">Antenatal Care (ANC)</h5>
+                        <p class="text-muted small mb-0">Skrining kehamilan risiko tinggi, pemeriksaan tekanan darah, tinggi fundus, DJJ, dan suplementasi tablet tambah darah (Fe).</p>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #fffbeb; color: #f59e0b;">
-                            <i class="fa-solid fa-capsules"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-2">Vitamin A & Obat Cacing</h5>
-                        <p class="text-muted small mb-0">Pemberian rutin Kapsul Vitamin A setiap bulan Februari & Agustus, serta obat cacing gratis untuk daya tahan tubuh anak.</p>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="60">
+                    <div class="bento-service-soft">
+                        <div class="service-orb" style="background:#f0f9ff;color:#0284c7;"><i class="fa-solid fa-syringe"></i></div>
+                        <h5 class="fw-bold text-dark mb-2">Imunisasi Dasar Lengkap</h5>
+                        <p class="text-muted small mb-0">Pemberian vaksin BCG, Polio, DPT-HB-Hib, PCV, Rotavirus, Campak/MR beserta jadwal pengingat dosis lanjutan.</p>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #f5f3ff; color: #8b5cf6;">
-                            <i class="fa-solid fa-bowl-food"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-2">Pemberian PMT Pemulihan</h5>
-                        <p class="text-muted small mb-0">Penyaluran Makanan Tambahan padat gizi kaya protein hewani (telur, ikan lokal, susu) bagi balita berisiko stunting.</p>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="feature-box">
-                        <div class="feature-icon-wrapper" style="background: #fdf2f8; color: #db2777;">
-                            <i class="fa-solid fa-person-cane"></i>
-                        </div>
-                        <h5 class="fw-bold text-dark mb-2">Posyandu Lansia Terpadu</h5>
-                        <p class="text-muted small mb-0">Pemeriksaan tekanan darah, gula darah, kolesterol, asam urat, serta konseling kebugaran bagi warga lanjut usia.</p>
+                <div class="col-md-12 col-lg-4" data-aos="fade-up" data-aos-delay="120">
+                    <div class="bento-service-soft">
+                        <div class="service-orb" style="background:#fffbeb;color:#d97706;"><i class="fa-solid fa-bowl-food"></i></div>
+                        <h5 class="fw-bold text-dark mb-2">Vitamin A, PMT &amp; Konseling</h5>
+                        <p class="text-muted small mb-0">Pemberian Vitamin A rutin, obat cacing, makanan tambahan padat protein hewani, serta kelas konseling gizi bersama Bidan Desa.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Jadwal Posyandu Bulan Ini -->
-    <section class="py-5" id="jadwal" style="background-color: #fff5f9;">
+    <!-- Jadwal Posyandu -->
+    <section class="py-5" id="jadwal">
         <div class="container">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
                 <div>
-                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
-                        <i class="bi bi-calendar3 me-1"></i> Agenda Warga
+                    <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill fw-bold mb-2">
+                        <i class="bi bi-calendar-heart me-1"></i> Agenda Warga
                     </span>
-                    <h2 class="fw-bold text-dark mb-0">Jadwal Pelayanan Posyandu Terdekat</h2>
+                    <h2 class="fw-extrabold text-dark mb-0">Jadwal Pelayanan Terdekat</h2>
                 </div>
-                <div class="text-muted small">
-                    <i class="bi bi-info-circle me-1 text-primary"></i> Harap membawa Buku KIA saat berkunjung.
+                <div class="badge bg-white text-muted border border-pink-subtle rounded-pill px-3.5 py-2 shadow-sm">
+                    <i class="bi bi-info-circle me-1 text-pink"></i> Harap membawa Buku KIA / KTP saat berkunjung
                 </div>
             </div>
 
@@ -545,150 +563,139 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                 <?php if (empty($kegiatanList)): ?>
                     <div class="col-12">
                         <div class="card-modern p-5 text-center">
-                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:64px;height:64px;background:#fdf2f8;color:#db2777;font-size:1.75rem;">
-                                <i class="bi bi-calendar-event"></i>
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:66px;height:66px;background:#fdf2f8;color:#db2777;font-size:1.75rem;">
+                                <i class="bi bi-calendar-heart"></i>
                             </div>
                             <h5 class="fw-bold text-dark mb-1">Belum Ada Jadwal Kegiatan Posyandu</h5>
-                            <p class="text-muted small mb-0">Jadwal pelayanan posyandu terbaru akan segera diumumkan oleh Kader <?= htmlspecialchars($cfgNamaPosyandu) ?>.</p>
+                            <p class="text-muted small mb-0">Jadwal pelayanan terbaru akan segera diumumkan oleh Kader <?= htmlspecialchars($cfgNamaPosyandu) ?>.</p>
                         </div>
                     </div>
                 <?php else: ?>
-                <?php foreach ($kegiatanList as $keg): ?>
-                    <div class="col-md-4">
-                        <div class="card-modern h-100 p-4 border-top border-4 border-success">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <span class="badge bg-success-subtle text-success px-2.5 py-1 rounded-pill fw-bold">
-                                    <i class="bi bi-clock me-1"></i> <?= substr($keg['waktu_mulai'], 0, 5) ?> - <?= substr($keg['waktu_selesai'], 0, 5) ?> WIB
-                                </span>
-                                <?= badge_status_kegiatan($keg['status_kegiatan']) ?>
-                            </div>
-                            <h5 class="fw-bold text-dark mt-2 mb-2"><?= htmlspecialchars($keg['nama_kegiatan']) ?></h5>
-                            <div class="small text-muted mb-3"><i class="bi bi-geo-alt-fill text-danger me-1"></i> <?= htmlspecialchars($keg['lokasi']) ?></div>
-                            <div class="p-3 bg-light rounded-3 small text-secondary mb-3">
-                                <?= htmlspecialchars($keg['keterangan'] ?: 'Pelayanan rutin bagi balita dan ibu hamil.') ?>
-                            </div>
-                            <div class="border-top pt-3 small text-muted d-flex justify-content-between align-items-center">
-                                <span><i class="bi bi-calendar-event me-1 text-success"></i> <strong><?= tgl_indo($keg['tanggal_kegiatan']) ?></strong></span>
-                                <span class="fw-medium text-dark"><i class="bi bi-person-badge me-1"></i> <?= htmlspecialchars($keg['nama_petugas']) ?></span>
+                    <?php foreach ($kegiatanList as $keg): ?>
+                        <div class="col-md-4">
+                            <div class="card-modern h-100 p-4">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                    <span class="badge bg-pink-subtle text-pink px-3 py-1.5 rounded-pill fw-bold">
+                                        <i class="bi bi-clock me-1"></i> <?= substr($keg['waktu_mulai'], 0, 5) ?> - <?= substr($keg['waktu_selesai'], 0, 5) ?> WIB
+                                    </span>
+                                    <?= badge_status_kegiatan($keg['status_kegiatan']) ?>
+                                </div>
+                                <h5 class="fw-bold text-dark mb-2"><?= htmlspecialchars($keg['nama_kegiatan']) ?></h5>
+                                <div class="small text-muted mb-3"><i class="bi bi-geo-alt-fill text-pink me-1"></i> <?= htmlspecialchars($keg['lokasi']) ?></div>
+                                <div class="p-3 rounded-4 small text-secondary mb-3" style="background:#fff8fc;border:1px solid #fce7f3;">
+                                    <?= htmlspecialchars($keg['keterangan'] ?: 'Pelayanan rutin bagi balita, ibu hamil, dan lansia.') ?>
+                                </div>
+                                <div class="border-top border-pink-subtle pt-3 small text-muted d-flex justify-content-between align-items-center">
+                                    <span><i class="bi bi-calendar-event me-1 text-pink"></i> <strong><?= tgl_indo($keg['tanggal_kegiatan']) ?></strong></span>
+                                    <span class="fw-semibold text-dark"><i class="bi bi-person-badge me-1"></i> <?= htmlspecialchars($keg['nama_petugas']) ?></span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
         </div>
     </section>
 
-    <!-- Edukasi Kesehatan & Tips Gizi -->
-    <section class="py-5 bg-white" id="edukasi">
+    <!-- Edukasi Keluarga -->
+    <section class="py-5" id="edukasi">
         <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-3 py-1.5 rounded-pill fw-semibold mb-2">
+            <div class="text-center mb-4">
+                <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-1.5 rounded-pill fw-bold mb-2">
                     <i class="fa-solid fa-heart me-1"></i> Edukasi Keluarga
                 </span>
-                <h2 class="fw-bold text-dark mb-2">Informasi & Tips Gizi Cegah Stunting</h2>
-                <p class="text-muted">Pedoman penting bagi orang tua demi tumbuh kembang optimal anak.</p>
+                <h2 class="fw-extrabold text-dark mb-2">Tips Gizi &amp; Kesehatan Keluarga</h2>
             </div>
 
             <div class="row g-4">
                 <div class="col-md-4">
-                    <div class="card-modern h-100 p-4">
-                        <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill mb-3" style="width: fit-content;">1000 HPK</span>
-                        <h5 class="fw-bold text-dark mb-2">Pentingnya 1000 Hari Pertama Kehidupan</h5>
-                        <p class="text-muted small">Periode emas sejak janin dalam kandungan hingga anak berusia 2 tahun merupakan penentu 80% perkembangan otak dan ketahanan fisik seumur hidup.</p>
+                    <div class="bento-service-soft">
+                        <span class="badge bg-pink-subtle text-pink px-3 py-1 rounded-pill mb-3 fw-bold">1000 HPK</span>
+                        <h5 class="fw-bold text-dark mb-2">Periode Emas 1000 Hari Pertama</h5>
+                        <p class="text-muted small mb-0">Masa sejak dalam kandungan hingga usia 2 tahun menentukan 80% perkembangan otak dan daya tahan tubuh anak di masa depan.</p>
                     </div>
                 </div>
-
                 <div class="col-md-4">
-                    <div class="card-modern h-100 p-4">
-                        <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill mb-3" style="width: fit-content;">MPASI Seimbang</span>
+                    <div class="bento-service-soft">
+                        <span class="badge bg-success-subtle text-success px-3 py-1 rounded-pill mb-3 fw-bold">MPASI Seimbang</span>
                         <h5 class="fw-bold text-dark mb-2">Protein Hewani Setiap Hari</h5>
-                        <p class="text-muted small">Berikan minimal satu jenis protein hewani (telur, hati ayam, ikan kembung, daging) pada setiap porsi makan anak untuk mempercepat kenaikan tinggi badan.</p>
+                        <p class="text-muted small mb-0">Telur, ikan lokal, hati ayam, dan susu pada menu harian anak sangat efektif mempercepat pertumbuhan tinggi badan dan mencegah stunting.</p>
                     </div>
                 </div>
-
                 <div class="col-md-4">
-                    <div class="card-modern h-100 p-4">
-                        <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-1 rounded-pill mb-3" style="width: fit-content;">Sanitasi & Air Bersih</span>
-                        <h5 class="fw-bold text-dark mb-2">Kebersihan Lingkungan & Cuci Tangan</h5>
-                        <p class="text-muted small">Infeksi berulang seperti diare dan cacingan dapat menghambat penyerapan nutrisi makanan. Selalu cuci tangan pakai sabun sebelum menyiapkan makanan anak.</p>
+                    <div class="bento-service-soft">
+                        <span class="badge rounded-pill px-3 py-1 mb-3 fw-bold" style="background:#f3e8ff;color:#9333ea;">Lansia Sehat</span>
+                        <h5 class="fw-bold text-dark mb-2">Cek Tensi &amp; Gula Rutin</h5>
+                        <p class="text-muted small mb-0">Kontrol tekanan darah, kadar gula, serta aktivitas fisik ringan setiap bulan membantu menjaga kebugaran dan kemandirian warga lansia.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer Modern -->
-    <footer class="bg-dark text-white pt-5 pb-4">
-        <div class="container">
+    <!-- Organic Plum-Rose Wave Footer -->
+    <footer class="portal-footer">
+        <svg class="footer-top-wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path d="M0,0 L1440,0 L1440,25 C1160,65 820,-5 480,35 C240,60 90,25 0,15 Z" fill="#fff7fb"/>
+        </svg>
+        <div class="container pt-4 pb-4">
             <div class="row g-4 mb-4">
                 <div class="col-lg-5">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="brand-icon-wrapper" style="width: 42px; height: 42px;">
+                        <div class="brand-icon-wrapper" style="width:42px;height:42px;">
                             <i class="fa-solid fa-heart-pulse"></i>
                         </div>
                         <h5 class="fw-bold text-white mb-0"><?= htmlspecialchars(strtoupper($cfgNamaPosyandu)) ?></h5>
                     </div>
-                    <p class="text-secondary small" style="max-width: 420px;">
-                        Pelayanan kesehatan berbasis masyarakat terintegrasi digital untuk mempermudah pencatatan, pemantauan stunting balita, dan layanan ibu hamil secara transparan dan akuntabel.
+                    <p class="small mb-0" style="color:rgba(248,231,242,0.75);max-width:420px;">
+                        Pelayanan kesehatan berbasis masyarakat terintegrasi digital untuk pemantauan balita, ibu hamil, dan lansia secara modern dan akuntabel.
                     </p>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h6 class="fw-bold text-white mb-3">Tautan Cepat</h6>
-                    <ul class="list-unstyled small text-secondary d-flex flex-column gap-2">
-                        <li><a href="#beranda" class="text-secondary text-decoration-none hover-white">Beranda Utama</a></li>
-                        <li><a href="#skrining" class="text-secondary text-decoration-none hover-white">Skrining Stunting Mandiri</a></li>
-                        <li><a href="#layanan" class="text-secondary text-decoration-none hover-white">Daftar Pelayanan</a></li>
-                        <li><a href="#jadwal" class="text-secondary text-decoration-none hover-white">Jadwal Posyandu</a></li>
-                        <li><a href="<?= base_url('auth/login.php') ?>" class="text-pink text-decoration-none fw-bold">Login Sistem Kader</a></li>
+                    <ul class="list-unstyled small d-flex flex-column gap-2">
+                        <li><a href="#beranda" class="text-decoration-none" style="color:rgba(248,231,242,0.78);">Beranda Utama</a></li>
+                        <li><a href="#skrining" class="text-decoration-none" style="color:rgba(248,231,242,0.78);">Skrining Stunting Mandiri</a></li>
+                        <li><a href="#layanan" class="text-decoration-none" style="color:rgba(248,231,242,0.78);">Daftar Pelayanan</a></li>
+                        <li><a href="#jadwal" class="text-decoration-none" style="color:rgba(248,231,242,0.78);">Jadwal Posyandu</a></li>
+                        <li><a href="<?= base_url('auth/login.php') ?>" class="fw-bold text-decoration-none" style="color:#f9a8d4;">Login Sistem Kader &rarr;</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4 col-md-6">
                     <h6 class="fw-bold text-white mb-3">Hubungi Posyandu</h6>
-                    <div class="small text-secondary mb-2"><i class="bi bi-geo-alt-fill text-pink me-2"></i> <?= htmlspecialchars($cfgAlamat) ?></div>
-                    <div class="small text-secondary mb-2"><i class="bi bi-whatsapp text-pink me-2"></i> WhatsApp Bidan: <?= htmlspecialchars($cfgNoWa) ?></div>
-                    <div class="small text-secondary"><i class="bi bi-clock-fill text-pink me-2"></i> Pelayanan: <?= htmlspecialchars($cfgJadwalRutin) ?></div>
+                    <div class="small mb-2" style="color:rgba(248,231,242,0.8);"><i class="bi bi-geo-alt-fill me-2" style="color:#f472b6;"></i> <?= htmlspecialchars($cfgAlamat) ?></div>
+                    <div class="small mb-2" style="color:rgba(248,231,242,0.8);"><i class="bi bi-whatsapp me-2" style="color:#f472b6;"></i> WhatsApp Bidan: <?= htmlspecialchars($cfgNoWa) ?></div>
+                    <div class="small" style="color:rgba(248,231,242,0.8);"><i class="bi bi-clock-fill me-2" style="color:#f472b6;"></i> Pelayanan: <?= htmlspecialchars($cfgJadwalRutin) ?></div>
                 </div>
             </div>
-
-            <div class="border-top border-secondary pt-3 text-center small text-secondary">
-                &copy; <?= date('Y') ?> <strong><?= htmlspecialchars($cfgNamaPosyandu) ?></strong>. Sistem Informasi Posyandu Digital.
+            <div class="border-top pt-3 text-center small" style="border-color:rgba(255,255,255,0.14) !important; color:rgba(248,231,242,0.65);">
+                &copy; <?= date('Y') ?> <strong class="text-white"><?= htmlspecialchars($cfgNamaPosyandu) ?></strong>. Sistem Informasi Posyandu Digital.
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- AOS Animate On Scroll -->
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <!-- Ultra-Modern 2026 Glass Toast & Dialog Plugin -->
-    <script src="<?= base_url('assets/js/modern-ui.js?v=6.0') ?>"></script>
+    <script src="<?= base_url('assets/js/modern-ui.js?v=7.0') ?>"></script>
 
-    <!-- Script Kalkulator Cek Stunting Mandiri -->
     <script>
         if (typeof AOS !== 'undefined') {
             AOS.init({ duration: 650, once: true, easing: 'ease-out-cubic' });
         }
 
-        // Auto-tutup menu navbar HP/Tablet saat salah satu link diklik
         document.querySelectorAll('#navbarPortal .nav-link').forEach(function (link) {
             link.addEventListener('click', function () {
                 const navCollapse = document.getElementById('navbarPortal');
                 if (navCollapse && navCollapse.classList.contains('show')) {
-                    const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
-                    bsCollapse.hide();
+                    bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
                 }
             });
         });
 
-        // Hapus highlight error saat user mulai mengetik
         ['calc_usia', 'calc_bb', 'calc_tb'].forEach(function (id) {
             const el = document.getElementById(id);
-            if (el) {
-                el.addEventListener('input', function () {
-                    this.classList.remove('input-invalid-glow');
-                });
-            }
+            if (el) el.addEventListener('input', function () { this.classList.remove('input-invalid-glow'); });
         });
 
         function hitungKalkulatorPublik() {
@@ -705,7 +712,6 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             const tb = parseFloat(tbRaw);
             const resultBox = document.getElementById('hasilKalkulatorPublik');
 
-            // Cek kolom yang belum valid & beri animasi shake + glow modern
             const invalidFields = [];
             [usiaEl, bbEl, tbEl].forEach(el => el.classList.remove('input-invalid-glow'));
 
@@ -714,81 +720,45 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             if (tbRaw === '' || isNaN(tb) || tb <= 0) invalidFields.push({ el: tbEl, label: 'Tinggi Badan (cm)' });
 
             if (invalidFields.length > 0) {
-                invalidFields.forEach(item => {
-                    void item.el.offsetWidth; // trigger reflow agar animasi shake selalu main
-                    item.el.classList.add('input-invalid-glow');
-                });
+                invalidFields.forEach(item => { void item.el.offsetWidth; item.el.classList.add('input-invalid-glow'); });
                 invalidFields[0].el.focus();
-
-                const listText = invalidFields.map(i => `<strong>${i.label}</strong>`).join(', ');
                 ModernUI.toast({
                     type: 'warning',
                     title: 'Data Belum Lengkap',
-                    message: `Harap lengkapi ${listText} terlebih dahulu untuk menganalisis status gizi.`,
+                    message: 'Harap lengkapi ' + invalidFields.map(i => `<strong>${i.label}</strong>`).join(', ') + ' terlebih dahulu.',
                     duration: 4200
                 });
                 return;
             }
 
-            // Standar WHO / Kemenkes RI
             let tbStandar, bbStandar;
-            if (usia <= 6) {
-                tbStandar = 50 + (usia * 2.8);
-                bbStandar = 3.3 + (usia * 0.75);
-            } else if (usia <= 12) {
-                tbStandar = 67 + ((usia - 6) * 1.5);
-                bbStandar = 7.8 + ((usia - 6) * 0.3);
-            } else if (usia <= 24) {
-                tbStandar = 76 + ((usia - 12) * 1.0);
-                bbStandar = 9.6 + ((usia - 12) * 0.22);
-            } else {
-                tbStandar = 88 + ((usia - 24) * 0.65);
-                bbStandar = 12.2 + ((usia - 24) * 0.17);
-            }
+            if (usia <= 6)       { tbStandar = 50 + (usia * 2.8);         bbStandar = 3.3 + (usia * 0.75); }
+            else if (usia <= 12) { tbStandar = 67 + ((usia - 6) * 1.5);   bbStandar = 7.8 + ((usia - 6) * 0.3); }
+            else if (usia <= 24) { tbStandar = 76 + ((usia - 12) * 1.0);  bbStandar = 9.6 + ((usia - 12) * 0.22); }
+            else                 { tbStandar = 88 + ((usia - 24) * 0.65); bbStandar = 12.2 + ((usia - 24) * 0.17); }
 
-            if (jk === 'P') {
-                tbStandar -= 1.0;
-                bbStandar -= 0.5;
-            }
-
+            if (jk === 'P') { tbStandar -= 1.0; bbStandar -= 0.5; }
             const sdTb = (usia <= 12) ? 3.0 : 4.0;
             const sdBb = (usia <= 12) ? 1.0 : 1.5;
-
             const deviasiTb = (tb - tbStandar) / sdTb;
             const deviasiBb = (bb - bbStandar) / sdBb;
 
-            let status = 'Gizi Baik (Normal)';
-            let accentBg = '#ecfdf5';
-            let accentBorder = '#a7f3d0';
-            let accentText = '#059669';
-            let icon = 'bi-shield-check';
-            let toastType = 'success';
-            let penjelasan = 'Selamat! Tinggi dan berat badan ananda sesuai dengan rentang kurva pertumbuhan normal standar Kemenkes RI. Lanjutkan pola makan gizi seimbang dan imunisasi.';
+            let status = 'Gizi Baik (Normal)', accentBg = '#ecfdf5', accentBorder = '#a7f3d0', accentText = '#059669',
+                icon = 'bi-shield-check', toastType = 'success', meterPct = 86, meterGrad = 'linear-gradient(90deg,#10b981,#34d399)',
+                penjelasan = 'Selamat! Tinggi dan berat badan ananda sesuai kurva pertumbuhan normal standar Kemenkes RI. Lanjutkan gizi seimbang dan imunisasi rutin.';
 
             if (deviasiTb < -2.0) {
-                status = 'Perhatian: Berisiko Stunting';
-                accentBg = '#fff1f2';
-                accentBorder = '#fecdd3';
-                accentText = '#e11d48';
-                icon = 'bi-exclamation-triangle-fill';
-                toastType = 'danger';
-                penjelasan = `Tinggi badan ananda (${tb} cm) berada di bawah ambang batas median normal untuk usia ${usia} bulan. Disarankan untuk segera berkonsultasi ke Posyandu Desa Sanglar atau Puskesmas guna mendapatkan pendampingan PMT tinggi protein hewani (telur, susu, ikan).`;
+                status = 'Perhatian: Berisiko Stunting'; accentBg = '#fff1f2'; accentBorder = '#fecdd3'; accentText = '#e11d48';
+                icon = 'bi-exclamation-triangle-fill'; toastType = 'danger'; meterPct = 28; meterGrad = 'linear-gradient(90deg,#f43f5e,#e11d48)';
+                penjelasan = `Tinggi badan ananda (${tb} cm) berada di bawah ambang median normal untuk usia ${usia} bulan. Disarankan segera konsultasi ke Posyandu atau Puskesmas untuk pendampingan PMT tinggi protein hewani.`;
             } else if (deviasiBb < -2.0) {
-                status = 'Perhatian: Gizi Kurang';
-                accentBg = '#fffbeb';
-                accentBorder = '#fde68a';
-                accentText = '#d97706';
-                icon = 'bi-exclamation-circle-fill';
-                toastType = 'warning';
-                penjelasan = `Berat badan ananda (${bb} kg) berada di bawah garis standar normal. Disarankan meningkatkan asupan kalori dan variasi makanan harian anak.`;
+                status = 'Perhatian: Gizi Kurang'; accentBg = '#fffbeb'; accentBorder = '#fde68a'; accentText = '#d97706';
+                icon = 'bi-exclamation-circle-fill'; toastType = 'warning'; meterPct = 48; meterGrad = 'linear-gradient(90deg,#f59e0b,#fbbf24)';
+                penjelasan = `Berat badan ananda (${bb} kg) berada di bawah garis standar normal. Disarankan meningkatkan asupan kalori & protein hewani harian.`;
             } else if (deviasiBb > 2.0) {
-                status = 'Gizi Lebih / Berat Berlebih';
-                accentBg = '#f0f9ff';
-                accentBorder = '#bae6fd';
-                accentText = '#0284c7';
-                icon = 'bi-arrow-up-circle-fill';
-                toastType = 'info';
-                penjelasan = 'Berat badan ananda berada di atas kurva median. Seimbangkan asupan nutrisi dan kurangi makanan berpemanis buatan.';
+                status = 'Gizi Lebih / Berat Berlebih'; accentBg = '#faf5ff'; accentBorder = '#e9d5ff'; accentText = '#9333ea';
+                icon = 'bi-arrow-up-circle-fill'; toastType = 'info'; meterPct = 94; meterGrad = 'linear-gradient(90deg,#a855f7,#ec4899)';
+                penjelasan = 'Berat badan ananda berada di atas kurva median. Seimbangkan asupan nutrisi dan kurangi minuman/makanan berpemanis.';
             }
 
             resultBox.style.display = 'block';
@@ -801,30 +771,24 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                         <div class="flex-grow-1">
                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
                                 <h5 class="fw-bold mb-0" style="color:${accentText};">${status}</h5>
-                                <span class="badge rounded-pill px-3 py-1" style="background:#ffffff;color:${accentText};border:1px solid ${accentBorder};">Usia ${usia} Bulan</span>
+                                <span class="badge bg-white text-dark border rounded-pill px-3 py-1">Usia ${usia} Bln &bull; ${bb} kg &bull; ${tb} cm</span>
                             </div>
-                            <p class="mb-3 text-dark small" style="line-height:1.6;">${penjelasan}</p>
-                            <div class="d-flex flex-wrap gap-2">
-                                <span class="badge bg-white text-dark border px-3 py-2 rounded-3 fw-medium">
-                                    <i class="fa-solid fa-arrows-up-down text-primary me-1"></i> Tinggi Ideal: <strong>~${tbStandar.toFixed(1)} cm</strong>
-                                </span>
-                                <span class="badge bg-white text-dark border px-3 py-2 rounded-3 fw-medium">
-                                    <i class="fa-solid fa-weight-scale text-success me-1"></i> Berat Ideal: <strong>~${bbStandar.toFixed(1)} kg</strong>
-                                </span>
+                            <div class="my-2.5" style="height:9px;background:rgba(255,255,255,0.85);border-radius:999px;overflow:hidden;">
+                                <div style="width:${meterPct}%;height:100%;background:${meterGrad};border-radius:999px;transition:width 0.7s ease;"></div>
                             </div>
+                            <p class="mb-0 small text-dark">${penjelasan}</p>
                         </div>
                     </div>
                 </div>
             `;
 
-            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
             ModernUI.toast({
                 type: toastType,
-                title: 'Analisis Selesai',
-                message: `Status gizi balita: <strong>${status}</strong>`,
-                duration: 3600
+                title: 'Hasil Skrining Selesai',
+                message: `Status pertumbuhan ananda: <strong>${status}</strong>.`,
+                duration: 4200
             });
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     </script>
 </body>

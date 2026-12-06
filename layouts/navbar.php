@@ -22,12 +22,12 @@
 
         <div class="topbar-actions">
             <!-- Link ke Portal Publik -->
-            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-2 px-md-3 py-1.5 d-inline-flex align-items-center" title="Buka Portal Beranda Publik">
-                <i class="bi bi-globe me-md-1"></i> <span class="d-none d-md-inline">Portal Publik</span>
+            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-glass-dark rounded-pill px-2.5 px-md-3 py-1.5 d-inline-flex align-items-center" title="Buka Portal Beranda Publik">
+                <i class="bi bi-globe me-md-1 text-pink"></i> <span class="d-none d-md-inline">Portal Warga</span>
             </a>
 
             <!-- Tanggal Hari Ini -->
-            <div class="d-none d-lg-flex align-items-center text-muted small me-1">
+            <div class="d-none d-lg-flex align-items-center topbar-date-pill">
                 <i class="bi bi-calendar3 me-1.5 text-pink"></i>
                 <?= tgl_indo(date('Y-m-d')) ?>
             </div>
