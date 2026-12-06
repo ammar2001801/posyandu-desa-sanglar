@@ -78,10 +78,10 @@ foreach ($kunjunganData as $row) {
     $chartKunjunganValues[] = (int)$row['total_kunjungan'];
 }
 
-// Fallback jika data kunjungan sedikit
+// Jika belum ada data kunjungan
 if (empty($chartKunjunganLabels)) {
-    $chartKunjunganLabels = ['Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt'];
-    $chartKunjunganValues = [5, 8, 12, 18, 22, 26];
+    $chartKunjunganLabels = ['Belum Ada Data'];
+    $chartKunjunganValues = [0];
 }
 
 // 4. DATA GRAFIK RATA-RATA BERAT BADAN & TINGGI BADAN MENURUT KELOMPOK USIA (Kompatibel MySQL & SQLite)
@@ -494,11 +494,11 @@ document.addEventListener('DOMContentLoaded', function () {
         new Chart(ctxGrowth, {
             type: 'line',
             data: {
-                labels: " . json_encode(!empty($tumbuhLabels) ? $tumbuhLabels : ['0-5 bln', '6-11 bln', '12-17 bln', '18-23 bln', '24-29 bln']) . ",
+                labels: " . json_encode(!empty($tumbuhLabels) ? $tumbuhLabels : ['Belum Ada Data']) . ",
                 datasets: [
                     {
                         label: 'Tinggi Badan Rata-Rata (cm)',
-                        data: " . json_encode(!empty($tumbuhTB) ? $tumbuhTB : [55.2, 68.4, 76.8, 83.5, 88.2]) . ",
+                        data: " . json_encode(!empty($tumbuhTB) ? $tumbuhTB : [0]) . ",
                         borderColor: '#0284c7',
                         backgroundColor: 'rgba(2, 132, 199, 0.1)',
                         borderWidth: 3,
@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
                     {
                         label: 'Berat Badan Rata-Rata (kg)',
-                        data: " . json_encode(!empty($tumbuhBB) ? $tumbuhBB : [4.5, 7.8, 9.6, 11.2, 12.5]) . ",
+                        data: " . json_encode(!empty($tumbuhBB) ? $tumbuhBB : [0]) . ",
                         borderColor: '#10b981',
                         backgroundColor: 'rgba(16, 185, 129, 0.15)',
                         borderWidth: 3,

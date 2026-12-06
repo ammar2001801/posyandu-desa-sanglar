@@ -346,7 +346,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
         <div class="floating-stat-card p-4 p-md-5">
             <div class="row g-4 text-center">
                 <div class="col-6 col-md-3 border-end-md">
-                    <div class="fs-1 fw-bold text-success mb-1"><?= $totalBalita ?>+</div>
+                    <div class="fs-1 fw-bold text-success mb-1"><?= $totalBalita ?></div>
                     <div class="text-muted fw-medium small">Balita Terdaftar & Terpantau</div>
                 </div>
                 <div class="col-6 col-md-3 border-end-md">
@@ -540,6 +540,17 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
             </div>
 
             <div class="row g-4">
+                <?php if (empty($kegiatanList)): ?>
+                    <div class="col-12">
+                        <div class="card-modern p-5 text-center">
+                            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:64px;height:64px;background:#ecfdf5;color:#059669;font-size:1.75rem;">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+                            <h5 class="fw-bold text-dark mb-1">Belum Ada Jadwal Kegiatan Posyandu</h5>
+                            <p class="text-muted small mb-0">Jadwal pelayanan posyandu terbaru akan segera diumumkan oleh Kader <?= htmlspecialchars($cfgNamaPosyandu) ?>.</p>
+                        </div>
+                    </div>
+                <?php else: ?>
                 <?php foreach ($kegiatanList as $keg): ?>
                     <div class="col-md-4">
                         <div class="card-modern h-100 p-4 border-top border-4 border-success">
@@ -561,6 +572,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                         </div>
                     </div>
                 <?php endforeach; ?>
+                <?php endif; ?>
             </div>
         </div>
     </section>
