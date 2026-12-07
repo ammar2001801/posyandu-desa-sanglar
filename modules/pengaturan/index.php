@@ -53,14 +53,14 @@ $dbDriver = strtoupper($db->getAttribute(PDO::ATTR_DRIVER_NAME));
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
             <div>
                 <h3 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-success p-2" style="width:42px;height:42px;background:#ecfdf5;">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-pink p-2" style="width:42px;height:42px;background:#fdf2f8;">
                         <i class="bi bi-sliders"></i>
                     </span>
                     Pengaturan Profil Posyandu
                 </h3>
                 <p class="text-muted mb-0">Atur identitas resmi Posyandu, kop surat laporan PDF/Excel, kontak WhatsApp, serta backup database.</p>
             </div>
-            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill">
+            <span class="badge bg-pink-subtle text-pink border border-pink-subtle px-3 py-2 rounded-pill">
                 <i class="bi bi-database-check me-1"></i> Engine Aktif: <?= htmlspecialchars($dbDriver) ?>
             </span>
         </div>
@@ -243,7 +243,7 @@ $dbDriver = strtoupper($db->getAttribute(PDO::ATTR_DRIVER_NAME));
                     </div>
                     <div>
                         <h5 class="fw-bold text-dark mb-1">Backup Database Posyandu (1-Klik)</h5>
-                        <p class="text-muted small mb-0">Unduh salinan lengkap seluruh data balita, ibu hamil, pemeriksaan, imunisasi, kegiatan, kader, dan pengaturan dalam format <code>.sql</code> untuk arsip keamanan rutin.</p>
+                        <p class="text-muted small mb-0">Unduh salinan lengkap seluruh data balita, ibu hamil, lansia, pemeriksaan, imunisasi, kegiatan, kader, dan pengaturan dalam format <code>.sql</code> untuk arsip keamanan rutin.</p>
                     </div>
                 </div>
                 <form method="POST" action="<?= base_url('modules/pengaturan/backup.php') ?>" class="flex-shrink-0">

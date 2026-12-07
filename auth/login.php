@@ -88,7 +88,7 @@ $namaDesa     = get_setting('nama_desa', 'Desa Sanglar');
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.2') ?>">
     
     <style>
         body.login-aurora-body {

@@ -170,12 +170,12 @@ $queryParams = http_build_query([
         <h3 class="fw-bold text-dark mb-1">Pusat Laporan & Rekapitulasi</h3>
         <p class="text-muted mb-0">Cetak dan unduh laporan resmi Posyandu dalam format PDF atau Excel.</p>
     </div>
-    <div class="d-flex gap-2">
-        <a href="<?= base_url('modules/laporan/cetak.php?' . $queryParams) ?>" target="_blank" class="btn btn-primary-custom shadow-sm">
+    <div class="d-flex flex-wrap gap-2">
+        <a href="<?= base_url('modules/laporan/cetak.php?' . $queryParams) ?>" target="_blank" class="btn btn-primary-custom btn-shine shadow-sm">
             <i class="bi bi-printer me-1"></i> Cetak / Export PDF
         </a>
-        <a href="<?= base_url('modules/laporan/export-excel.php?' . $queryParams) ?>" class="btn btn-outline-success rounded-3">
-            <i class="fa-solid fa-file-excel me-1"></i> Export ke Excel
+        <a href="<?= base_url('modules/laporan/export-excel.php?' . $queryParams) ?>" class="btn btn-glass-dark">
+            <i class="fa-solid fa-file-excel text-success me-1"></i> Export ke Excel
         </a>
     </div>
 </div>

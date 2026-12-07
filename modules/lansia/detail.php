@@ -198,7 +198,7 @@ $waUrlLansia = !empty($lansia['no_telp']) ? wa_link($lansia['no_telp'], $waMsgLa
 
 <!-- Modal Catat Pemeriksaan Lansia -->
 <div class="modal fade" id="modalPeriksaLansia" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
             <div style="height: 4px; background: linear-gradient(90deg, #ec4899 0%, #f472b6 50%, #a855f7 100%);"></div>
             <div class="modal-header border-bottom px-4 py-3">
@@ -244,31 +244,40 @@ $waUrlLansia = !empty($lansia['no_telp']) ? wa_link($lansia['no_telp'], $waMsgLa
                                 </select>
                             </div>
                         </div>
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-6 col-6">
                             <label class="form-label"><span class="form-label-title">Berat Badan</span></label>
                             <div class="input-group">
                                 <input type="number" step="0.1" name="berat_badan" class="form-control" placeholder="55.0">
                                 <span class="input-group-text">kg</span>
                             </div>
                         </div>
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-6 col-6">
                             <label class="form-label"><span class="form-label-title">Tinggi Badan</span></label>
                             <div class="input-group">
                                 <input type="number" step="0.1" name="tinggi_badan" class="form-control" placeholder="158.0">
                                 <span class="input-group-text">cm</span>
                             </div>
                         </div>
-                        <div class="col-md-2 col-4">
+                        <div class="col-md-4 col-6">
                             <label class="form-label"><span class="form-label-title">Gula Darah</span></label>
-                            <input type="number" name="gula_darah" class="form-control" placeholder="mg/dL">
+                            <div class="input-group">
+                                <input type="number" name="gula_darah" class="form-control" placeholder="110">
+                                <span class="input-group-text">mg/dL</span>
+                            </div>
                         </div>
-                        <div class="col-md-2 col-4">
+                        <div class="col-md-4 col-6">
                             <label class="form-label"><span class="form-label-title">Kolesterol</span></label>
-                            <input type="number" name="kolesterol" class="form-control" placeholder="mg/dL">
+                            <div class="input-group">
+                                <input type="number" name="kolesterol" class="form-control" placeholder="180">
+                                <span class="input-group-text">mg/dL</span>
+                            </div>
                         </div>
-                        <div class="col-md-2 col-4">
+                        <div class="col-md-4 col-12">
                             <label class="form-label"><span class="form-label-title">Asam Urat</span></label>
-                            <input type="number" step="0.1" name="asam_urat" class="form-control" placeholder="mg/dL">
+                            <div class="input-group">
+                                <input type="number" step="0.1" name="asam_urat" class="form-control" placeholder="5.5">
+                                <span class="input-group-text">mg/dL</span>
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label"><span class="form-label-title">Keluhan Lansia</span></label>

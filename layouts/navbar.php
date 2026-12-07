@@ -27,7 +27,7 @@
             </a>
 
             <!-- Tanggal Hari Ini -->
-            <div class="d-none d-lg-flex align-items-center topbar-date-pill">
+            <div class="d-none d-xl-flex align-items-center topbar-date-pill">
                 <i class="bi bi-calendar3 me-1.5 text-pink"></i>
                 <?= tgl_indo(date('Y-m-d')) ?>
             </div>

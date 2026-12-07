@@ -234,9 +234,9 @@ $riwayatANC = $stmtANC->fetchAll();
 
 <!-- Modal Catat Pemeriksaan ANC Baru -->
 <div class="modal fade" id="modalPeriksaANC" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
-            <div style="height: 4px; background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #0284c7 100%);"></div>
+            <div style="height: 4px; background: linear-gradient(90deg, #ec4899 0%, #f472b6 50%, #a855f7 100%);"></div>
             <div class="modal-header border-bottom px-4 py-3">
                 <div class="d-flex align-items-center gap-2">
                     <div class="form-section-icon" style="width:36px;height:36px;">

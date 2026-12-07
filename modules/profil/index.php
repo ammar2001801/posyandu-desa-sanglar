@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
             <div>
                 <h3 class="fw-bold text-dark mb-1 d-flex align-items-center gap-2">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-success p-2" style="width:42px;height:42px;background:#ecfdf5;">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-pink p-2" style="width:42px;height:42px;background:#fdf2f8;">
                         <i class="bi bi-person-lock"></i>
                     </span>
                     Profil Akun & Keamanan

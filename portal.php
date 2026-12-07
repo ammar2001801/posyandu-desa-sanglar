@@ -49,7 +49,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- AOS Animate On Scroll -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <!-- Custom Application CSS -->
-    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.0') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css?v=7.2') ?>">
 
     <style>
         html { scroll-behavior: smooth; }
@@ -677,7 +677,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="<?= base_url('assets/js/modern-ui.js?v=7.0') ?>"></script>
+    <script src="<?= base_url('assets/js/modern-ui.js?v=7.2') ?>"></script>
 
     <script>
         if (typeof AOS !== 'undefined') {

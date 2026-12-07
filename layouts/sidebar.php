@@ -28,13 +28,13 @@ $active = $activeMenu ?? '';
         <div class="nav-section-title">Menu Utama</div>
         <ul class="sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'dashboard') ? 'active' : '' ?>" href="<?= base_url('modules/dashboard/index.php') ?>">
+                <a class="nav-link <?= ($active === 'dashboard') ? 'active' : '' ?>" href="<?= base_url('modules/dashboard/index.php') ?>" title="Dashboard Utama">
                     <i class="bi bi-grid-fill nav-icon"></i>
                     <span>Dashboard Utama</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link text-pink" href="<?= base_url('portal.php') ?>" target="_blank">
+                <a class="nav-link text-pink" href="<?= base_url('portal.php') ?>" target="_blank" title="Portal Beranda Publik">
                     <i class="bi bi-globe-americas nav-icon text-pink"></i>
                     <span>Portal Beranda Publik</span>
                     <i class="bi bi-box-arrow-up-right ms-auto small text-muted" style="font-size: 0.75rem;"></i>
@@ -45,31 +45,31 @@ $active = $activeMenu ?? '';
         <div class="nav-section-title mt-3">Pelayanan Kesehatan</div>
         <ul class="sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'balita') ? 'active' : '' ?>" href="<?= base_url('modules/balita/index.php') ?>">
+                <a class="nav-link <?= ($active === 'balita') ? 'active' : '' ?>" href="<?= base_url('modules/balita/index.php') ?>" title="Data Balita">
                     <i class="fa-solid fa-baby nav-icon"></i>
                     <span>Data Balita</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'ibu-hamil') ? 'active' : '' ?>" href="<?= base_url('modules/ibu-hamil/index.php') ?>">
+                <a class="nav-link <?= ($active === 'ibu-hamil') ? 'active' : '' ?>" href="<?= base_url('modules/ibu-hamil/index.php') ?>" title="Data Ibu Hamil">
                     <i class="fa-solid fa-person-pregnant nav-icon"></i>
                     <span>Data Ibu Hamil</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'lansia') ? 'active' : '' ?>" href="<?= base_url('modules/lansia/index.php') ?>">
+                <a class="nav-link <?= ($active === 'lansia') ? 'active' : '' ?>" href="<?= base_url('modules/lansia/index.php') ?>" title="Data Lansia">
                     <i class="fa-solid fa-person-cane nav-icon"></i>
                     <span>Data Lansia</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'pemeriksaan') ? 'active' : '' ?>" href="<?= base_url('modules/pemeriksaan/index.php') ?>">
+                <a class="nav-link <?= ($active === 'pemeriksaan') ? 'active' : '' ?>" href="<?= base_url('modules/pemeriksaan/index.php') ?>" title="Pemeriksaan Balita">
                     <i class="fa-solid fa-stethoscope nav-icon"></i>
                     <span>Pemeriksaan Balita</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'imunisasi') ? 'active' : '' ?>" href="<?= base_url('modules/imunisasi/index.php') ?>">
+                <a class="nav-link <?= ($active === 'imunisasi') ? 'active' : '' ?>" href="<?= base_url('modules/imunisasi/index.php') ?>" title="Data Imunisasi">
                     <i class="fa-solid fa-syringe nav-icon"></i>
                     <span>Data Imunisasi</span>
                 </a>
@@ -79,13 +79,13 @@ $active = $activeMenu ?? '';
         <div class="nav-section-title mt-3">Manajemen & Kegiatan</div>
         <ul class="sidebar-nav">
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'kegiatan') ? 'active' : '' ?>" href="<?= base_url('modules/kegiatan/index.php') ?>">
+                <a class="nav-link <?= ($active === 'kegiatan') ? 'active' : '' ?>" href="<?= base_url('modules/kegiatan/index.php') ?>" title="Jadwal Kegiatan">
                     <i class="bi bi-calendar-check-fill nav-icon"></i>
                     <span>Jadwal Kegiatan</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'laporan') ? 'active' : '' ?>" href="<?= base_url('modules/laporan/index.php') ?>">
+                <a class="nav-link <?= ($active === 'laporan') ? 'active' : '' ?>" href="<?= base_url('modules/laporan/index.php') ?>" title="Laporan Posyandu">
                     <i class="bi bi-file-earmark-bar-graph-fill nav-icon"></i>
                     <span>Laporan Posyandu</span>
                 </a>
@@ -93,13 +93,13 @@ $active = $activeMenu ?? '';
 
             <?php if (is_admin()): ?>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'kader') ? 'active' : '' ?>" href="<?= base_url('modules/kader/index.php') ?>">
+                <a class="nav-link <?= ($active === 'kader') ? 'active' : '' ?>" href="<?= base_url('modules/kader/index.php') ?>" title="Manajemen Kader">
                     <i class="fa-solid fa-users-gear nav-icon"></i>
                     <span>Manajemen Kader</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link <?= ($active === 'pengaturan') ? 'active' : '' ?>" href="<?= base_url('modules/pengaturan/index.php') ?>">
+                <a class="nav-link <?= ($active === 'pengaturan') ? 'active' : '' ?>" href="<?= base_url('modules/pengaturan/index.php') ?>" title="Pengaturan & Backup">
                     <i class="bi bi-sliders nav-icon"></i>
                     <span>Pengaturan & Backup</span>
                 </a>
