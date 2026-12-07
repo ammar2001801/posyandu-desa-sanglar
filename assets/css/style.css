@@ -132,15 +132,14 @@ a:hover { color: var(--primary-hover); }
     display: flex;
     min-height: 100vh;
     position: relative;
-    z-index: 1;
 }
 
 .app-sidebar {
     width: var(--sidebar-width);
-    background: rgba(255, 255, 255, 0.82);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.94);
     border-radius: 28px;
     display: flex;
     flex-direction: column;
@@ -148,7 +147,7 @@ a:hover { color: var(--primary-hover); }
     top: var(--sidebar-gap);
     bottom: var(--sidebar-gap);
     left: var(--sidebar-gap);
-    z-index: 1040;
+    z-index: 1050;
     transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     box-shadow: 0 20px 44px -12px rgba(236, 72, 153, 0.14), 0 4px 16px -4px rgba(30, 27, 46, 0.05);
     overflow: hidden;
@@ -308,7 +307,60 @@ a:hover { color: var(--primary-hover); }
     flex-direction: column;
     min-height: 100vh;
     min-width: 0;
-    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+    transition: margin-left 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Desktop Collapsible Slim Sidebar Rail (when clicking 3-line toggle on Desktop) */
+@media (min-width: 992px) {
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    body.sidebar-collapsed .app-sidebar {
+        width: 84px;
+    }
+
+    body.sidebar-collapsed .app-main {
+        margin-left: calc(84px + var(--sidebar-gap) * 2);
+    }
+
+    body.sidebar-collapsed .sidebar-header {
+        justify-content: center !important;
+        padding: 0 0.75rem;
+    }
+
+    body.sidebar-collapsed .brand-title,
+    body.sidebar-collapsed .brand-subtitle,
+    body.sidebar-collapsed .nav-section-title,
+    body.sidebar-collapsed .app-sidebar .nav-link span,
+    body.sidebar-collapsed .app-sidebar .nav-link .bi-box-arrow-up-right,
+    body.sidebar-collapsed .sidebar-footer .user-mini-card > div:last-child {
+        display: none !important;
+    }
+
+    body.sidebar-collapsed .sidebar-body {
+        padding: 1rem 0.65rem;
+    }
+
+    body.sidebar-collapsed .app-sidebar .nav-link {
+        justify-content: center;
+        padding: 0.65rem;
+    }
+
+    body.sidebar-collapsed .app-sidebar .nav-link i.nav-icon {
+        margin-right: 0;
+    }
+
+    body.sidebar-collapsed .sidebar-footer {
+        padding: 0.85rem 0.5rem;
+    }
+
+    body.sidebar-collapsed .sidebar-footer > .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
 }
 
 /* Detached Floating Glass Pill Topbar */
@@ -1341,14 +1393,14 @@ textarea.form-control { height: auto; min-height: 105px; padding: 0.85rem 1.15re
     display: none;
 }
 
-/* Sidebar Backdrop Overlay */
+/* Sidebar Backdrop Overlay (HP & Tablet Drawer Only) */
 .sidebar-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(30, 27, 46, 0.45);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    z-index: 1035;
+    background: rgba(30, 27, 46, 0.42);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1040;
     display: none;
     opacity: 0;
     transition: opacity 0.25s ease;

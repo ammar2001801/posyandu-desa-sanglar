@@ -4,39 +4,61 @@
  */
 
 document.addEventListener('DOMContentLoaded', function () {
-    // 1. Sidebar Toggle Logic (HP & Tablet Drawer)
+    // 1. Sidebar Toggle Logic (Desktop Slim Rail Collapse + HP/Tablet Drawer)
     const sidebar = document.getElementById('appSidebar');
     const toggleBtn = document.getElementById('sidebarToggle');
     const closeBtn = document.getElementById('sidebarCloseBtn');
     const backdrop = document.getElementById('sidebarBackdrop');
 
-    function closeSidebar() {
+    function isDesktopView() {
+        return window.innerWidth >= 992;
+    }
+
+    function closeMobileSidebar() {
         if (sidebar) sidebar.classList.remove('show');
         if (backdrop) backdrop.classList.remove('show');
         document.body.style.overflow = '';
     }
 
+    // Pulihkan status collapse sidebar desktop jika pernah dipilih
+    if (isDesktopView() && localStorage.getItem('siposyandu_sidebar_collapsed') === '1') {
+        document.body.classList.add('sidebar-collapsed');
+    }
+
     if (toggleBtn && sidebar) {
         toggleBtn.addEventListener('click', function (e) {
             e.preventDefault();
-            const isOpening = !sidebar.classList.contains('show');
-            sidebar.classList.toggle('show');
-            if (backdrop) backdrop.classList.toggle('show');
-            document.body.style.overflow = isOpening ? 'hidden' : '';
+            if (isDesktopView()) {
+                closeMobileSidebar();
+                const collapsed = document.body.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('siposyandu_sidebar_collapsed', collapsed ? '1' : '0');
+            } else {
+                document.body.classList.remove('sidebar-collapsed');
+                const isOpening = !sidebar.classList.contains('show');
+                sidebar.classList.toggle('show');
+                if (backdrop) backdrop.classList.toggle('show');
+                document.body.style.overflow = isOpening ? 'hidden' : '';
+            }
         });
     }
 
     if (closeBtn) {
-        closeBtn.addEventListener('click', closeSidebar);
+        closeBtn.addEventListener('click', closeMobileSidebar);
     }
 
     if (backdrop) {
-        backdrop.addEventListener('click', closeSidebar);
+        backdrop.addEventListener('click', closeMobileSidebar);
     }
+
+    window.addEventListener('resize', function () {
+        if (isDesktopView()) {
+            closeMobileSidebar();
+        }
+    });
 
     document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && sidebar && sidebar.classList.contains('show')) {
-            closeSidebar();
+            closeMobileSidebar();
         }
     });
 
