@@ -34,7 +34,7 @@ $active = $activeMenu ?? '';
                 </a>
             </li>
             <li class="nav-item">
-                <a class="nav-link text-pink" href="<?= base_url('portal.php') ?>" target="_blank" title="Portal Beranda Publik">
+                <a class="nav-link text-pink" href="<?= base_url('') ?>" target="_blank" title="Portal Beranda Publik">
                     <i class="bi bi-globe-americas nav-icon text-pink"></i>
                     <span>Portal Beranda Publik</span>
                     <i class="bi bi-box-arrow-up-right ms-auto small text-muted" style="font-size: 0.75rem;"></i>

@@ -62,9 +62,14 @@ if (str_starts_with($uriPath, '/assets/')) {
     exit;
 }
 
-// 4. Tentukan target file PHP yang diizinkan
+// 4. Tentukan target file PHP yang diizinkan (termasuk clean routes /login, /admin, /logout)
+$cleanPath = rtrim($uriPath, '/');
 if ($uriPath === '/' || $uriPath === '') {
     $uriPath = '/index.php';
+} elseif ($cleanPath === '/login' || $cleanPath === '/admin') {
+    $uriPath = '/auth/login.php';
+} elseif ($cleanPath === '/logout') {
+    $uriPath = '/auth/logout.php';
 } elseif (str_ends_with($uriPath, '/')) {
     $uriPath .= 'index.php';
 }

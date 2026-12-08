@@ -7,6 +7,11 @@
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/config/functions.php';
 
+if (!headers_sent()) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+}
+
 $db = get_db();
 ensure_lansia_tables($db);
 
@@ -258,7 +263,7 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
     <div class="portal-nav-wrap">
         <nav class="navbar navbar-expand-lg portal-pill-nav">
             <div class="container-fluid px-1">
-                <a class="navbar-brand d-flex align-items-center gap-2.5 m-0" href="<?= base_url('portal.php') ?>">
+                <a class="navbar-brand d-flex align-items-center gap-2.5 m-0" href="<?= base_url('') ?>">
                     <div class="brand-icon-wrapper" style="width:40px;height:40px;border-radius:14px;">
                         <i class="fa-solid fa-heart-pulse"></i>
                     </div>
@@ -281,14 +286,17 @@ $cfgJadwalRutin  = get_setting('jadwal_rutin', 'Setiap Hari Rabu Minggu ke-2 & k
                         <li class="nav-item"><a class="nav-link px-3 text-dark" href="#edukasi">Edukasi</a></li>
                     </ul>
 
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center gap-2">
                         <?php if (is_logged_in()): ?>
-                            <a href="<?= base_url('modules/dashboard/index.php') ?>" class="btn btn-gradient-pink btn-shine rounded-pill px-4 py-2">
+                            <a href="<?= base_url('modules/dashboard/index.php') ?>" class="btn btn-gradient-pink btn-shine rounded-pill px-3.5 py-2">
                                 <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                            <a href="<?= base_url('auth/logout.php') ?>" class="btn btn-glass-dark rounded-pill px-3 py-2" title="Keluar dari Sesi Petugas">
+                                <i class="bi bi-box-arrow-right text-danger"></i> <span class="d-lg-none">Keluar</span>
                             </a>
                         <?php else: ?>
                             <a href="<?= base_url('auth/login.php') ?>" class="btn btn-gradient-pink btn-shine rounded-pill px-4 py-2">
-                                <i class="bi bi-box-arrow-in-right me-1"></i> Login Petugas
+                                <i class="bi bi-shield-lock-fill me-1"></i> Login Petugas
                             </a>
                         <?php endif; ?>
                     </div>

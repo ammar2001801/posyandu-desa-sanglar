@@ -153,7 +153,7 @@ $kegiatanMendatang = $db->query("
                 <a href="<?= base_url('modules/imunisasi/tambah.php') ?>" class="btn btn-glass btn-shine">
                     <i class="fa-solid fa-syringe"></i> Imunisasi
                 </a>
-                <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-light text-pink rounded-pill fw-bold shadow-sm px-3.5">
+                <a href="<?= base_url('') ?>" target="_blank" class="btn btn-light text-pink rounded-pill fw-bold shadow-sm px-3.5">
                     <i class="bi bi-box-arrow-up-right me-1"></i> Portal Warga
                 </a>
             </div>

@@ -40,6 +40,10 @@ Options -Indexes
 
     # Blokir akses URL langsung ke folder sensitif
     RewriteRule ^(config|database|layouts|api)/ - [F,L]
+
+    # Clean URL ala web modern: /login, /admin, /logout
+    RewriteRule ^(login|admin)/?$ auth/login.php [L,QSA]
+    RewriteRule ^logout/?$ auth/logout.php [L,QSA]
 </IfModule>
 
 # 4. HTTP Security Headers

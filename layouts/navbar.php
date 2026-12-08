@@ -22,7 +22,7 @@
 
         <div class="topbar-actions">
             <!-- Link ke Portal Publik -->
-            <a href="<?= base_url('portal.php') ?>" target="_blank" class="btn btn-sm btn-glass-dark rounded-pill px-2.5 px-md-3 py-1.5 d-inline-flex align-items-center" title="Buka Portal Beranda Publik">
+            <a href="<?= base_url('') ?>" target="_blank" class="btn btn-sm btn-glass-dark rounded-pill px-2.5 px-md-3 py-1.5 d-inline-flex align-items-center" title="Buka Portal Beranda Publik">
                 <i class="bi bi-globe me-md-1 text-pink"></i> <span class="d-none d-md-inline">Portal Warga</span>
             </a>
 

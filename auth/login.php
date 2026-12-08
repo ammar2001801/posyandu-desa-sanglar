@@ -398,11 +398,11 @@ $namaDesa     = get_setting('nama_desa', 'Desa Sanglar');
                     </button>
 
                     <div class="d-flex align-items-center justify-content-between pt-3 border-top border-pink-subtle small">
-                        <a href="<?= base_url('portal.php') ?>" class="text-decoration-none fw-semibold text-pink d-inline-flex align-items-center gap-1">
-                            <i class="bi bi-globe2"></i> Portal Warga
+                        <a href="<?= base_url('') ?>" class="text-decoration-none fw-bold text-pink d-inline-flex align-items-center gap-1">
+                            <i class="bi bi-arrow-left-circle-fill"></i> Kembali ke Portal Warga
                         </a>
                         <span class="text-muted" style="font-size:0.75rem;">
-                            <i class="bi bi-lock-fill text-pink me-1"></i> Akses Terbatas
+                            <i class="bi bi-lock-fill text-pink me-1"></i> Khusus Petugas
                         </span>
                     </div>
                 </form>

@@ -2,14 +2,8 @@
 /**
  * SISTEM INFORMASI POSYANDU DIGITAL
  * File: index.php
- * Halaman Awal: Langsung mengarahkan ke Login Petugas/Kader atau Dashboard jika sudah login.
- * Portal Warga Publik tetap dapat diakses melalui /portal.php
+ * Halaman Utama Publik (Portal Warga Desa Sanglar)
+ * - Warga langsung dapat mengakses Cek Stunting Mandiri, Jadwal, Layanan & Edukasi.
+ * - Admin & Kader masuk melalui tombol "Login Petugas" di kanan atas atau /login & /admin.
  */
-require_once __DIR__ . '/config/functions.php';
-
-if (is_logged_in()) {
-    header('Location: ' . base_url('modules/dashboard/index.php'));
-} else {
-    header('Location: ' . base_url('auth/login.php'));
-}
-exit;
+require __DIR__ . '/portal.php';
