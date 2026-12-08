@@ -43,11 +43,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($_SESSION['login_attempts'], $_SESSION['login_lock_until']);
             @session_regenerate_id(true);
 
-            $_SESSION['user_id']      = $user['id'];
-            $_SESSION['username']     = $user['username'];
-            $_SESSION['nama_lengkap'] = $user['nama_lengkap'];
-            $_SESSION['role']         = $user['role'];
-            $_SESSION['kader_id']     = $user['kader_id'];
+            $_SESSION['user_id']       = $user['id'];
+            $_SESSION['username']      = $user['username'];
+            $_SESSION['nama_lengkap']  = $user['nama_lengkap'];
+            $_SESSION['role']          = $user['role'];
+            $_SESSION['kader_id']      = $user['kader_id'];
+            $_SESSION['last_activity'] = time();
             
             set_flash('success', 'Selamat datang kembali, <strong>' . htmlspecialchars($user['nama_lengkap']) . '</strong>!');
             header('Location: ' . base_url('modules/dashboard/index.php'));
@@ -360,6 +361,13 @@ $namaDesa     = get_setting('nama_desa', 'Desa Sanglar');
                     <div class="alert alert-danger py-2.5 px-3 rounded-4 small d-flex align-items-center mb-3 border-0 shadow-sm" role="alert">
                         <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
                         <div><?= htmlspecialchars($error) ?></div>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($_GET['logged_out'])): ?>
+                    <div class="alert alert-info py-2.5 px-3 rounded-4 small d-flex align-items-center mb-3 border-0 shadow-sm" role="alert">
+                        <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                        <div>Anda telah berhasil keluar dari sistem. Silakan login kembali jika ingin mengakses dashboard.</div>
                     </div>
                 <?php endif; ?>
 

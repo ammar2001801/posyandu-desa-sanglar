@@ -23,13 +23,24 @@ if ((getenv('APP_ENV') ?: '') === 'production' || !empty(getenv('VERCEL'))) {
  */
 if (!class_exists('SignedCookieSessionHandler')) {
     class SignedCookieSessionHandler implements SessionHandlerInterface {
-        private string $cookieName = 'siposyandu_sess';
+        private string $cookieName = 'siposyandu_auth';
         private string $secret;
         private bool $isHttps;
 
         public function __construct(string $secret, bool $isHttps) {
             $this->secret  = $secret;
             $this->isHttps = $isHttps;
+            // Hapus otomatis cookie persisten 7-hari versi lama jika masih tersimpan di browser
+            if (!empty($_COOKIE['siposyandu_sess']) && !headers_sent()) {
+                setcookie('siposyandu_sess', '', [
+                    'expires'  => time() - 3600,
+                    'path'     => '/',
+                    'secure'   => $this->isHttps,
+                    'httponly' => true,
+                    'samesite' => 'Lax',
+                ]);
+                unset($_COOKIE['siposyandu_sess']);
+            }
         }
 
         public function open(string $path, string $name): bool {
@@ -69,7 +80,7 @@ if (!class_exists('SignedCookieSessionHandler')) {
             $sig     = hash_hmac('sha256', $payload, $this->secret);
             $value   = $payload . '.' . $sig;
             return setcookie($this->cookieName, $value, [
-                'expires'  => time() + 86400 * 7,
+                'expires'  => 0, // Browser Session Cookie: otomatis habis saat browser ditutup
                 'path'     => '/',
                 'secure'   => $this->isHttps,
                 'httponly' => true,
@@ -115,6 +126,13 @@ if (session_status() === PHP_SESSION_NONE) {
             }
         });
     } else {
+        // Pastikan session cookie file-based juga hanya bertahan selama browser terbuka
+        @session_set_cookie_params([
+            'lifetime' => 0,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
         // Pastikan session save path valid dan writable
         $currentSavePath = session_save_path();
         if (empty($currentSavePath) || !@is_writable($currentSavePath)) {
@@ -169,10 +187,20 @@ function clean($data) {
 }
 
 /**
- * Autentikasi Helpers
+ * Autentikasi Helpers (dengan Idle Timeout 30 Menit)
  */
 function is_logged_in() {
-    return isset($_SESSION['user_id']) && !empty($_SESSION['user_id']);
+    if (empty($_SESSION['user_id'])) {
+        return false;
+    }
+    $idleTimeout = 1800; // 30 menit tidak aktif -> otomatis logout
+    $lastActive  = (int)($_SESSION['last_activity'] ?? 0);
+    if ($lastActive === 0 || (time() - $lastActive) > $idleTimeout) {
+        unset($_SESSION['user_id'], $_SESSION['username'], $_SESSION['nama_lengkap'], $_SESSION['role'], $_SESSION['kader_id'], $_SESSION['last_activity']);
+        return false;
+    }
+    $_SESSION['last_activity'] = time();
+    return true;
 }
 
 function current_user() {
@@ -193,8 +221,13 @@ function is_admin() {
 }
 
 function require_login() {
+    if (!headers_sent()) {
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Expires: 0');
+    }
     if (!is_logged_in()) {
-        set_flash('danger', 'Silakan login terlebih dahulu untuk mengakses sistem.');
+        set_flash('danger', 'Sesi Anda telah berakhir atau Anda belum login. Silakan masuk terlebih dahulu.');
         header('Location: ' . base_url('auth/login.php'));
         exit;
     }
